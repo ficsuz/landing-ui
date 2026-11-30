@@ -5,6 +5,10 @@
                 <!-- Intro -->
                 <p class="text-[clamp(15px,1.3vw,18px)] text-[#505a63] leading-[170%] max-w-4xl mb-10">
                     {{ $t('councilMembersPage.membersIntro') }}
+                    <!-- Holds its space while loading; the count comes from the API -->
+                    <span v-if="!membersStore.publicError || membersTotal !== null" :class="{ invisible: membersTotal === null }">
+                        {{ t('councilMembersPage.membersSummary', membersTotal ?? 0) }}
+                    </span>
                 </p>
 
                 <CabinetCallout />
@@ -80,6 +84,7 @@ const { locale, t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const membersStore = useCouncilMembersStore()
+const membersTotal = computed(() => membersStore.publicMembersTotal)
 
 const requestedCategory = computed(() => memberCategories.find(({ slug }) => slug === route.query.category))
 const activeCategory = ref<MemberCategory>(requestedCategory.value ?? memberCategories[0])

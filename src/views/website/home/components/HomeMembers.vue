@@ -133,8 +133,8 @@ const uzbekRow2 = computed(() => members.value.slice(half.value))
 
 // Foreign member logos — same source as the council-members page.
 const brands = computed(() =>
-    councilMembersStore.items
-        .filter((m) => m.status && m.logoId)
+    (councilMembersStore.publicMembers ?? [])
+        .filter((m) => m.logoId)
         .map((m) => ({
             id: m.id,
             name: resolveTranslation(m.name, locale.value),
@@ -148,7 +148,7 @@ const row2 = computed(() => brands.value.slice(brandsHalf.value))
 
 onMounted(() => {
     membersStore.fetchAll({ limit: 100, sortBy: 'order', order: 'asc' })
-    councilMembersStore.fetchAll({ limit: 100, sortBy: 'order', order: 'asc' })
+    councilMembersStore.fetchPublicMembers()
 })
 </script>
 

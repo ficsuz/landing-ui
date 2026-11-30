@@ -22,7 +22,7 @@
                     :style="{ transitionDelay: visible ? `${i * 80}ms` : '0ms' }"
                 >
                     <span class="font-black text-[clamp(26px,3.5vw,54px)] text-[#1a1e2e] leading-none tabular-nums">
-                        {{ displayValues[i] }}{{ stat.suffix }}
+                        {{ displayValue(stat) }}
                     </span>
                     <span class="text-[12px] sm:text-[13px] md:text-[14px] text-[#8a94a6] leading-snug font-medium">
                         {{ $t(stat.labelKey) }}
@@ -62,32 +62,41 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { useCouncilMembersStore } from '@/features/councilMembers/store'
 
-const stats = [
-    { value: 43, suffix: '', labelKey: 'keyFigures.councilMembers' },
+interface Stat {
+    value: number | null
+    suffix: string
+    labelKey: string
+}
+
+const membersStore = useCouncilMembersStore()
+
+const stats = computed<Stat[]>(() => [
+    { value: membersStore.publicMembersTotal, suffix: '', labelKey: 'keyFigures.councilMembers' },
     { value: 85, suffix: '', labelKey: 'keyFigures.activeCompanies' },
     { value: 19, suffix: '', labelKey: 'keyFigures.countries' },
     { value: 11, suffix: '', labelKey: 'keyFigures.workingGroups' },
     { value: 120, suffix: '+', labelKey: 'keyFigures.initiatives' },
-]
+])
 
-const displayValues = ref(stats.map(() => 0))
+const countProgress = ref(0)
 const visible = ref(false)
 const sectionEl = ref<HTMLElement | null>(null)
 let observer: IntersectionObserver | null = null
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 
+const displayValue = ({ value, suffix }: Stat) =>
+    value === null ? '—' : `${Math.round(countProgress.value * value)}${suffix}`
+
 const runCountUp = () => {
     const duration = 1600
     const start = performance.now()
     const step = (now: number) => {
         const progress = Math.min((now - start) / duration, 1)
-        const eased = easeOutCubic(progress)
-        stats.forEach((stat, i) => {
-            displayValues.value[i] = Math.round(eased * stat.value)
-        })
+        countProgress.value = easeOutCubic(progress)
         if (progress < 1) requestAnimationFrame(step)
     }
     requestAnimationFrame(step)
@@ -104,6 +113,8 @@ const getScrollParent = (el: HTMLElement): Element => {
 }
 
 onMounted(() => {
+    membersStore.fetchPublicMembers()
+
     if (!sectionEl.value) return
 
     const root = getScrollParent(sectionEl.value)

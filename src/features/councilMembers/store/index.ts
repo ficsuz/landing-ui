@@ -19,6 +19,9 @@ export const useCouncilMembersStore = defineStore('councilMembers', () => {
         return groups
     })
 
+    /** Number of published members across all categories; null until they are loaded. */
+    const publicMembersTotal = computed(() => publicMembers.value?.length ?? null)
+
     async function fetchPublicMembers() {
         if (publicLoading.value) return
         publicLoading.value = true
@@ -79,6 +82,6 @@ export const useCouncilMembersStore = defineStore('councilMembers', () => {
 
     return {
         items, total, loading, error, fetchAll, createItem, updateItem, deleteItem,
-        publicMembers, publicLoading, publicError, publicMembersByType, fetchPublicMembers,
+        publicMembers, publicLoading, publicError, publicMembersByType, publicMembersTotal, fetchPublicMembers,
     }
 })

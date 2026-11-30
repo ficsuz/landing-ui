@@ -29,7 +29,8 @@
                                 class="font-black text-[clamp(36px,4.5vw,60px)] leading-none tabular-nums"
                                 :class="stat.dark ? 'text-[#1a1e2e]' : 'text-[#1a1e2e]'"
                             >
-                                <template v-if="stat.type === 'multiplier'">×{{ platformDisplay[i] }}</template>
+                                <template v-if="stat.value === null">—</template>
+                                <template v-else-if="stat.type === 'multiplier'">×{{ platformDisplay[i] }}</template>
                                 <template v-else-if="stat.type === 'range'">{{ stat.rangeStart }} → {{ platformDisplay[i] }}</template>
                                 <template v-else>{{ platformDisplay[i] }}{{ stat.suffix ?? '' }}</template>
                             </span>
@@ -184,6 +185,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAnalyticalReportsStore } from '@/features/analyticalReports/store'
+import { useCouncilMembersStore } from '@/features/councilMembers/store'
 import { getMediaUrl } from '@/utils/media'
 import type { Translation } from '@/types/server/api.types'
 
@@ -191,6 +193,7 @@ import imgRaicLogo from '@/assets/documents/raic.png'
 
 const { locale } = useI18n()
 const reportsStore = useAnalyticalReportsStore()
+const membersStore = useCouncilMembersStore()
 
 const publishedReports = computed(() => reportsStore.items.filter((r) => r.status))
 
@@ -208,21 +211,22 @@ function formatDate(iso?: string) {
 
 interface StatItem {
     type: 'simple' | 'range' | 'multiplier'
-    value: number
+    /** null — comes from the API and is not loaded yet */
+    value: number | null
     rangeStart?: number
     suffix?: string
     labelKey: string
     dark?: boolean
 }
 
-const platformStats: StatItem[] = [
+const platformStats = computed<StatItem[]>(() => [
     { type: 'multiplier', value: 5, labelKey: 'resultsPage.platform.s1' },
     { type: 'range', value: 85, rangeStart: 54, labelKey: 'resultsPage.platform.s2' },
-    { type: 'simple', value: 43, labelKey: 'resultsPage.platform.s3', dark: true },
+    { type: 'simple', value: membersStore.publicMembersTotal, labelKey: 'resultsPage.platform.s3', dark: true },
     { type: 'simple', value: 19, labelKey: 'resultsPage.platform.s4' },
     { type: 'simple', value: 4, labelKey: 'resultsPage.platform.s5' },
     { type: 'simple', value: 23, labelKey: 'resultsPage.platform.s6' },
-]
+])
 
 const investStats: StatItem[] = [
     { type: 'range', value: 11, rangeStart: 5, labelKey: 'resultsPage.investEnv.s1' },
@@ -245,8 +249,10 @@ const legalActs = [
 ]
 
 
-const platformDisplay = ref(platformStats.map(() => 0))
-const investDisplay = ref(investStats.map(() => 0))
+const platformProgress = ref(0)
+const investProgress = ref(0)
+const platformDisplay = computed(() => platformStats.value.map((s) => Math.round(platformProgress.value * (s.value ?? 0))))
+const investDisplay = computed(() => investStats.map((s) => Math.round(investProgress.value * (s.value ?? 0))))
 const platformVisible = ref(false)
 const investVisible = ref(false)
 const platformRef = ref<HTMLElement | null>(null)
@@ -254,26 +260,23 @@ const investRef = ref<HTMLElement | null>(null)
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
-function runCountUp(targets: StatItem[], display: typeof platformDisplay) {
+function runCountUp(progress: typeof platformProgress) {
     const duration = 1400
     const start = performance.now()
     const step = (now: number) => {
         const p = Math.min((now - start) / duration, 1)
-        const e = easeOut(p)
-        targets.forEach((s, i) => {
-            display.value[i] = Math.round(e * s.value)
-        })
+        progress.value = easeOut(p)
         if (p < 1) requestAnimationFrame(step)
     }
     requestAnimationFrame(step)
 }
 
-function makeObserver(el: HTMLElement, visibleRef: typeof platformVisible, targets: StatItem[], display: typeof platformDisplay) {
+function makeObserver(el: HTMLElement, visibleRef: typeof platformVisible, progress: typeof platformProgress) {
     const obs = new IntersectionObserver(
         (entries) => {
             if (entries[0].isIntersecting) {
                 visibleRef.value = true
-                runCountUp(targets, display)
+                runCountUp(progress)
                 obs.disconnect()
             }
         },
@@ -287,8 +290,9 @@ let obsA: IntersectionObserver | null = null
 let obsB: IntersectionObserver | null = null
 
 onMounted(() => {
-    if (platformRef.value) obsA = makeObserver(platformRef.value, platformVisible, platformStats, platformDisplay)
-    if (investRef.value) obsB = makeObserver(investRef.value, investVisible, investStats, investDisplay)
+    if (platformRef.value) obsA = makeObserver(platformRef.value, platformVisible, platformProgress)
+    if (investRef.value) obsB = makeObserver(investRef.value, investVisible, investProgress)
+    membersStore.fetchPublicMembers()
     reportsStore.fetchAll({ limit: 10, sortBy: 'date', order: 'desc' })
 })
 

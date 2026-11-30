@@ -12,6 +12,15 @@ export function isAppLocale(value: unknown): value is AppLocale {
     return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value)
 }
 
+/** Russian plural forms: `one | few | many` (21 член | 22 члена | 25 членов). */
+function ruPluralRule(choice: number, choicesLength: number): number {
+    const mod10 = choice % 10
+    const mod100 = choice % 100
+    if (mod10 === 1 && mod100 !== 11) return 0
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 1
+    return Math.min(2, choicesLength - 1)
+}
+
 /** The language the visitor last picked explicitly (null on first visit / for crawlers). */
 export function getSavedLocale(): AppLocale | null {
     try {
@@ -40,6 +49,7 @@ export const i18n = createI18n({
     fallbackLocale: DEFAULT_LOCALE,
     globalInjection: true,
     messages,
+    pluralRules: { ru: ruPluralRule },
 })
 
 /** Applies a locale to i18n + <html lang>. `remember` stores it as the visitor's preference. */

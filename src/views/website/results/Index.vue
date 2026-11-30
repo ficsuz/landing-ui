@@ -225,7 +225,7 @@ const platformStats: StatItem[] = [
 ]
 
 const investStats: StatItem[] = [
-    { type: 'range', value: 16, rangeStart: 5, labelKey: 'resultsPage.investEnv.s1' },
+    { type: 'range', value: 11, rangeStart: 5, labelKey: 'resultsPage.investEnv.s1' },
     { type: 'simple', value: 50, suffix: '+', labelKey: 'resultsPage.investEnv.s2' },
     { type: 'simple', value: 120, labelKey: 'resultsPage.investEnv.s3', dark: true },
     { type: 'simple', value: 8, labelKey: 'resultsPage.investEnv.s4' },

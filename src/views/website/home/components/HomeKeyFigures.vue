@@ -68,7 +68,7 @@ const stats = [
     { value: 43, suffix: '', labelKey: 'keyFigures.councilMembers' },
     { value: 85, suffix: '', labelKey: 'keyFigures.activeCompanies' },
     { value: 19, suffix: '', labelKey: 'keyFigures.countries' },
-    { value: 16, suffix: '', labelKey: 'keyFigures.workingGroups' },
+    { value: 11, suffix: '', labelKey: 'keyFigures.workingGroups' },
     { value: 120, suffix: '+', labelKey: 'keyFigures.initiatives' },
 ]
 

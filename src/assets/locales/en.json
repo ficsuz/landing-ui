@@ -141,7 +141,7 @@
             "bio": "Minister of Investments, Industry and Trade of the Republic of Uzbekistan and Chairman of the Executive Committee. Leads the country's investment policy, industrial development, and foreign trade."
         },
         "m2": {
-            "name": "Andy Aranitasi",
+            "name": "Andi Aranitasi",
             "role": "Head of the EBRD in Uzbekistan",
             "quote": "We attach high importance to improving the country's business environment, which President Mirziyoyev made a strategic national priority.",
             "bio": "Director and Head of the EBRD Representative Office in Uzbekistan. Over 25 years of experience in banking; expanded EBRD investment in Uzbekistan's energy, infrastructure, and private sector."
@@ -153,10 +153,10 @@
             "bio": "Country Director of the ADB in Uzbekistan. Over 25 years of experience in development and economic policy."
         },
         "m4": {
-            "name": "Neil McCain",
-            "role": "Director of the IFC Office for Uzbekistan and Turkmenistan",
+            "name": "Neil McKain",
+            "role": "Director of the IFC Office in Uzbekistan",
             "quote": "Uzbekistan's key competitive advantages are the largest population in Central Asia and the most diversified economy.",
-            "bio": "Director of the IFC Office for Uzbekistan and Turkmenistan. Leads IFC operations for private sector development."
+            "bio": "Director of the IFC Office in Uzbekistan. Leads IFC operations for private sector development."
         },
         "m5": {
             "name": "Aziz Gafurov",
@@ -323,7 +323,7 @@
             "title": "Functions of the Secretariat",
             "items": [
                 "Organization of plenary and interim sessions",
-                "Coordination of the activities of 16 working groups",
+                "Coordination of the activities of 11 working groups",
                 "Daily interaction with investors",
                 "Collection and promotion of initiatives",
                 "Analytical support of the Council"
@@ -342,7 +342,7 @@
         "title": "Secretariat",
         "subtitle": "The permanently operating body of the Foreign Investors Council",
         "missionTitle": "Our Mission",
-        "missionText": "The Secretariat of the Foreign Investors Council is a permanently functioning operational body that ensures the continuity and consistency of the Council's work between sessions. The Secretariat organizes plenary and interim meetings, coordinates the activities of the sixteen working groups, maintains a daily dialogue with Council members and foreign investors, collects and analyzes initiatives to improve the investment climate, and ensures their advancement into the relevant state policy.",
+        "missionText": "The Secretariat of the Foreign Investors Council is a permanently functioning operational body that ensures the continuity and consistency of the Council's work between sessions. The Secretariat organizes plenary and interim meetings, coordinates the activities of the eleven working groups, maintains a daily dialogue with Council members and foreign investors, collects and analyzes initiatives to improve the investment climate, and ensures their advancement into the relevant state policy.",
         "legalText": "With the acquisition of legal entity status, the Secretariat gained the institutional autonomy necessary to effectively fulfil its mandate and to engage with international financial institutions.",
         "teamTitle": "Secretariat",
         "contactTitle": "Contact Information",
@@ -469,7 +469,7 @@
     },
     "workingGroupsPage": {
         "overviewTitle": "Working Groups",
-        "overviewIntro": "16 working groups operate within the Council — covering priority areas of investment climate, legislative reform and sector development.",
+        "overviewIntro": "11 working groups operate within the Council — covering priority areas of investment climate, legislative reform and sector development.",
         "overviewStat1": "working groups",
         "overviewStat2": "company participations",
         "overviewStat3": "initiatives",
@@ -683,7 +683,7 @@
             "r3": {
                 "session": "III Plenary (2025)",
                 "document": "PP-226",
-                "groups": "Interagency working groups; total number brought to 16"
+                "groups": "Interagency working groups; total number brought to 11"
             },
             "collected": {
                 "title": "NUMBER OF COLLECTED INITIATIVES (2025–2026)",

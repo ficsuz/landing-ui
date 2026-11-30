@@ -141,7 +141,7 @@
             "bio": "Özbekiston Respublikasi Investitsiyalar, sanoat va savdo vaziri, Ijroiya qömitasi raisi. Mamlakatning investitsiya siyosati, sanoat rivojlanişi va taşqi savdosiga rahbarlik qiladi."
         },
         "m2": {
-            "name": "Andy Aranitasi",
+            "name": "Andi Aranitasi",
             "role": "YeTTBning Özbekistondagi rahbari",
             "quote": "Biz mamlakatda işbilarmonlik muhitini yaxşilaşga katta ahamiyat qaratamiz, bu esa Prezident Mirziyoyev tomonidan strategik milliy ustuvor yönaliş sifatida belgilangan.",
             "bio": "Direktor, YETTBning Özbekistondagi vakolatxonasi rahbari. Bank sohasida 25 yildan ortiq tajribaga ega; YETTBning energetika, infratuzilma va Özbekiston xususiy sektoriga investitsiyalarini kengaytirgan."
@@ -153,10 +153,10 @@
             "bio": "OTBning Özbekistondagi mamlakat direktori. Rivojlaniş va iqtisodiy siyosat sohasida 25 yildan ortiq tajribaga ega."
         },
         "m4": {
-            "name": "Neil McCain",
-            "role": "XMKning Özbekiston va Turkmaniston böyiça ofisi direktori",
+            "name": "Neil McKain",
+            "role": "XMKning Özbekistondagi ofisi direktori",
             "quote": "Özbekistonning asosiy raqobat ustunliklari — Markaziy Osiyodagi eng köp aholiga ega mamlakat va eng diversifikatsiyalaşgan iqtisodiyot.",
-            "bio": "XMKning Özbekiston va Turkmaniston böyiça ofisi direktori. XMKning xususiy sektorni rivojlantiriş operatsiyalariga rahbarlik qiladi."
+            "bio": "XMKning Özbekistondagi ofisi direktori. XMKning xususiy sektorni rivojlantiriş operatsiyalariga rahbarlik qiladi."
         },
         "m5": {
             "name": "Aziz Gafurov",
@@ -329,7 +329,7 @@
             "title": "Kotibiyat funksiyalari",
             "items": [
                 "yalpi va oraliq majlislarni taşkil etiş",
-                "16 ta işçi guruh faoliyatini muvofiqlaştiriş",
+                "11 ta işçi guruh faoliyatini muvofiqlaştiriş",
                 "investorlar bilan kundalik hamkorlik",
                 "taşabbuslarni yiğiş va ilgari suriş",
                 "Kengaşni tahliliy qöllab-quvvatlaş"
@@ -348,7 +348,7 @@
         "title": "Kotibiyat",
         "subtitle": "Xorijiy Investorlar Kengaşining doimiy faoliyat yurituvçi operativ organi",
         "missionTitle": "Bizning vazifamiz",
-        "missionText": "Xorijiy investorlar kengaşi Kotibiyati — majlislar orasida Kengaş işining uzluksizligi va tizimliligini ta’minlovçi doimiy faoliyat yurituvçi operatsion organ. Kotibiyat yalpi va oraliq majlislarni taşkil etadi, ön oltita işçi guruh faoliyatini muvofiqlaştiradi, Kengaş a’zolari va xorijiy investorlar bilan kundalik muloqot olib boradi, investitsiya muhitini yaxşilaş böyiça taşabbuslarni yiğadi va tahlil qiladi hamda ularning tegişli davlat siyosatiga ilgari surilişini ta’minlaydi.",
+        "missionText": "Xorijiy investorlar kengaşi Kotibiyati — majlislar orasida Kengaş işining uzluksizligi va tizimliligini ta’minlovçi doimiy faoliyat yurituvçi operatsion organ. Kotibiyat yalpi va oraliq majlislarni taşkil etadi, ön bitta işçi guruh faoliyatini muvofiqlaştiradi, Kengaş a’zolari va xorijiy investorlar bilan kundalik muloqot olib boradi, investitsiya muhitini yaxşilaş böyiça taşabbuslarni yiğadi va tahlil qiladi hamda ularning tegişli davlat siyosatiga ilgari surilişini ta’minlaydi.",
         "legalText": "Yuridik şaxs maqomiga ega bölişi bilan Kotibiyat öz vakolatini samarali bajariş va xalqaro moliya institutlari bilan hamkorlik qiliş uçun zarur institutsional mustaqillikka ega böldi.",
         "teamTitle": "Kotibiyat",
         "contactTitle": "Aloqa ma'lumotlari",
@@ -479,7 +479,7 @@
     },
     "workingGroupsPage": {
         "overviewTitle": "Işçi guruhlar",
-        "overviewIntro": "Kengaş doirasida 16 ta işçi guruh faoliyat yuritadi — ular investitsiya muhiti, qonunçilik islohoti va tarmoq rivojlanişining ustuvor yönalişlarini qamrab oladi.",
+        "overviewIntro": "Kengaş doirasida 11 ta işçi guruh faoliyat yuritadi — ular investitsiya muhiti, qonunçilik islohoti va tarmoq rivojlanişining ustuvor yönalişlarini qamrab oladi.",
         "overviewStat1": "ta işçi guruh",
         "overviewStat2": "ta kompaniya iştiroki",
         "overviewStat3": "ta taşabbus",
@@ -696,7 +696,7 @@
             "r3": {
                 "session": "III Yalpi majlis (2025)",
                 "document": "PQ-226",
-                "groups": "Idoralararo işçi guruhlar; umumiy soni 16 taga yetkazildi"
+                "groups": "Idoralararo işçi guruhlar; umumiy soni 11 taga yetkazildi"
             },
             "collected": {
                 "title": "TÖPLANGAN TAŞABBUSLAR SONI (2025–2026)",

@@ -1,7 +1,12 @@
 <template>
     <div v-if="session" class="bg-white">
         <!-- Hero -->
-        <WebHeroSection v-if="session.detail?.heroImage" :title="L(session.detail.heroTitle)" :image="session.detail.heroImage" />
+        <WebHeroSection
+            v-if="session.detail?.heroImage"
+            :title="L(session.detail.heroTitle)"
+            :image="session.detail.heroImage"
+            :image-position="session.detail.heroImagePosition"
+        />
 
         <div class="py-16 md:py-24">
             <div class="page-container">
@@ -51,19 +56,25 @@
                 </div>
 
                 <!-- Stat cards -->
-                <div v-if="session.detail?.stats?.length" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div v-for="(stat, i) in session.detail.stats" :key="i" class="rounded-2xl border border-[#eef0f4] bg-[#f7f8fa] p-7 md:p-8 flex flex-col gap-3">
-                        <span class="font-black text-[clamp(40px,5vw,64px)] text-[#1a1e2e] leading-none">
-                            {{ stat.value }}
-                        </span>
-                        <span class="text-[15px] md:text-[16px] font-medium text-[#505a63] leading-snug capitalize">
-                            {{ L(stat.label) }}
-                        </span>
+                <div v-if="session.detail?.stats?.length" :class="session.detail.statsTitle ? 'mt-12 md:mt-16' : ''">
+                    <template v-if="session.detail.statsTitle">
+                        <h2 class="font-black text-[13px] uppercase tracking-widest text-[#1a1e2e] mb-4">{{ L(session.detail.statsTitle) }}</h2>
+                        <div class="border-t border-[#1a1e2e] mb-6" />
+                    </template>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div v-for="(stat, i) in session.detail.stats" :key="i" class="rounded-2xl border border-[#eef0f4] bg-[#f7f8fa] p-7 md:p-8 flex flex-col gap-3">
+                            <span class="font-black text-[clamp(40px,5vw,64px)] text-[#1a1e2e] leading-none">
+                                {{ stat.value }}
+                            </span>
+                            <span class="text-[15px] md:text-[16px] font-medium text-[#505a63] leading-snug first-letter:uppercase">
+                                {{ L(stat.label) }}
+                            </span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Content blocks (text + quote) -->
-                <div v-if="session.detail?.contentBlocks?.length" class="mt-10 flex flex-col gap-5">
+                <!-- Content blocks (text, quote, list) -->
+                <div v-if="session.detail?.contentBlocks?.length" class="mt-10 md:mt-12 flex flex-col gap-5">
                     <template v-for="(block, i) in session.detail.contentBlocks" :key="i">
                         <blockquote
                             v-if="block.type === 'quote'"
@@ -73,6 +84,24 @@
                                 {{ L(block.text) }}
                             </p>
                         </blockquote>
+                        <div v-else-if="block.type === 'list'" class="rounded-2xl border border-[#eef0f4] px-5 md:px-7 py-2">
+                            <p v-if="block.title" class="font-black text-[12px] uppercase tracking-widest text-[#1a1e2e] pt-4 pb-1">
+                                {{ L(block.title) }}
+                            </p>
+                            <div
+                                v-for="(item, j) in block.items"
+                                :key="j"
+                                class="flex items-start gap-4 py-4 text-[15px] leading-snug"
+                                :class="j < block.items.length - 1 ? 'border-b border-[#eef0f4]' : ''"
+                            >
+                                <span class="flex-shrink-0 w-2 h-2 rounded-full bg-[#1a1e2e] mt-[6px]" />
+                                <p class="text-[#1a1e2e]">
+                                    <strong>{{ L(item.title) }}</strong>
+                                    {{ ' ' }}—{{ ' ' }}
+                                    <span class="text-[#505a63]">{{ L(item.description) }}</span>
+                                </p>
+                            </div>
+                        </div>
                         <p v-else class="text-[clamp(15px,1.3vw,18px)] text-[#444] leading-relaxed">
                             {{ L(block.text) }}
                         </p>

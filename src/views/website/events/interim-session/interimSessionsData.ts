@@ -28,19 +28,37 @@ import is6_6 from '@/assets/images/interim-session/DSC02629.JPG'
 import is6_7 from '@/assets/images/interim-session/DSC03099.JPG'
 import is6_8 from '@/assets/images/interim-session/DSC03437.JPG'
 
+import is7Cover from '@/assets/images/interim-session/is-7.webp'
+import is7Hero from '@/assets/images/interim-session/is-7-hero.webp'
+import is7_1 from '@/assets/images/interim-session/is-7-1.webp'
+import is7_2 from '@/assets/images/interim-session/is-7-2.webp'
+import is7_3 from '@/assets/images/interim-session/is-7-3.webp'
+import is7_4 from '@/assets/images/interim-session/is-7-4.webp'
+import is7_5 from '@/assets/images/interim-session/is-7-5.webp'
+import is7_6 from '@/assets/images/interim-session/is-7-6.webp'
+import is7_7 from '@/assets/images/interim-session/is-7-7.webp'
+import is7_8 from '@/assets/images/interim-session/is-7-8.webp'
+
 export type StatCard = { value: string; label: Translation }
 
 export type Initiative = { title: Translation; description: Translation }
 
 export type LegalBasis = { text: Translation; docHref: string }
 
-export type ContentBlock = { type: 'text' | 'quote'; text: Translation }
+export type ContentBlock =
+    | { type: 'text' | 'quote'; text: Translation }
+    /** Inline list inside the article (e.g. working group reports): **title** — description */
+    | { type: 'list'; title?: Translation; items: Initiative[] }
 
 export type InterimSessionDetail = {
     heroImage?: string
+    /** background-position for the hero image, so faces are not cropped (default: center) */
+    heroImagePosition?: string
     heroTitle?: Translation
     gallery?: string[]
     paragraph: Translation
+    /** Optional heading above the stat cards */
+    statsTitle?: Translation
     stats: StatCard[]
     contentBlocks?: ContentBlock[]
     initiatives?: Initiative[]
@@ -419,6 +437,260 @@ export const interimSessions: InterimSession[] = [
                         en: 'With gratitude to Deputy Prime Minister Khodjaev, to Mr. Andi Aranitasi (EBRD Head of Uzbekistan) for moderating, and to the FIC members whose preparation made the day count.',
                         ru: 'С благодарностью заместителю Премьер-министра Ходжаеву, г-ну Анди Аранитаси (глава ЕБРР в Узбекистане) за модерацию и членам СИИ, чья подготовка сделала этот день значимым.',
                         uz: 'Boş vazir örinbosari Xöjayevga, moderatorlik qilgani uçun janob Andi Aranitasiga (EBRDning Özbekistondagi rahbari) va tayyorgarligi bilan bu kunni mazmunli qilgan XIK a’zolariga minnatdorçilik bildiramiz.',
+                    },
+                },
+            ],
+        },
+    },
+    {
+        id: 7,
+        code: 'IS-7',
+        cover: is7Cover,
+        date: {
+            en: '25 November 2026',
+            ru: '25 ноября 2026',
+            uz: '2026-yil 25-noyabr',
+        },
+        note: {
+            en: 'Opened by Minister L. Kudratov with all 45 Council members. The co-chairs of 11 working groups reported on progress; ITOCHU and Deutsche Bank joined the Council',
+            ru: 'Открыл министр Л. Кудратов при участии всех 45 членов Совета. Сопредседатели 11 рабочих групп доложили о ходе работы; новыми членами Совета стали ITOCHU и Deutsche Bank',
+            uz: 'Majlisni vazir L. Qudratov oçib berdi, unda Kengaşning barça 45 a’zosi iştirok etdi. 11 ta işçi guruh hamraislari ma’ruza qildi; ITOCHU va Deutsche Bank Kengaşning yangi a’zolari böldi',
+        },
+        hasDetail: true,
+        detail: {
+            heroImage: is7Hero,
+            heroImagePosition: 'center 40%',
+            heroTitle: {
+                en: 'VII Interim Session of the Council',
+                ru: 'VII промежуточная сессия Совета',
+                uz: 'Kengaşning VII oraliq majlisi',
+            },
+            gallery: [is7_1, is7_2, is7_3, is7_4, is7_5, is7_6, is7_7, is7_8],
+            paragraph: {
+                en: 'On 25 November, the VII Interim Session of the Foreign Investors Council under the President of the Republic of Uzbekistan took place in Tashkent. All 45 members of the Council took part, together with representatives of international financial institutions and government agencies, to review progress on the road to the 5th Plenary Session.',
+                ru: '25 ноября в Ташкенте состоялась VII промежуточная сессия Совета иностранных инвесторов при Президенте Республики Узбекистан. В ней приняли участие все 45 членов Совета, а также представители международных финансовых институтов и государственных ведомств. Участники подвели промежуточные итоги работы на пути к V Пленарной сессии.',
+                uz: '25-noyabr kuni Toşkentda Özbekiston Respublikasi Prezidenti huzuridagi Xorijiy investorlar kengaşining VII oraliq majlisi bölib ötdi. Unda Kengaşning barça 45 a’zosi, şuningdek xalqaro moliya institutlari va davlat idoralari vakillari iştirok etdi. Iştirokçilar V Yalpi majlisga qadar amalga oşirilgan işlarning oraliq yakunlarini sarhisob qilişdi.',
+            },
+            statsTitle: {
+                en: 'The 2025/2026 plenary year in figures',
+                ru: 'Пленарный год 2025/2026 в цифрах',
+                uz: '2025/2026 yalpi yili raqamlarda',
+            },
+            stats: [
+                {
+                    value: '45',
+                    label: {
+                        en: 'members of the Association — investor engagement up fivefold',
+                        ru: 'членов Ассоциации — вовлечённость инвесторов выросла в пять раз',
+                        uz: 'Assotsiatsiya a’zosi — investorlar faolligi besh barobar oşdi',
+                    },
+                },
+                {
+                    value: '12',
+                    label: {
+                        en: 'inter-agency working groups',
+                        ru: 'межведомственных рабочих групп',
+                        uz: 'idoralararo işçi guruh',
+                    },
+                },
+                {
+                    value: '120',
+                    label: {
+                        en: 'investor initiatives worked through with government agencies',
+                        ru: 'инициатив инвесторов проработаны с государственными ведомствами',
+                        uz: 'investor taşabbusi davlat idoralari bilan birgalikda işlab çiqildi',
+                    },
+                },
+                {
+                    value: '8',
+                    label: {
+                        en: 'legal acts developed with the Council’s participation',
+                        ru: 'нормативно-правовых актов разработано при участии Совета',
+                        uz: 'normativ-huquqiy hujjat Kengaş iştirokida işlab çiqildi',
+                    },
+                },
+                {
+                    value: '41',
+                    label: {
+                        en: 'new initiatives prepared since the 4th Plenary Session',
+                        ru: 'новая инициатива подготовлена после IV Пленарной сессии',
+                        uz: 'yangi taşabbus IV Yalpi majlisdan keyin tayyorlandi',
+                    },
+                },
+                {
+                    value: '7',
+                    label: {
+                        en: 'countries united in the Regional Alliance of Investment Councils of Central Asia and the Caucasus',
+                        ru: 'стран объединил Региональный альянс инвестиционных советов Центральной Азии и Кавказа',
+                        uz: 'davlat Markaziy Osiyo va Kavkaz investitsiya kengaşlarining mintaqaviy ittifoqida birlaşdi',
+                    },
+                },
+            ],
+            contentBlocks: [
+                {
+                    type: 'text',
+                    text: {
+                        en: 'The session was opened by H.E. Laziz Kudratov, Minister of Investment, Industry and Trade of the Republic of Uzbekistan, and moderated by Andi Aranitasi, Director, Head of Uzbekistan, EBRD. Welcoming remarks were also delivered by Kanokpan Lao-Araya, Country Director for Uzbekistan, Asian Development Bank, and Neil McKain, Regional Manager for Uzbekistan and Turkmenistan, International Finance Corporation.',
+                        ru: 'Сессию открыл Министр инвестиций, промышленности и торговли Республики Узбекистан Лазиз Кудратов. Модератором выступил Анди Аранитаси, директор, глава представительства ЕБРР в Узбекистане. С приветственным словом также выступили Канокпан Лао-Арая, страновой директор Азиатского банка развития по Узбекистану, и Нил МакКейн, региональный менеджер Международной финансовой корпорации по Узбекистану и Туркменистану.',
+                        uz: 'Majlisni Özbekiston Respublikasi investitsiyalar, sanoat va savdo vaziri Laziz Qudratov oçib berdi. Majlis moderatori — YTTBning Özbekistondagi vakolatxonasi rahbari, direktori Andi Aranitasi. Şuningdek, Osiyo taraqqiyot bankining Özbekiston böyiça mamlakat direktori Kanokpan Lao-Araya va Xalqaro moliya korporatsiyasining Özbekiston va Turkmaniston böyiça mintaqaviy menejeri Nil Makkeyn tabrik sözi bilan çiqiş qildi.',
+                    },
+                },
+                {
+                    type: 'text',
+                    text: {
+                        en: 'Aziz Gafurov, Head of the FIC Secretariat, presented “Foreign Investors Council – A Platform of Opportunities”, outlining the results of the 2025/2026 plenary year. Over the year, 3 new analytical reports were published, including “Building TIFC around Investor Needs”.',
+                        ru: 'Руководитель Секретариата СИИ Азиз Гафуров представил доклад «Совет иностранных инвесторов – платформа возможностей» и итоги пленарного года 2025/2026. За год выпущены 3 новых аналитических доклада, в том числе «Building TIFC around Investor Needs».',
+                        uz: 'XIK Kotibiyati rahbari Aziz Ğafurov “Xorijiy investorlar kengaşi — imkoniyatlar platformasi” mavzusida ma’ruza qilib, 2025/2026 yalpi yili yakunlarini taqdim etdi. Yil davomida 3 ta yangi tahliliy hisobot, jumladan “Building TIFC around Investor Needs” naşr etildi.',
+                    },
+                },
+                {
+                    type: 'text',
+                    text: {
+                        en: 'The co-chairs of 11 inter-agency working groups then reported on progress and next steps, followed by comments from Minister Kudratov and representatives of the relevant ministries and agencies.',
+                        ru: 'Затем сопредседатели 11 межведомственных рабочих групп доложили о проделанной работе и дальнейших шагах. Доклады прокомментировали Министр Лазиз Кудратов и представители профильных министерств и ведомств.',
+                        uz: 'Söngra 11 ta idoralararo işçi guruh hamraislari amalga oşirilgan işlar va keyingi qadamlar haqida ma’ruza qilişdi. Ma’ruzalar yuzasidan vazir Laziz Qudratov hamda tegişli vazirlik va idoralar vakillari öz fikrlarini bildirdi.',
+                    },
+                },
+                {
+                    type: 'list',
+                    title: {
+                        en: 'Working group reports',
+                        ru: 'Доклады рабочих групп',
+                        uz: 'Işçi guruhlar ma’ruzalari',
+                    },
+                    items: [
+                        {
+                            title: {
+                                en: 'Development of the Alternative Investment Market',
+                                ru: 'Развитие рынка альтернативных инвестиций',
+                                uz: 'Muqobil investitsiyalar bozorini rivojlantiriş',
+                            },
+                            description: { en: 'Vision Invest', ru: 'Vision Invest', uz: 'Vision Invest' },
+                        },
+                        {
+                            title: {
+                                en: 'Further Improvement of the Financial Sector and Banking System',
+                                ru: 'Дальнейшее совершенствование финансового сектора и банковской системы',
+                                uz: 'Moliya sektori va bank tizimini yanada takomillaştiriş',
+                            },
+                            description: { en: 'TBC Bank Uzbekistan', ru: 'TBC Bank Uzbekistan', uz: 'TBC Bank Uzbekistan' },
+                        },
+                        {
+                            title: {
+                                en: 'Implementation of Responsible Business Conduct Rules',
+                                ru: 'Внедрение правил ответственного ведения бизнеса',
+                                uz: 'Mas’uliyatli tadbirkorlik qoidalarini joriy etiş',
+                            },
+                            description: { en: 'Crowe Uzbekistan', ru: 'Crowe Uzbekistan', uz: 'Crowe Uzbekistan' },
+                        },
+                        {
+                            title: {
+                                en: 'Development of the Draft Corporate Governance Code',
+                                ru: 'Разработка проекта Кодекса корпоративного управления',
+                                uz: 'Korporativ boşqaruv kodeksi loyihasini işlab çiqiş',
+                            },
+                            description: {
+                                en: 'Curtis, Mallet-Prevost, Colt & Mosle LLP',
+                                ru: 'Curtis, Mallet-Prevost, Colt & Mosle LLP',
+                                uz: 'Curtis, Mallet-Prevost, Colt & Mosle LLP',
+                            },
+                        },
+                        {
+                            title: {
+                                en: 'Improving Tax Policy',
+                                ru: 'Совершенствование налоговой политики',
+                                uz: 'Soliq siyosatini takomillaştiriş',
+                            },
+                            description: { en: 'EY', ru: 'EY', uz: 'EY' },
+                        },
+                        {
+                            title: {
+                                en: 'Improving Investment Policy',
+                                ru: 'Совершенствование инвестиционной политики',
+                                uz: 'Investitsiya siyosatini takomillaştiriş',
+                            },
+                            description: { en: 'EY', ru: 'EY', uz: 'EY' },
+                        },
+                        {
+                            title: {
+                                en: 'Land Issues',
+                                ru: 'Земельные вопросы',
+                                uz: 'Yer masalalari',
+                            },
+                            description: { en: 'Kosta Legal', ru: 'Kosta Legal', uz: 'Kosta Legal' },
+                        },
+                        {
+                            title: {
+                                en: 'Energy-Related Issues',
+                                ru: 'Вопросы энергетики',
+                                uz: 'Energetika masalalari',
+                            },
+                            description: {
+                                en: 'EDF Power Solutions and ACWA Power',
+                                ru: 'EDF Power Solutions и ACWA Power',
+                                uz: 'EDF Power Solutions va ACWA Power',
+                            },
+                        },
+                        {
+                            title: {
+                                en: 'Ecology and the Circular Economy',
+                                ru: 'Экология и циркулярная экономика',
+                                uz: 'Ekologiya va aylanma iqtisodiyot',
+                            },
+                            description: { en: 'Coca-Cola CCI', ru: 'Coca-Cola CCI', uz: 'Coca-Cola CCI' },
+                        },
+                        {
+                            title: {
+                                en: 'Digitalization and Artificial Intelligence',
+                                ru: 'Цифровизация и искусственный интеллект',
+                                uz: 'Raqamlaştiriş va sun’iy intellekt',
+                            },
+                            description: {
+                                en: 'VEON (Beeline Uzbekistan)',
+                                ru: 'VEON (Beeline Uzbekistan)',
+                                uz: 'VEON (Beeline Uzbekistan)',
+                            },
+                        },
+                        {
+                            title: {
+                                en: 'Development of the Tashkent International Financial Centre',
+                                ru: 'Развитие Ташкентского международного финансового центра',
+                                uz: 'Toşkent xalqaro moliya markazini rivojlantiriş',
+                            },
+                            description: { en: 'J.P. Morgan', ru: 'J.P. Morgan', uz: 'J.P. Morgan' },
+                        },
+                    ],
+                },
+                {
+                    type: 'text',
+                    text: {
+                        en: 'During the tour de table “FIC 2026 Strategy Dialogue: Bridging Investor Perspectives and Policy Goals”, Council members put forward new proposals to further improve Uzbekistan’s investment climate.',
+                        ru: 'В ходе круглого стола «Стратегический диалог СИИ 2026: сближение позиций инвесторов и целей государственной политики» члены Совета выдвинули новые предложения по дальнейшему улучшению инвестиционного климата Узбекистана.',
+                        uz: '“XIK 2026 strategik muloqoti: investorlar qaraşlari va davlat siyosati maqsadlarini uyğunlaştiriş” mavzusidagi davra suhbati davomida Kengaş a’zolari Özbekiston investitsiya muhitini yanada yaxşilaş böyiça yangi takliflarni ilgari surdi.',
+                    },
+                },
+                {
+                    type: 'quote',
+                    text: {
+                        en: 'ITOCHU Corporation (Japan) and Deutsche Bank AG (Germany) were welcomed as new members of the Council and received their membership certificates.',
+                        ru: 'Новыми членами Совета стали ITOCHU Corporation (Япония) и Deutsche Bank AG (Германия) — им вручены сертификаты членов Совета.',
+                        uz: 'ITOCHU Corporation (Yaponiya) va Deutsche Bank AG (Germaniya) Kengaşning yangi a’zolari böldi — ularga Kengaş a’zoligi sertifikatlari topşirildi.',
+                    },
+                },
+                {
+                    type: 'text',
+                    text: {
+                        en: 'The session was closed by Minister Kudratov. Preparations are now under way for the 5th Plenary Session of the Council, to be held in June 2027 within the Tashkent International Investment Forum.',
+                        ru: 'Сессию завершил Министр Лазиз Кудратов. Начата подготовка к V Пленарной сессии Совета, которая пройдёт в июне 2027 года в рамках Ташкентского международного инвестиционного форума.',
+                        uz: 'Majlisni vazir Laziz Qudratov yakunladi. Kengaşning 2027-yil iyun oyida Toşkent xalqaro investitsiya forumi doirasida bölib ötadigan V Yalpi majlisiga tayyorgarlik boşlandi.',
+                    },
+                },
+                {
+                    type: 'text',
+                    text: {
+                        en: 'We thank all participants for their contribution to strengthening the dialogue between foreign investors and the Government of Uzbekistan.',
+                        ru: 'Благодарим всех участников за вклад в укрепление диалога между иностранными инвесторами и Правительством Узбекистана.',
+                        uz: 'Özbekiston Hukumati va xorijiy investorlar örtasidagi muloqotni mustahkamlaşga qöşgan hissalari uçun barça iştirokçilarga minnatdorlik bildiramiz.',
                     },
                 },
             ],

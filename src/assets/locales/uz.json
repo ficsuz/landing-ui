@@ -199,7 +199,7 @@
         "gdp": "YaIM (2026 maqsad — >150 mlrd dollar)",
         "gdpGrowth": "YaIM ösişi (XVF, 2025)",
         "foreignInflow": "Xorijiy investitsiyalar oqimi",
-        "rating": "Fitch va S&P reytingi; Moody's Ba3 (musbat istiqbol)",
+        "rating": "S&P reytingi (2026-yil noyabr); Fitch — BB (ijobiy prognoz), Moody's — Ba2",
         "reserves": "Oltin-valyuta zahiralari (+35%)",
         "inflation": "Inflyatsiya (bir yil avval 9,8% edi)",
         "exportGrowth": "Eksport ösişi (~32 mlrd dollar)",
@@ -246,7 +246,7 @@
         "introEyebrow": "Umumiy köriniş",
         "introHeading": "Özbekiston — Yevrosiyoning eng jadal rivojlanayotgan iqtisodiyotlaridan biri",
         "intro1": "2017-yildan buyon Özbekiston Yevrosiyodagi eng yirik iqtisodiy transformatsiyalardan birini amalga oşirdi. Valyuta bozorining liberallaştirilişi, soliq va sud-huquq islohotlari, kapital bozorlarining oçilişi hamda xususiylaştiriş ilgari yopiq bölgan iqtisodiyotni mintaqaning eng jadal rivojlanayotgan investitsiya yönalişlaridan biriga aylantirdi. Bugungi kunda mamlakat Markaziy Osiyodagi eng yirik aholi bozoriga ega bölib, aholisi taxminan 37,7 million kişini taşkil etadi va içki talab barqaror ösib bormoqda.",
-        "intro2": "2025-yil uşbu yönalişning töğriligini yana bir bor tasdiqladi. YAIM ösişi 7,7% ga yetib, aksariyat prognozlardan yuqori böldi; inflyatsiya 7,3% gaça pasaydi, işsizlik darajasi esa 4,8% ni taşkil etdi. Fitch yetti yil içida ilk bor suveren reytingni BB darajasiga oşirdi, S&P BB reytingini tasdiqladi, Moody's esa Ba3 reytingini saqlab qolib, prognozni «ijobiy»ga yaxşiladi. Jahon Savdo Taşkilotiga a'zo böliş jarayoni yakunlaniş arafasida bölib, bu 2017-yilgi valyuta liberallaşuvidan buyon iqtisodiyotning eng muhim tarkibiy oçilişidir.",
+        "intro2": "2025-yil uşbu yönalişning töğriligini yana bir bor tasdiqladi. YAIM ösişi 7,7% ga yetib, aksariyat prognozlardan yuqori böldi; inflyatsiya 7,3% gaça pasaydi, işsizlik darajasi esa 4,8% ni taşkil etdi. Fitch yetti yil içida ilk bor suveren reytingni BB darajasiga oşirdi; 2026-yilda esa Moody's reytingni Ba2 darajasiga, S&P BB+ darajasiga kötardi. Jahon Savdo Taşkilotiga a'zo böliş jarayoni yakunlaniş arafasida bölib, bu 2017-yilgi valyuta liberallaşuvidan buyon iqtisodiyotning eng muhim tarkibiy oçilişidir.",
         "timeline": {
             "eyebrow": "Töqqiz yil islohotlar",
             "title": "Islohotlar traektoriyasi",
@@ -329,7 +329,7 @@
             "title": "Kotibiyat funksiyalari",
             "items": [
                 "yalpi va oraliq majlislarni taşkil etiş",
-                "11 ta işçi guruh faoliyatini muvofiqlaştiriş",
+                "işçi guruhlar faoliyatini muvofiqlaştiriş",
                 "investorlar bilan kundalik hamkorlik",
                 "taşabbuslarni yiğiş va ilgari suriş",
                 "Kengaşni tahliliy qöllab-quvvatlaş"
@@ -505,12 +505,12 @@
             {
                 "type": "Yalpi majlis",
                 "date": "2025-yil 11-iyun",
-                "summary": "III TIIF doirasida Prezident raisligida ötkazildi. Natijada — 120 taşabbusdan iborat yöl xaritasiga ega PQ-226, jumladan törtta işçi guruh taşkil etilişi"
+                "summary": "IV TIIF doirasida Prezident raisligida ötkazildi. Natijada — 22 taşabbusdan iborat yöl xaritasiga ega PQ-226, jumladan işçi guruhlarning kengaytirilişi va qayta taşkil etilişi."
             },
             {
                 "type": "Yalpi majlis",
                 "date": "2026-yil 18-iyun",
-                "summary": ""
+                "summary": "Prezident raisligida Xalqaro kongress markazida ötkazildi. Kengaş 23 ta tarmoqdagi 85 ta kompaniyani birlaştirgan mustaqil assotsiatsiya maqomini oldi; 120 ta taklif 7 ta ustuvor yönalişga jamlanib, yagona «yöl xaritasi»ni işlab çiqiş topşirildi."
             }
         ],
         "groups": {
@@ -529,7 +529,7 @@
         },
         "interagencyGroups": {
             "i1": {
-                "name": "Muqobil investitsiya fondlari töğrisidagi qonun loyihasini işlab çiqiş böyiça işçi guruh",
+                "name": "Muqobil investitsiyalar bozorini rivojlantiriş böyiça işçi guruh",
                 "description": "Xorijiy investorlar uçun mavjud moliyaviy vositalarni kengaytiriş va xilma-xil kapital jalb etiş maqsadida muqobil investitsiya fondlari uçun zamonaviy qonunçilik bazasini işlab çiqiş."
             },
             "i2": {
@@ -541,19 +541,19 @@
                 "description": "Özbekistonda faoliyat yurituvçi kompaniyalar orasida ESG standartlari va mas'uliyatli tadbirkorlik amaliyotlarini tarğib qiliş, OECD Köpmillatli korxonalar uçun körsatmalariga muvofiqlaştiriş."
             },
             "i4": {
-                "name": "Xorijiy kompaniyalar uçun malakali kadrlar tayyorlaş böyiça işçi guruh",
+                "name": "Boşqaruv könikmalarini rivojlantiriş va malakali kadrlar tayyorlaş böyiça işçi guruh",
                 "description": "Özbekistonda faoliyat yurituvçi xalqaro kompaniyalar talablariga javob beradigan mahalliy kadrlarni kasbiy tayyorlaş va malakasini oşiriş dasturlarini işlab çiqiş."
             },
             "i5": {
-                "name": "Mahalliy kompaniyalarda korporativ boşqaruvni yaxşilaş böyiça işçi guruh",
+                "name": "Korporativ boşqaruv kodeksi loyihasini işlab çiqiş böyiça işçi guruh",
                 "description": "Özbek kompaniyalarida korporativ boşqaruv standartlarini takomillaştiriş, direktorlar kengaşi, şaffoflik va hisobdorlik böyiça eng yaxşi amaliyotlarni rivojlantiriş."
             },
             "i6": {
-                "name": "Soliq ma'muriyatçiligini yaxşilaş böyiça işçi guruh",
+                "name": "Soliq va investitsiya siyosatini takomillaştiriş böyiça işçi guruh",
                 "description": "Soliq ma'muriyatçilik tartib-qoidalarini soddalaştiriş, korxonalarga ma'muriy yukni kamaytiriş, soliq tizimining şaffofligini oşiriş va nizolarni hal qilişning samarali mexanizmlarini rivojlantiriş."
             },
             "i7": {
-                "name": "Yer ajratiş tartib-taomillarini takomillaştiriş böyiça işçi guruh",
+                "name": "Yer masalalari böyiça işçi guruh",
                 "ministry": "Kadastr agentligi",
                 "description": "Yer ajratiş tartib-taomillarini soddalaştiriş va tezlaştiriş, yer resurslaridan foydalaniş strategiyasini şakllantiriş."
             },
@@ -563,7 +563,7 @@
                 "description": "Elektr energiyasini taqsimlaş sohasiga xususiy investitsiyalarni jalb etiş, tarmoqlarni rivojlantiriş rejasini işlab çiqiş va huquqiy-soliq rejimining barqarorligini ta'minlaş."
             },
             "i9": {
-                "name": "Aylanma iqtisodiyot böyiça işçi guruh",
+                "name": "Ekologiya va aylanma iqtisodiyot böyiça işçi guruh",
                 "ministry": "Ekologiya davlat qömitasi",
                 "description": "Aylanma iqtisodiyot tamoyillarini joriy etiş, çiqindilarni qayta işlaş va resurslarni tejaşni rağbatlantiriş, xorijiy kompaniyalar orasida barqaror işlab çiqariş amaliyotlarini qöllab-quvvatlaş."
             },
@@ -991,32 +991,16 @@
                     "title": "Xorijiy investorlar kengaşining törtinçi yalpi majlisi",
                     "cardTitle": "Xorijiy investorlar kengaşining törtinçi yalpi majlisi, 2026-yil",
                     "paragraphs": [
-                        "Xalqaro kongress markazi, Prezident raisligida va YeTTB Prezidenti iştirokida. 40 dan ortiq taşabbus tanlab olindi; biznes uçun asosiy soliq stavkalari 2028-yilgaça özgarmas qoladi. Natijada — 2025-yil 18-iyuldagi PQ-226 (2025-yil 21-iyulda kuçga kirdi).",
-                        "2025-yil 11-iyunda Xalqaro kongress markazida Özbekiston Respublikasi Prezidenti raisligida va YeTTB Prezidenti iştirokida Xorijiy investorlar kengaşining uçinçi yalpi majlisi bölib ötdi. Majlisda Masdar, ACWA, Indorama, Vision Invest, DataVolt, VEON, Boeing, SpaceX, Meta, Franklin Templeton, TotalEnergies va boşqa kompaniyalar rahbarlari, şuningdek OECD, IFC, OTB va Islom taraqqiyot banki vakillari qatnaşdi.",
-                        "Platformaning samaradorligi ta’kidlandi: YeTTB bir yilda Özbekistonga rekord — taxminan 1 mlrd dollar sarmoya kiritib, mamlakatning mintaqadagi eng yirik hamkoriga aylandi; xususiy sektor bilan qöşma loyihalar hajmi 1 mlrd dollardan oşdi; yetakçi energetika kompaniyalari «yaşil» iqtisodiyotga 8 mlrd dollardan ortiq investitsiya kiritdi.",
-                        "Biznes uçun asosiy soliq stavkalari 2028-yilgaça özgarmasligi e’lon qilindi; ikki yil içida xorijiy kapitalli 5 500 ta yangi korxona taşkil etilib, umumiy soni 16 000 taga yetdi.",
-                        "Majlis uçun 40 dan ortiq taşabbus tanlab olindi. Majlis yakunlari böyiça 2025-yil 18-iyuldagi PQ-226-son Prezident qarori qabul qilinib, «yöl xaritasi» tasdiqlandi va Kengaş Kotibiyatini mustaqil yuridik şaxsga aylantiriş rasmiylaştirildi."
-                    ],
-                    "statsTitle": "PQ-226 QARORI BILAN NIMALAR MUSTAHKAMLANDI",
-                    "statsLabels": [
-                        "Taşabbuslar",
-                        "Işçi guruhlar",
-                        "18-07-2025 yil",
-                        "Majlis uçun tanlangan taşabbuslar",
-                        "Asosiy soliq stavkalari muzlatildi",
-                        "Xorijiy kapitalli korxonalar",
-                        "Işga tuşirilgan DXŞ loyihalari",
-                        "«Yaşil» iqtisodiyotga investitsiyalar",
-                        "YeTTBning bir yillik rekord investitsiyasi"
-                    ],
-                    "statsValues": ["22", "8", "PQ-226", "40+", "2028", "16 000", "$4,5 mlrd", "$8 mlrd", "~$1 mlrd"],
-                    "initiativesList": [
-                        "III yalpi majlis takliflari va taşabbuslarini amalga oşiriş böyiça Harakatlar rejasi tasdiqlandi (1-ilova)",
-                        "Kengaşning özbek tomoni yangilangan tarkibi tasdiqlandi (2-ilova)",
-                        "Kengaşga vazirlik va idoralar rahbarlari hamda xodimlarini jalb qilgan holda yönalişlar böyiça işçi guruhlar taşkil etiş huquqi berildi",
-                        "Kengaş Kotibiyati xalqaro moliya institutlari iştirokida nodavlat notijorat taşkilot sifatida taşkil etildi (PQ-4519 ning 29–31-bandlari yangi tahriri); rahbar Ijroiya qömitasi bilan kelişilgan holda tayinlanadi",
-                        "«Yagona investitsiya platformasi» axborot tizimini joriy etiş (mas’ul — Boş vazir örinbosari J. Xöjayev)",
-                        "Ijro ustidan nazorat — Boş vazir A. N. Aripov"
+                        "Özbekiston Respublikasi Prezidenti Şavkat Mirziyoyev raisligida 2026-yil 18-iyun kuni Xalqaro kongress markazida Xorijiy investorlar kengaşining navbatdagi yalpi yiğilişi bölib ötdi. Tadbirda Yevropa tiklaniş va taraqqiyot banki prezidenti Odil Reno-Basso, yetakçi xorijiy kompaniyalar, banklar va moliyaviy institutlar rahbarlari hamda Markaziy Osiyo va Kavkaz mamlakatlaridagi investorlar kengaşlarining a’zolari bölgan nufuzli xalqaro taşkilot va tuzilmalar vakillari iştirok etdi.",
+                        "Davlatimiz rahbari yiğilişda sözga çiqib, sönggi yillarda Prezident huzuridagi kengaş amaliy islohotlar maydoniga aylanib, mamlakatimiz va jahon investitsiya hamjamiyati örtasidagi işonçli köprik sifatida öz mavqeini mustahkamlaganini ta’kidladi. Kengaş mustaqil assotsiatsiya maqomini olib, mamlakat iqtisodiyotining 23 ta tarmoğida faoliyat yurituvçi 85 ta kompaniyani birlaştirdi. Ijroiya qömitasi tarkibiga Yevropa tiklaniş va taraqqiyot banki, Osiyo taraqqiyot banki hamda Xalqaro moliya korporatsiyasi kiradi.",
+                        "Normativ-huquqiy baza izçil takomillaştirilgani hamkorlikning muhim amaliy natijalaridan biri böldi. Kengaş a’zolarining takliflaridan kelib çiqib, Soliq kodeksiga özgartirişlar kiritildi, moliyaviy tartibga soliş va hisob yuritişning ayrim tartib-taomillari soddalaştirildi, xalqaro moliyaviy hisobot standartlarini qöllaydigan xorijiy kompaniyalar uçun bir qator majburiy talablar bekor qilindi.",
+                        "Şu bilan birga, milliy qonunçilikni xalqaro amaliyotga yanada yaqinlaştiriş böyiça işlar davom etmoqda. «Muqobil investitsiya jamğarmalari töğrisida»gi qonun loyihasi tayyorlandi, Mas’uliyatli biznes yuritiş standartlarini joriy etiş böyiça dastur işlab çiqildi, texnik reglamentlarni xalqaro me’yorlarga muvofiqlaştiriş işlari olib borilmoqda. Bundan taşqari, Özbekiston Iqtisodiy hamkorlik va taraqqiyot taşkilotining (IHTT) xalqaro investitsiyalar va köp millatli korxonalar töğrisidagi deklaratsiyasiga qöşiliş jarayonini boşladi. Keyingi qadam sifatida Toşkent xalqaro moliya markazi töğrisidagi Konstitutsiyaviy qonunni qabul qiliş rejalaştirilmoqda.",
+                        "Kengaşning sohaviy işçi guruhlari faoliyati tizimli tus oldi. Ötgan davr mobaynida moliya bozorini rivojlantiriş, garov qonunçiligini takomillaştiriş, mas’uliyatli biznes yuritiş, soliq ma’murçiligi, energetika, yerdan foydalanişni boşqariş, kasbiy kadrlarni tayyorlaş hamda davlat va investorlar uçun özaro manfaatli bölgan boşqa yönalişlar böyiça 50 dan ortiq uçraşuvlar ötkazildi.",
+                        "Mazkur majlisga tayyorgarlik jarayonida xorijiy hamkorlarning yangi taşabbuslar töplami şakllantirildi. Kelib tuşgan 120 ta taklif investitsiya muhitini yaxşilaş, soliq va kadastr tizimlari, bank-moliya sohasi, korporativ boşqaruv, energetika, şuningdek, sun’iy intellekt va raqamli iqtisodiyotni rivojlantirişni qamrab olgan yettita ustuvor yönalişga birlaştirildi.",
+                        "Valyuta aylanmasini tartibga solişni yanada yengillaştiriş, islomiy suğurta va «yaşil» kreditlaş kabi zamonaviy moliyaviy vositalarni joriy etiş, bank aktivlari bozorini yölga qöyiş hamda ekologik, ijtimoiy va korporativ boşqaruv tamoyillarini keng qöllaş böyiça takliflarga alohida e’tibor qaratildi. Har bir yönaliş böyiça amaliy yeçimlar tayyorlanib, mas’ul ijroçilar belgilab olindi.",
+                        "Prezidentimiz kengaş işbilarmonlarning taşabbuslari davlat siyosatida öz amaliy ifodasini topadigan samarali oçiq muloqot maydoni bölib xizmat qilayotganini ta’kidladi. Şu bois, xalqaro investorlar bilan töğridan-töğri hamkorlikni saqlab qoliş hamda qayta aloqa mexanizmlarini yanada takomillaştiriş muhim ekaniga alohida urğu berildi.",
+                        "Yiğiliş yakunida barça takliflarni umumlaştirib, yagona «yöl xaritasi»ni işlab çiqiş, amalga oşiriş muddatlari va nazorat mexanizmlarini aniq belgilaş topşirildi. Özbekiston Hukumatining investitsiya sohasi uçun mas’ul a’zolari hujjat ijrosining borişi yuzasidan Prezidentga har çorakda hisobot taqdim etib borişi belgilandi.",
+                        "Yiğiliş iştirokçilari özaro manfaatli hamkorlikni yanada kengaytiriş, Yangi Özbekistonning investitsiya jozibadorligini oşiriş, barqaror iqtisodiy ösişni ta’minlaş hamda islohotlarni muvaffaqiyatli davom ettirişga qaratilgan taşabbuslarni birgalikda amalga oşirişdan manfaatdorligini bildirdilar. Şundan söng taqdimotlar, iştirokçilarning çiqişlari hamda kengaş a’zolarining savol-javob sessiyasi bölib ötdi."
                     ]
                 }
             }
@@ -1270,7 +1254,7 @@
         "farrukhKarabaev": "Farrukh Karabaev",
         "rustemMahmammadiev": "Rustem Mahmammadiev",
         "mubinMirzaev": "Mubin Mirzaev",
-        "obidjonKudratov": "Obidjon Kudratov",
+        "obidjonKudratov": "Obidjon Qudratov",
         "botirZahidov": "Botir Zahidov",
         "bexzodMusaev": "Bexzod Musaev",
         "davronVahobov": "Davron Vahobov",
@@ -1290,10 +1274,10 @@
         "husainov": "Uluğbek Husainov",
         "salikhov": "Jasur Salixov",
         "aliev": "Akram Aliyev",
-        "khamidov": "B. Hamidov",
-        "usmanov": "R. Usmanov",
+        "khamidov": "Baxtiyor Hamidov",
+        "usmanov": "Raşid Usmonov",
         "hammerson": "Mark Çarlz Hammerson",
-        "pakChairPos": "Istiqbolli loyihalar milliy agentligi direktori örinbosari, işçi guruh rahbari",
+        "pakChairPos": "Istiqbolli loyihalar milliy agentligi direktorining birinçi örinbosari, işçi guruh rahbari",
         "pakBio": "",
         "hammersonPos": "«Curtis, Mallet-Prevost, Colt & Mosle LLP» kompaniyasi hamkori, işçi guruh rahbari örinbosari",
         "hammersonBio": "",
@@ -1301,6 +1285,8 @@
         "dosimbekovPos": "«EY» kompaniyasining Kavkaz va Markaziy Osiyo böyiça boş hamkori, işçi guruh rahbari örinbosari",
         "posMinEcoFinSecretary": "Iqtisodiyot va moliya vazirligi mas'ul xodimi, işçi guruh kotibi",
         "zaidiPos": "«ACWA» kompaniyasining Özbekiston böyiça mintaqaviy direktori, işçi guruh rahbari örinbosari",
+        "yvesBarlier": "Iv Barlye",
+        "yvesBarlierPos": "EDF kompaniyasining Markaziy Osiyo böyiça vitse-prezidenti, işçi guruh rahbari örinbosari",
         "pekos": "Oleg Pekos",
         "turdiev": "Sadriddin Turdiev",
         "turdievPos": "Kadastr agentligi direktori, işçi guruh rahbari",
@@ -1354,6 +1340,7 @@
         "nodirbekHusanov": "Nodirbek Husanov",
         "khurshedMustafaev": "Khurshed Mustafaev",
         "asrarjonAskarov": "Asrarjon Askarov",
+        "sardorIsakulov": "Sardor Isaqulov",
         "jahongirObidjonov": "Jahongir Obidjonov",
         "nodirbekNasretdinov": "Nodirbek Nasretdinov",
         "askarIsakov": "Askar Isakov",
@@ -1404,6 +1391,8 @@
         "sherzodXodjayevBio": "Şerzod Xodjayev faoliyatini 1998-2001-yillarda Energetika va elektrlaştiriş vazirligida dasturçi-muhandis sifatida boşlagan. 2004-yildan 2010-yilgaça «Özbekenergo» davlat aksiyadorlik kompaniyasida turli lavozimlarda işlagan, 2017-yilgaça kompaniya direktori örinbosari, 2018-yilgaça esa kompaniya direktori bölgan.",
         "azizAbdukhakimovPos": "Ekologiya va iqlim özgarişi milliy qömitasi raisi, işçi guruh rahbari",
         "azizAbdukhakimovBio": "Azizbek Abduhakimov Ekologiya va iqlim özgarişi davlat qömitasi raisi lavozimini egallaydi. U davlat boşqaruvi, turizm va ekologiya sohasida köp yillik tajribaga ega bölib, turli yillarda turizmni rivojlantiriş böyiça Boş vazir örinbosari lavozimida işlagan. Uning rahbarligida atrof-muhitni muhofaza qiliş va iqlim özgarişiga qarşi kuraşiş böyiça tizimli islohotlar amalga oşirilmoqda.",
+        "obidjonKudratovPos": "Ekologiya va iqlim özgarişi milliy qömitasi raisining birinçi örinbosari, işçi guruh rahbari",
+        "obidjonKudratovBio": "Obidjon Qudratov — Ekologiya va iqlim özgarişi milliy qömitasi raisining birinçi örinbosari. Avval Vazirlar Mahkamasining turizm, madaniyat va ommaviy kommunikatsiyalar masalalari kotibiyatiga rahbarlik qilgan, 2023-yilda tabiiy resurslar vazirining, söngra ekologiya, atrof-muhitni muhofaza qiliş va iqlim özgarişi vazirining birinçi örinbosari bölgan.",
         "kazumasaPos": "«Coca-Cola Uzbekistan» kompaniyasi boş menejeri, işçi guruh rahbari örinbosari",
         "kazumasaBio": "Kazumasa Mukae Coca-Cola Bottlers Uzbekistan kompaniyasining boş menejeridir. U içimliklar sanoati va xalqaro kompaniyalarni boşqariş böyiça katta tajribaga ega bölib, kompaniyaning Özbekistondagi operatsion faoliyatini rivojlantirişda muhim rol öynaydi. Uning rahbarligida işlab çiqariş samaradorligini oşiriş va barqaror rivojlanişga qaratilgan taşabbuslar amalga oşirilmoqda.",
         "olimjonPos": "Raqamli texnologiyalar vazir örinbosari",
@@ -1422,6 +1411,7 @@
         "posCompetition": "Raqobatni rivojlantiriş va iste'molçilar huquqlarini himoya qiliş qömitasi raisining örinbosari",
         "posStatistics": "Davlat statistika qömitasi raisi örinbosari",
         "posEcologyDeputy": "Ekologiya va iqlim özgarişi böyiça milliy agentligi raisi örinbosari",
+        "posFirstDeputyEcology": "Ekologiya va iqlim özgarişi milliy qömitasi raisining birinçi örinbosari",
         "posEmployment": "Özbekiston Respublikasi bandlik va kambağallikni qisqartiriş vaziri",
         "posLaborMigration": "Taşqi mehnat migratsiyasi agentligi direktori",
         "posChamber": "Savdo-sanoat palatasi raisi",
@@ -1430,7 +1420,7 @@
         "posFirstDeputyJustice": "Adliya vazirining birinçi örinbosari",
         "posHududiy": "«Hududiy elektr tarmoqlari» AJ boşqaruvi raisi",
         "posUzenergo": "«Uzenergosotiş» AJ boşqaruvi raisi",
-        "posYashilEnergiya": "«Yaşil Energiya» MÇJ direktori",
+        "posYashilEnergiya": "«Yaşil Energiya» MÇJ boş direktori",
         "posUztransgaz": "«Uztransgaz» AJ boşqaruvi raisi v.b.",
         "posNappDeputy": "Istiqbolli loyihalar milliy agentligi direktori örinbosari",
         "posActingStockExchange": "«Toşkent» Respublika fond birjasi boşqaruvi raisi v.b.",
@@ -1442,7 +1432,7 @@
         "posRepEbrd": "Yevropa tiklaniş va taraqqiyot banki vakili",
         "posRepFicMembers": "Özbekiston Respublikasi Prezidenti huzuridagi Xorijiy investorlar kengaşi a'zo-kompaniyalari vakillari",
         "posBanksAssociation": "Özbekiston banklari assotsiatsiyasi boş direktori",
-        "posCurrencyExchange": "«Özbekiston Respublika valyuta birjasi» AJ boş direktori",
+        "posCurrencyExchange": "«Özbekiston respublika valyuta birjasi» AJ boş direktori",
         "posCentralBankSecretary": "Markaziy bank mas'ul xodimi, işçi guruh kotibi",
         "posSecretary": "Investitsiyalar, sanoat va savdo vazirligi boşqarma boşliği, işçi guruh kotibi",
         "posBusinessOmbudsman": "Biznes-ombudsman",

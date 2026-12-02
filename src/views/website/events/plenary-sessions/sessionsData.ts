@@ -93,7 +93,6 @@ const base: SessionBase[] = [
         id: 4,
         cover: img4Cover,
         gallery: [img4Cover, img4_2, img4_3, img4_4, img4_5, img4_6, img4_7, img4_8],
-        statCards: [{}, { dark: true }, {}, {}, {}, {}, {}, {}, {}],
         links: [
             { label: 'president.uz', href: 'https://president.uz' },
             { label: 'lex.uz', href: 'https://lex.uz' },

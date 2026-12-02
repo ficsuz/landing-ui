@@ -199,7 +199,7 @@
         "gdp": "GDP (2026 target — >$150 bn)",
         "gdpGrowth": "GDP growth (IMF, 2025)",
         "foreignInflow": "Foreign investment inflow",
-        "rating": "Fitch and S&P rating; Moody's Ba3 (positive outlook)",
+        "rating": "S&P rating (November 2026); Fitch — BB (positive outlook), Moody's — Ba2",
         "reserves": "Gold and foreign exchange reserves (+35%)",
         "inflation": "Inflation (from 9.8% a year earlier)",
         "exportGrowth": "Export growth (~$32 bn)",
@@ -246,7 +246,7 @@
         "introEyebrow": "Overview",
         "introHeading": "Uzbekistan — one of the most dynamic economies in Eurasia",
         "intro1": "Since 2017, Uzbekistan has undergone one of the most significant economic transformations in Eurasia. Liberalization of the foreign exchange market, tax and judicial reforms, capital market development, and privatization have transformed a previously closed economy into one of the region's most dynamic investment destinations. Today, it is the largest market in Central Asia by population, with approximately 37.7 million people and steadily growing domestic demand.",
-        "intro2": "2025 reaffirmed this trajectory. GDP growth reached 7.7%, exceeding most forecasts; inflation declined to 7.3%, while unemployment fell to 4.8%. Fitch upgraded the sovereign rating to BB for the first time in seven years, S&P reaffirmed its BB rating, and Moody's maintained Ba3 while improving the outlook to positive. The country's accession process to the World Trade Organization is nearing completion, marking the most significant structural opening of the economy since the currency liberalization reforms of 2017.",
+        "intro2": "2025 reaffirmed this trajectory. GDP growth reached 7.7%, exceeding most forecasts; inflation declined to 7.3%, while unemployment fell to 4.8%. Fitch upgraded the sovereign rating to BB for the first time in seven years, and in 2026 Moody's raised its rating to Ba2 and S&P to BB+. The country's accession process to the World Trade Organization is nearing completion, marking the most significant structural opening of the economy since the currency liberalization reforms of 2017.",
         "timeline": {
             "eyebrow": "Nine Years of Reforms",
             "title": "Trajectory of Reforms",
@@ -323,7 +323,7 @@
             "title": "Functions of the Secretariat",
             "items": [
                 "Organization of plenary and interim sessions",
-                "Coordination of the activities of 11 working groups",
+                "Coordination of the activities of the working groups",
                 "Daily interaction with investors",
                 "Collection and promotion of initiatives",
                 "Analytical support of the Council"
@@ -495,12 +495,12 @@
             {
                 "type": "Plenary Session",
                 "date": "June 11 - 2025",
-                "summary": "Held within the III TIIF under the chairmanship of the President. As a result — PP-226 with a roadmap of 120 initiatives, including the creation of four working groups"
+                "summary": "Held within the IV TIIF under the chairmanship of the President. As a result — PP-226 with a roadmap of 22 initiatives, including the expansion and restructuring of the working groups."
             },
             {
                 "type": "Plenary Session",
                 "date": "June 18 - 2026",
-                "summary": ""
+                "summary": "Chaired by the President at the International Congress Center. The Council became an independent association of 85 companies from 23 sectors; 120 proposals were grouped into 7 priority areas, and a single roadmap was mandated."
             }
         ],
         "groups": {
@@ -519,7 +519,7 @@
         },
         "interagencyGroups": {
             "i1": {
-                "name": "Working group for Drafting the Law on Alternative Investment Funds",
+                "name": "Working group on the Development of the Alternative Investment Market",
                 "description": "Developing a modern legislative framework for alternative investment funds to attract diversified capital and expand financial instruments available to foreign investors."
             },
             "i2": {
@@ -531,19 +531,19 @@
                 "description": "Promoting ESG standards and responsible business practices among companies operating in Uzbekistan, aligning with OECD Guidelines for Multinational Enterprises."
             },
             "i4": {
-                "name": "Working group on the Training of Professional Personnel for Foreign Companies",
+                "name": "Working group on Management Skills Development and Professional Personnel Training",
                 "description": "Developing programmes for professional training and qualification of local personnel to meet the workforce standards required by international companies operating in Uzbekistan."
             },
             "i5": {
-                "name": "Working group on the Enhancement of Corporate Governance in Local Companies",
+                "name": "Working group on the Development of the Draft Corporate Governance Code",
                 "description": "Improving corporate governance standards in Uzbek companies, developing best practices for boards of directors, transparency and accountability to attract foreign partners."
             },
             "i6": {
-                "name": "Working group on the Improvement of Tax Administration",
+                "name": "Working group on Improving Tax and Investment Policy",
                 "description": "Streamlining tax administration procedures, reducing administrative burden on businesses, improving transparency of the tax system and developing effective dispute resolution mechanisms."
             },
             "i7": {
-                "name": "Working group on the Improvement of Land Allocation Procedures",
+                "name": "Working group on Land Issues",
                 "ministry": "Cadastre Agency",
                 "description": "Simplifying and accelerating land allocation procedures and shaping a land resource utilization strategy."
             },
@@ -553,7 +553,7 @@
                 "description": "Attracting private investment in electricity distribution, developing a network development plan, and ensuring a stable legal and tax regime."
             },
             "i9": {
-                "name": "Working group on Circular Economy",
+                "name": "Working group on Ecology and the Circular Economy",
                 "ministry": "State Committee for Ecology",
                 "description": "Introducing circular economy principles, promoting waste recycling and resource conservation, and supporting sustainable production practices among foreign companies."
             },
@@ -982,32 +982,16 @@
                     "title": "Fourth plenary session of the Foreign Investors Council",
                     "cardTitle": "Fourth plenary session of the Foreign Investors Council, 2026",
                     "paragraphs": [
-                        "International Congress Centre, under the chairmanship of the President and with the participation of the EBRD President. Over 40 initiatives were selected; basic tax rates for businesses will remain unchanged until 2028. As a result — PP-226 of 18.07.2025 (entered into force on 21.07.2025).",
-                        "On June 11, 2025, the third plenary session of the Foreign Investors Council was held at the International Congress Center under the chairmanship of the President of the Republic of Uzbekistan and with the participation of the EBRD President. The session was attended by heads of Masdar, ACWA, Indorama, Vision Invest, DataVolt, VEON, Boeing, SpaceX, Meta, Franklin Templeton, TotalEnergies and other companies, as well as representatives of the OECD, IFC, ADB and the Islamic Development Bank.",
-                        "The effectiveness of the platform was highlighted: the EBRD invested a record amount of approximately $1 billion in Uzbekistan over the year, becoming the country's largest partner in the region; the volume of joint projects with the private sector exceeded $1 billion; leading energy companies invested over $8 billion in the green economy.",
-                        "It was announced that basic tax rates for business will not change until 2028; over two years, 5,500 new enterprises with foreign capital were established, bringing the total to 16,000.",
-                        "More than 40 initiatives were selected for the session. Following the session, Presidential Decree No. PP-226 of July 18, 2025 was adopted, approving the roadmap and formalizing the transformation of the Council Secretariat into an independent legal entity."
-                    ],
-                    "statsTitle": "WHAT WAS ENSHRINED BY DECREE PP-226",
-                    "statsLabels": [
-                        "Initiatives",
-                        "Working groups",
-                        "18-07-2025 year",
-                        "Initiatives selected for the session",
-                        "Basic tax rates frozen until",
-                        "Enterprises with foreign capital",
-                        "PPP projects launched",
-                        "Investments in the «green» economy",
-                        "Record EBRD investment for the year"
-                    ],
-                    "statsValues": ["22", "8", "PP-226", "40+", "2028", "16,000", "$4.5 bn", "$8 bn", "~$1 bn"],
-                    "initiativesList": [
-                        "An Action Plan for implementing the proposals and initiatives of the III plenary session was approved (Annex No. 1)",
-                        "An updated composition of the Uzbek side of the Council was approved (Annex No. 2)",
-                        "The Council was granted the right to create working groups by area, involving heads and staff of ministries and agencies",
-                        "The Council Secretariat was established as a non-governmental non-profit organization with the participation of international financial institutions (new edition of paragraphs 29–31 of PP-4519); the head is appointed in coordination with the Executive Committee",
-                        "Implementation of the «Unified Investment Platform» information system (responsible — Deputy Prime Minister J. Khodjaev)",
-                        "Oversight of execution — Prime Minister A. N. Aripov"
+                        "On June 18, 2026, President of the Republic of Uzbekistan Shavkat Mirziyoyev chaired the next plenary session of the Foreign Investors Council at the International Congress Center. The meeting was attended by President of the European Bank for Reconstruction and Development Odile Renaud-Basso, executives of leading international companies, banks, and financial institutions, as well as representatives of leading international organizations and bodies representing investor councils across Central Asia and the Caucasus.",
+                        "Addressing the meeting, the President noted that in recent years the Council under the President has strengthened its role as an important platform for advancing practical reforms and fostering dialogue between the state and the international business community. Having acquired the status of an independent association, the Council now brings together 85 companies representing 23 sectors of the country's economy. The Executive Committee comprises the European Bank for Reconstruction and Development, the Asian Development Bank, and the International Finance Corporation.",
+                        "A practical result of this cooperation has been the consistent improvement of the regulatory and legal framework. Taking into account the proposals of Council members, amendments have been introduced to the Tax Code, certain financial regulation and accounting procedures have been simplified, while a number of mandatory requirements for foreign companies applying International Financial Reporting Standards have been abolished.",
+                        "At the same time, work continues on the further alignment of national legislation with international practice. A draft Law on Alternative Investment Funds has been prepared, a program for implementing responsible business conduct standards has been developed, while technical regulations are being harmonized with international requirements. In addition, Uzbekistan has begun the process of acceding to the OECD Declaration on International Investment and Multinational Enterprises. The next step will be the adoption of a constitutional law on the Tashkent International Financial Center.",
+                        "The activities of the Council's specialized working groups have become more systematic. Over the past period, more than 50 meetings have been held on issues related to financial market development, the improvement of collateral legislation, responsible business conduct, tax administration, energy, land administration, professional training, and other areas of mutual interest to the state and investors.",
+                        "Preparations for the current meeting enabled the development of a new package of initiatives proposed by foreign partners. The 120 proposals received have been consolidated into seven priority areas covering the improvement of the investment climate, tax and cadastral systems, the banking and financial sector, corporate governance, energy, and the development of artificial intelligence and the digital economy.",
+                        "Particular attention was paid to proposals for the further liberalization of currency regulation, the introduction of modern financial instruments, including Islamic insurance and green lending mechanisms, the development of the market for bank assets, and the wider application of Environmental, Social, and Governance principles. Practical solutions have been prepared, and responsible agencies have been identified for each of these areas.",
+                        "President Shavkat Mirziyoyev noted that the Council remains an effective platform for open dialogue, where business initiatives are put into practice in state policy. In this regard, the President emphasized the importance of maintaining direct engagement with international investors and further improving feedback mechanisms.",
+                        "Following the meeting, the President instructed that all proposals be consolidated into a single roadmap with specific implementation timelines and monitoring mechanisms. Members of the government responsible for the investment portfolio will submit quarterly reports to the President on the implementation of the roadmap.",
+                        "The meeting participants reaffirmed their interest in further expanding mutually beneficial cooperation and implementing joint initiatives aimed at strengthening investment attractiveness, sustainable economic growth, and the successful continuation of reforms in New Uzbekistan. The plenary session continued with thematic presentations, remarks by participants, and a question-and-answer session with Council members."
                     ]
                 }
             }
@@ -1281,10 +1265,10 @@
         "husainov": "Ulugbek Husainov",
         "salikhov": "Jasur Salikhov",
         "aliev": "Akram Aliev",
-        "khamidov": "B. Khamidov",
-        "usmanov": "R. Usmanov",
+        "khamidov": "Bakhtiyar Khamidov",
+        "usmanov": "Rashid Usmanov",
         "hammerson": "Mark Charles Hammerson",
-        "pakChairPos": "Deputy Director of the National Agency for Prospective Projects, Head of the Working Group",
+        "pakChairPos": "First Deputy Director of the National Agency for Prospective Projects, Head of the Working Group",
         "pakBio": "",
         "hammersonPos": "Partner at Curtis, Mallet-Prevost, Colt & Mosle LLP, Deputy Head of the Working Group",
         "hammersonBio": "",
@@ -1292,6 +1276,8 @@
         "dosimbekovPos": "Managing Partner of EY for the Caucasus and Central Asia, Deputy Head of the Working Group",
         "posMinEcoFinSecretary": "Responsible Officer of the Ministry of Economy and Finance, Secretary of the Working Group",
         "zaidiPos": "Regional Director of Acwa Power for Uzbekistan, Deputy Head of the Working Group",
+        "yvesBarlier": "Yves Barlier",
+        "yvesBarlierPos": "Vice-President Central Asia, EDF, Deputy Head of the Working Group",
         "pekos": "Oleg Pekos",
         "turdiev": "Sadriddin Turdiev",
         "turdievPos": "Director of the Cadastre Agency, Head of the Working Group",
@@ -1345,6 +1331,7 @@
         "nodirbekHusanov": "Nodirbek Husanov",
         "khurshedMustafaev": "Khurshed Mustafaev",
         "asrarjonAskarov": "Asrarjon Askarov",
+        "sardorIsakulov": "Sardor Isakulov",
         "jahongirObidjonov": "Jahongir Obidjonov",
         "nodirbekNasretdinov": "Nodirbek Nasretdinov",
         "askarIsakov": "Askar Isakov",
@@ -1395,6 +1382,8 @@
         "sherzodXodjayevBio": "Sherzod Khodjaev began his career in 1998-2001 as a software engineer at the Ministry of Energy and Electrification. From 2004 to 2010 he held various positions at Uzbekenergo State Joint-Stock Company, serving as Deputy Director of the company until 2017 and as its Director until 2018.",
         "azizAbdukhakimovPos": "Chairman of the National Committee for Ecology and Climate Change, Head of the Working Group",
         "azizAbdukhakimovBio": "Aziz Abdukhakimov is the Chairman of the State Committee for Ecology and Climate Change. He has many years of experience in public administration, tourism, and ecology, having served at different times as Deputy Prime Minister responsible for tourism development. Under his leadership, systematic reforms are being implemented for environmental protection and climate change mitigation.",
+        "obidjonKudratovPos": "First Deputy Chairman of the National Committee for Ecology and Climate Change, Head of the Working Group",
+        "obidjonKudratovBio": "Obidjon Kudratov is First Deputy Chairman of the National Committee for Ecology and Climate Change. He previously headed the Cabinet of Ministers' secretariat for tourism, culture and mass communications and in 2023 served as First Deputy Minister of Natural Resources and then First Deputy Minister of Ecology, Environmental Protection and Climate Change.",
         "kazumasaPos": "General Manager of Coca-Cola Uzbekistan, Deputy Head of the Working Group",
         "kazumasaBio": "Kazumasa Mukae is the General Manager of Coca-Cola Bottlers Uzbekistan. He has extensive experience in the beverage industry and international company management, playing a key role in developing the company's operations in Uzbekistan. Under his leadership, initiatives are being implemented to improve production efficiency and promote sustainable development.",
         "olimjonPos": "Deputy Minister of Digital Technologies",
@@ -1413,6 +1402,7 @@
         "posCompetition": "Deputy Chairman of the Committee for Competition Development and Consumer Protection",
         "posStatistics": "Deputy Chairman of the State Statistics Committee",
         "posEcologyDeputy": "Deputy Chairman of the National Agency for Ecology and Climate Change",
+        "posFirstDeputyEcology": "First Deputy Chairman of the National Committee for Ecology and Climate Change",
         "posEmployment": "Minister of Employment and Poverty Reduction of the Republic of Uzbekistan",
         "posLaborMigration": "Director of the Agency for External Labor Migration",
         "posChamber": "Chairman of the Chamber of Commerce and Industry",
@@ -1421,7 +1411,7 @@
         "posFirstDeputyJustice": "First Deputy Minister of Justice",
         "posHududiy": "Chairman of the Board of Hududiy Elektr Tarmoqlari JSC",
         "posUzenergo": "Chairman of the Board of Uzenergosbyt JSC",
-        "posYashilEnergiya": "Director of Yashil Energiya LLC",
+        "posYashilEnergiya": "General Director, Yashil Energiya LLC",
         "posUztransgaz": "Acting Chairman of the Board of Uztransgaz JSC",
         "posNappDeputy": "Deputy Director of the National Agency for Prospective Projects",
         "posActingStockExchange": "Acting Chairman of the Board of the «Toshkent» Republican Stock Exchange",
@@ -1433,7 +1423,7 @@
         "posRepEbrd": "Representative of the European Bank for Reconstruction and Development",
         "posRepFicMembers": "Representatives of member companies of the Foreign Investors Council under the President of the Republic of Uzbekistan",
         "posBanksAssociation": "General Director of the Association of Banks of Uzbekistan",
-        "posCurrencyExchange": "General Director of JSC «Republican Currency Exchange of Uzbekistan»",
+        "posCurrencyExchange": "General Director, Uzbek Republican Currency Exchange JSC",
         "posCentralBankSecretary": "Responsible Officer of the Central Bank, Secretary of the Working Group",
         "posSecretary": "Head of Department at the Ministry of Investments, Industry and Trade, Secretary of the Working Group",
         "posBusinessOmbudsman": "Business Ombudsman",

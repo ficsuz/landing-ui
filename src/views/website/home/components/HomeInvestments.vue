@@ -56,7 +56,7 @@ const { t } = useI18n()
 
 interface Stat {
     prefix?: string
-    num: number | null  // null = non-numeric, no count-up (e.g. "BB")
+    num: number | null  // null = non-numeric, no count-up (e.g. "BB+")
     suffix?: string
     bn?: boolean        // append localized "bn" abbreviation (en: bn, ru: млрд, uz: mlrd)
     decimals?: number
@@ -79,7 +79,7 @@ const stats: Stat[] = [
 const animatedValues = ref<number[]>(stats.map(() => 0))
 
 const formatDisplay = (stat: Stat, animated: number): string => {
-    if (stat.num === null) return 'BB'
+    if (stat.num === null) return 'BB+'
     const n = stat.decimals !== undefined
         ? animated.toFixed(stat.decimals)
         : Math.round(animated)

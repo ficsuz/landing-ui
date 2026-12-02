@@ -351,7 +351,7 @@
                                     <div class="flex flex-col gap-6 min-w-0">
                                         <div class="flex items-center gap-3">
                                             <div class="diamond-wrapper">
-                                                <div class="diamond-inner-person" :style="{ backgroundImage: `url(${item.chairPhoto})` }"></div>
+                                                <div class="diamond-inner-person" :style="{ backgroundImage: cssUrl(item.chairPhoto) }"></div>
                                             </div>
                                             <div class="min-w-0">
                                                 <div class="text-[13px] text-[#000] font-normal leading-tight mb-0.5">
@@ -370,7 +370,7 @@
                                         </div>
                                         <div class="flex items-center gap-3">
                                             <div class="diamond-wrapper">
-                                                <div class="diamond-inner-person" :style="{ backgroundImage: `url(${item.coChairPhoto})` }"></div>
+                                                <div class="diamond-inner-person" :style="{ backgroundImage: cssUrl(item.coChairPhoto) }"></div>
                                             </div>
                                             <div class="min-w-0">
                                                 <div class="text-[13px] text-[#000] font-normal leading-tight mb-0.5">
@@ -438,13 +438,9 @@ import imgErlan2 from '@/assets/images/leaders/erlan2.png'
 import imgAziz2 from '@/assets/images/leaders/aziz2.png'
 import imgSherzodXodjayev from '@/assets/images/leaders/sherzod-xodjayev.png'
 import imgMukae from '@/assets/images/leaders/mukae.png'
-import imgAzizA from '@/assets/images/leaders/aziz-a.png'
 
 import usrXurshid from '@/assets/images/users/xurshid.png'
-import usrAsrar from '@/assets/images/users/asrar.png'
 import usrJaxongir from '@/assets/images/users/jaxongir.png'
-import usrNodirbek from '@/assets/images/users/nodirbek.png'
-import usrAskar from '@/assets/images/users/askar2.png'
 import usrAxadbek from '@/assets/images/users/axadbek.png'
 import usrMaxmud from '@/assets/images/users/maxmud.png'
 import usrFarrux from '@/assets/images/users/farrux.png'
@@ -490,6 +486,9 @@ import usrBayzakova from '@/assets/images/users/diana-bayzakova.jpeg'
 import usrKodirkhodjaev from '@/assets/images/users/saidolim-kodirkhodjaev.jpg'
 import usrTurdimov from '@/assets/images/users/erkinjon-turdimov.jpg'
 import usrKaramatov from '@/assets/images/users/azamat-karamatov.jpg'
+import usrKhamidov from '@/assets/images/users/bakhtiyar-khamidov.jpg'
+import usrIsakulov from '@/assets/images/users/sardor-isakulov.jpg'
+import usrNasretdinov from '@/assets/images/users/nodirbek-nasretdinov.jpg'
 
 import imgAcwaPower from '@/assets/images/brands/acwa-power.png'
 import imgTbc from '@/assets/images/brands/tbc.png'
@@ -607,6 +606,9 @@ type AnyGroup = CWGroup | IWGroup
 function isCWG(g: AnyGroup): g is CWGroup {
     return g.type === 'cwg'
 }
+
+// Quoted, because the inlined placeholder SVG is a data URL with quotes in it, which an unquoted url() rejects.
+const cssUrl = (src: string) => `url("${src}")`
 
 const route = useRoute()
 const router = useRouter()
@@ -822,7 +824,7 @@ const iwgGroups: IWGroup[] = [
         stateMembers: [
             { image: imgTimur, nameKey: 'wg.timur', positionKey: 'wg.posCentralBankChair' },
             { image: usrAkbar, nameKey: 'wg.akbarTashkulov', positionKey: 'wg.posJusticeMinister' },
-            { image: usrPak, nameKey: 'wg.vyacheslavPak', positionKey: 'wg.posNappDeputy' },
+            { image: usrPak, nameKey: 'wg.vyacheslavPak', positionKey: 'wg.posNapp' },
             { image: usrSherzod, nameKey: 'wg.sherzodShermatov', positionKey: 'wg.posDigitalMinister' },
             { image: usrToshov, nameKey: 'wg.tashov', positionKey: 'wg.posActingStockExchange' },
             { image: usrKaramatov, nameKey: 'wg.karamatov', positionKey: 'wg.posItPark' },
@@ -859,11 +861,11 @@ const iwgGroups: IWGroup[] = [
         coChairBioKey: 'wg.spartakText',
         stateMembers: [
             { image: usrAxadbek, nameKey: 'wg.ahadbek', positionKey: 'wg.posDeputyEcoFin' },
-            { image: usrPak, nameKey: 'wg.vyacheslavPak', positionKey: 'wg.posNappDeputy' },
+            { image: usrPak, nameKey: 'wg.vyacheslavPak', positionKey: 'wg.posNapp' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: usrFayzibayev, nameKey: 'wg.fayzibaev', positionKey: 'wg.posDeputyTax' },
             { image: usrToshov, nameKey: 'wg.tashov', positionKey: 'wg.posActingStockExchange' },
-            { image: defaultAvatar, nameKey: 'wg.khamidov', positionKey: 'wg.posBanksAssociation' },
+            { image: usrKhamidov, nameKey: 'wg.khamidov', positionKey: 'wg.posBanksAssociation' },
             { image: defaultAvatar, nameKey: 'wg.usmanov', positionKey: 'wg.posCurrencyExchange' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },
@@ -888,11 +890,11 @@ const iwgGroups: IWGroup[] = [
         coChairPositionKey: 'wg.veraPos',
         coChairBioKey: 'wg.veraBio',
         stateMembers: [
-            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posDeputyJustice' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrIlxom, nameKey: 'wg.ilkhom', positionKey: 'wg.posFirstDeputyEcoFin' },
             { image: usrFeruza, nameKey: 'wg.feruzaEshmatova', positionKey: 'wg.posOmbudsperson' },
             { image: usrBuriyev, nameKey: 'wg.buriev', positionKey: 'wg.posBusinessOmbudsman' },
-            { image: usrObidjon, nameKey: 'wg.obidjonKudratov', positionKey: 'wg.posEcologyDeputy' },
+            { image: usrObidjon, nameKey: 'wg.obidjonKudratov', positionKey: 'wg.posFirstDeputyEcology' },
             { image: usrMarat, nameKey: 'wg.maratJuraev', positionKey: 'wg.posDeputyPoverty' },
             { image: defaultAvatar, nameKey: 'wg.byPositionShort', positionKey: 'wg.posFirstDeputyAntiCorruption' },
             { image: usrFarrux, nameKey: 'wg.farrukhKarabaev', positionKey: 'wg.posCompetition' },
@@ -950,7 +952,7 @@ const iwgGroups: IWGroup[] = [
         coChairPositionKey: 'wg.hammersonPos',
         coChairBioKey: 'wg.hammersonBio',
         stateMembers: [
-            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posDeputyJustice' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrIlxom, nameKey: 'wg.ilkhom', positionKey: 'wg.posFirstDeputyEcoFin' },
             { image: usrToshov, nameKey: 'wg.tashov', positionKey: 'wg.posActingStockExchange' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
@@ -979,7 +981,7 @@ const iwgGroups: IWGroup[] = [
         coChairPositionKey: 'wg.dosimbekovPos',
         coChairBioKey: 'wg.erlanText',
         stateMembers: [
-            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posDeputyJustice' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrFarrux, nameKey: 'wg.farrukh', positionKey: 'wg.posTaxChairman' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: usrDavron, nameKey: 'wg.davronVahobov', positionKey: 'wg.posChamber' },
@@ -1007,11 +1009,11 @@ const iwgGroups: IWGroup[] = [
         coChairBioKey: 'wg.azizbekAkhmadjonovBio',
         stateMembers: [
             { image: usrQutbiyev, nameKey: 'wg.kutbiev', positionKey: 'wg.posUrbanization' },
-            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posDeputyJustice' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrAbdurahmonov, nameKey: 'wg.abdurakhmonov', positionKey: 'wg.posAgriMinister' },
             { image: usrAxadbek, nameKey: 'wg.ahadbek', positionKey: 'wg.posDeputyEcoFin' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
-            { image: usrMurodov, nameKey: 'wg.murodov', positionKey: 'wg.posAuctionCenter' },
+            { image: usrMurodov, nameKey: 'wg.murodov', positionKey: 'wg.posStateAssetsDirector' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEbrd' },
@@ -1034,19 +1036,20 @@ const iwgGroups: IWGroup[] = [
         chairPhoto: imgSherzodXodjayev,
         chairPositionKey: 'wg.sherzodXodjayevPos',
         chairBioKey: 'wg.sherzodXodjayevBio',
-        coChairNameKey: 'wg.johnZaidi',
-        coChairPhoto: imgLeader6,
-        coChairPositionKey: 'wg.zaidiPos',
-        coChairBioKey: 'wg.johnZaidiText',
+        // Photo and bio still to come from EDF; placeholder until then.
+        coChairNameKey: 'wg.yvesBarlier',
+        coChairPhoto: defaultAvatar,
+        coChairPositionKey: 'wg.yvesBarlierPos',
         stateMembers: [
             { image: usrXurshid, nameKey: 'wg.khurshedMustafaev', positionKey: 'wg.posDeputyEcoFin' },
             { image: usrPekos, nameKey: 'wg.pekos', positionKey: 'wg.posFirstDeputyDigital' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posElectricityMarket' },
-            { image: usrAskar, nameKey: 'wg.askarIsakov', positionKey: 'wg.posUztransgaz' },
-            { image: usrAsrar, nameKey: 'wg.asrarjonAskarov', positionKey: 'wg.posHududiy' },
+            // The previous photo showed a different person; placeholder until the correct one arrives.
+            { image: defaultAvatar, nameKey: 'wg.askarIsakov', positionKey: 'wg.posUztransgaz' },
+            { image: usrIsakulov, nameKey: 'wg.sardorIsakulov', positionKey: 'wg.posHududiy' },
             { image: usrJaxongir, nameKey: 'wg.jahongirObidjonov', positionKey: 'wg.posUzenergo' },
-            { image: usrNodirbek, nameKey: 'wg.nodirbekNasretdinov', positionKey: 'wg.posYashilEnergiya' },
+            { image: usrNasretdinov, nameKey: 'wg.nodirbekNasretdinov', positionKey: 'wg.posYashilEnergiya' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEbrd' },
@@ -1061,10 +1064,12 @@ const iwgGroups: IWGroup[] = [
         paths: ['M13 2L3 14h9l-1 8 10-12h-9l1-8z'],
         nameKey: 'workingGroupsPage.interagencyGroups.i9.name',
         descriptionKey: 'workingGroupsPage.interagencyGroups.i9.description',
-        chairNameKey: 'wg.azizAbdukhakimov',
-        chairPhoto: imgAzizA,
-        chairPositionKey: 'wg.azizAbdukhakimovPos',
-        chairBioKey: 'wg.azizAbdukhakimovBio',
+        chairNameKey: 'wg.obidjonKudratov',
+        chairPhoto: usrObidjon,
+        // Only a small avatar exists so far; it would blur at portrait size, so the detail view uses the placeholder.
+        chairDetailPhoto: defaultAvatar,
+        chairPositionKey: 'wg.obidjonKudratovPos',
+        chairBioKey: 'wg.obidjonKudratovBio',
         coChairNameKey: 'wg.kazumasa',
         coChairPhoto: imgMukae,
         coChairPositionKey: 'wg.kazumasaPos',
@@ -1101,7 +1106,7 @@ const iwgGroups: IWGroup[] = [
         coChairBioKey: 'wg.nastradinBio',
         stateMembers: [
             { image: usrBoburXojayev, nameKey: 'wg.bakhodjaev', positionKey: 'wg.posPresidentDeptFintech' },
-            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posDeputyJustice' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: usrKaramatov, nameKey: 'wg.karamatov', positionKey: 'wg.posItPark' },
             { image: usrFarrux, nameKey: 'wg.farrukh', positionKey: 'wg.posTaxChairman' },

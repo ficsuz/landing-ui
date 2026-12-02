@@ -19,7 +19,7 @@ const stats: Stat[] = [
   { value: 135, prefix: ">$", suffix: " B", decimals: 0, labelKey: "investments.gdp" },
   { value: 7.7, prefix: "", suffix: "%", decimals: 1, labelKey: "investments.gdpGrowth" },
   { value: 42, prefix: "~$", suffix: " B", decimals: 0, labelKey: "investments.foreignInflow" },
-  { raw: "BB", labelKey: "investments.rating" },
+  { raw: "BB+", labelKey: "investments.rating" },
   { value: 55, prefix: "$", suffix: " B", decimals: 0, labelKey: "investments.reserves" },
   { value: 7.3, prefix: "", suffix: "%", decimals: 1, labelKey: "investments.inflation" },
   { value: 23, prefix: "+", suffix: "%", decimals: 0, labelKey: "investments.exportGrowth" },
@@ -98,7 +98,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
 function boldStats(text: string): string {
   return text.replace(
-    /(~?\$[\d.,]+\s*(?:bn|B|млрд|mlrd\s*dollar)?|\d[\d.,]*\s*(?:million|миллиона|million)?%|\d[\d.,]+\s*million|\d[\d.,]+\s*миллиона|\d[\d.,]*%|\b\d{4}\b|\bBB\b|\bBa3\b)/g,
+    /(~?\$[\d.,]+\s*(?:bn|B|млрд|mlrd\s*dollar)?|\d[\d.,]*\s*(?:million|миллиона|million)?%|\d[\d.,]+\s*million|\d[\d.,]+\s*миллиона|\d[\d.,]*%|\b\d{4}\b|\bBB\+?(?!\w)|\bBa\d\b)/g,
     "<strong>$1</strong>"
   );
 }

@@ -348,7 +348,7 @@
         "title": "Kotibiyat",
         "subtitle": "Xorijiy Investorlar Kengaşining doimiy faoliyat yurituvçi operativ organi",
         "missionTitle": "Bizning vazifamiz",
-        "missionText": "Xorijiy investorlar kengaşi Kotibiyati — majlislar orasida Kengaş işining uzluksizligi va tizimliligini ta’minlovçi doimiy faoliyat yurituvçi operatsion organ. Kotibiyat yalpi va oraliq majlislarni taşkil etadi, ön bitta işçi guruh faoliyatini muvofiqlaştiradi, Kengaş a’zolari va xorijiy investorlar bilan kundalik muloqot olib boradi, investitsiya muhitini yaxşilaş böyiça taşabbuslarni yiğadi va tahlil qiladi hamda ularning tegişli davlat siyosatiga ilgari surilişini ta’minlaydi.",
+        "missionText": "Xorijiy investorlar kengaşi Kotibiyati — majlislar orasida Kengaş işining uzluksizligi va tizimliligini ta’minlovçi doimiy faoliyat yurituvçi operatsion organ. Kotibiyat yalpi va oraliq majlislarni taşkil etadi, ön ikkita işçi guruh faoliyatini muvofiqlaştiradi, Kengaş a’zolari va xorijiy investorlar bilan kundalik muloqot olib boradi, investitsiya muhitini yaxşilaş böyiça taşabbuslarni yiğadi va tahlil qiladi hamda ularning tegişli davlat siyosatiga ilgari surilişini ta’minlaydi.",
         "legalText": "Yuridik şaxs maqomiga ega bölişi bilan Kotibiyat öz vakolatini samarali bajariş va xalqaro moliya institutlari bilan hamkorlik qiliş uçun zarur institutsional mustaqillikka ega böldi.",
         "teamTitle": "Kotibiyat",
         "contactTitle": "Aloqa ma'lumotlari",
@@ -480,7 +480,7 @@
     },
     "workingGroupsPage": {
         "overviewTitle": "Işçi guruhlar",
-        "overviewIntro": "Kengaş doirasida 11 ta işçi guruh faoliyat yuritadi — ular investitsiya muhiti, qonunçilik islohoti va tarmoq rivojlanişining ustuvor yönalişlarini qamrab oladi.",
+        "overviewIntro": "Kengaş doirasida 12 ta işçi guruh faoliyat yuritadi — ular investitsiya muhiti, qonunçilik islohoti va tarmoq rivojlanişining ustuvor yönalişlarini qamrab oladi.",
         "overviewStat1": "ta işçi guruh",
         "overviewStat2": "ta kompaniya iştiroki",
         "overviewStat3": "ta taşabbus",
@@ -549,7 +549,7 @@
                 "description": "Özbek kompaniyalarida korporativ boşqaruv standartlarini takomillaştiriş, direktorlar kengaşi, şaffoflik va hisobdorlik böyiça eng yaxşi amaliyotlarni rivojlantiriş."
             },
             "i6": {
-                "name": "Soliq va investitsiya siyosatini takomillaştiriş böyiça işçi guruh",
+                "name": "Soliq siyosatini takomillaştiriş böyiça işçi guruh",
                 "description": "Soliq ma'muriyatçilik tartib-qoidalarini soddalaştiriş, korxonalarga ma'muriy yukni kamaytiriş, soliq tizimining şaffofligini oşiriş va nizolarni hal qilişning samarali mexanizmlarini rivojlantiriş."
             },
             "i7": {
@@ -576,6 +576,11 @@
                 "name": "Toşkent xalqaro moliya markazini rivojlantiriş böyiça işçi guruh",
                 "ministry": "",
                 "description": "Toşkent xalqaro moliya markazini rivojlantiriş, xalqaro moliya institutlarini jalb etiş va mintaqaviy moliya markazi sifatidagi mavqeini mustahkamlaş."
+            },
+            "i12": {
+                "name": "Investitsiya muhitini takomillaştiriş böyiça işçi guruh",
+                "ministry": "",
+                "description": "Investorlar uçun ma'muriy va tartibga soliş tösiqlarini bartaraf etiş, investorlar huquqlarini himoya qilişni kuçaytiriş hamda iqtisodiyotning ustuvor tarmoqlariga xorijiy investitsiyalarni jalb etiş şart-şaroitlarini yaxşilaş."
             }
         },
         "membersLabel": "a'zo",
@@ -1257,6 +1262,7 @@
         "obidjonKudratov": "Obidjon Qudratov",
         "botirZahidov": "Botir Zahidov",
         "bexzodMusaev": "Bexzod Musaev",
+        "mukhsinkhujaAbdurakhmonov": "Muxsinxöja Abduraxmonov",
         "davronVahobov": "Davron Vahobov",
         "vyacheslavPak": "Vyaçeslav Pak",
         "tashov": "Fayzulla Toşov",
@@ -1298,11 +1304,13 @@
         "posAuctionCenter": "«Elektron onlayn-auksionlarni taşkil etiş markazi» AJ direktori",
         "posCadastreSecretary": "Kadastr agentligi mas'ul xodimi, işçi guruh kotibi",
         "mamadaminov": "Umid Mamadaminov",
+        "otabekAmanov": "Otabek Amanov",
         "ishpulatov": "Zokir Işpölatov",
         "hasanov": "Şarifbek Hasanov",
         "suvankulov": "Ahmad Suvankulov",
         "posDeputyEnergyMinister": "Energetika vaziri örinbosari",
         "posDeputyWaterMinister": "Suv xöjaligi vaziri örinbosari",
+        "posFirstDeputyWaterMinister": "Suv xöjaligi vazirining birinçi örinbosari",
         "posWasteAgency": "Çiqindilarni boşqariş va sirkulyar iqtisodiyotni rivojlantiriş agentligi direktori",
         "posUzsuv": "«Uzsuvta'minot» AJ raisi",
         "posEcoCommitteeSecretary": "Ekologiya va iqlim özgarişi milliy qömitasi mas'ul xodimi, işçi guruh kotibi",
@@ -1431,6 +1439,17 @@
         "posRepAdb": "Osiyo taraqqiyot banki vakili",
         "posRepEbrd": "Yevropa tiklaniş va taraqqiyot banki vakili",
         "posRepFicMembers": "Özbekiston Respublikasi Prezidenti huzuridagi Xorijiy investorlar kengaşi a'zo-kompaniyalari vakillari",
+        "posRepAgriMinistry": "Qişloq xöjaligi vazirligi vakili",
+        "posRepEnergyMinistry": "Energetika vazirligi vakili",
+        "posRepCadastre": "Kadastr agentligi vakili",
+        "posRepEcoFinMinistry": "Iqtisodiyot va moliya vazirligi vakili",
+        "posRepSupremeCourt": "Özbekiston Respublikasi Oliy sudi vakili",
+        "posRepEducationMinistry": "Ta'lim va ilm-fan vazirligi vakili",
+        "posRepUzbekneftegaz": "«Özbekneftgaz» AJ vakili",
+        "posRepTourismCommittee": "Turizm qömitasi vakili",
+        "posRepCultureMinistry": "Madaniyat vazirligi vakili",
+        "posRepConstructionMinistry": "Qurilish va uy-joy kommunal xöjaligi vazirligi vakili",
+        "posRepMiningGeologyMinistry": "Toğ-kon sanoati va geologiya vazirligi vakili",
         "posBanksAssociation": "Özbekiston banklari assotsiatsiyasi boş direktori",
         "posCurrencyExchange": "«Özbekiston respublika valyuta birjasi» AJ boş direktori",
         "posCentralBankSecretary": "Markaziy bank mas'ul xodimi, işçi guruh kotibi",

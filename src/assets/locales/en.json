@@ -342,7 +342,7 @@
         "title": "Secretariat",
         "subtitle": "The permanently operating body of the Foreign Investors Council",
         "missionTitle": "Our Mission",
-        "missionText": "The Secretariat of the Foreign Investors Council is a permanently functioning operational body that ensures the continuity and consistency of the Council's work between sessions. The Secretariat organizes plenary and interim meetings, coordinates the activities of the eleven working groups, maintains a daily dialogue with Council members and foreign investors, collects and analyzes initiatives to improve the investment climate, and ensures their advancement into the relevant state policy.",
+        "missionText": "The Secretariat of the Foreign Investors Council is a permanently functioning operational body that ensures the continuity and consistency of the Council's work between sessions. The Secretariat organizes plenary and interim meetings, coordinates the activities of the twelve working groups, maintains a daily dialogue with Council members and foreign investors, collects and analyzes initiatives to improve the investment climate, and ensures their advancement into the relevant state policy.",
         "legalText": "With the acquisition of legal entity status, the Secretariat gained the institutional autonomy necessary to effectively fulfil its mandate and to engage with international financial institutions.",
         "teamTitle": "Secretariat",
         "contactTitle": "Contact Information",
@@ -470,7 +470,7 @@
     },
     "workingGroupsPage": {
         "overviewTitle": "Working Groups",
-        "overviewIntro": "11 working groups operate within the Council — covering priority areas of investment climate, legislative reform and sector development.",
+        "overviewIntro": "12 working groups operate within the Council — covering priority areas of investment climate, legislative reform and sector development.",
         "overviewStat1": "working groups",
         "overviewStat2": "company participations",
         "overviewStat3": "initiatives",
@@ -539,7 +539,7 @@
                 "description": "Improving corporate governance standards in Uzbek companies, developing best practices for boards of directors, transparency and accountability to attract foreign partners."
             },
             "i6": {
-                "name": "Working group on Improving Tax and Investment Policy",
+                "name": "Working group on Improvement of Tax Policy",
                 "description": "Streamlining tax administration procedures, reducing administrative burden on businesses, improving transparency of the tax system and developing effective dispute resolution mechanisms."
             },
             "i7": {
@@ -566,6 +566,11 @@
                 "name": "Working group on the Development of the Tashkent International Financial Centre",
                 "ministry": "",
                 "description": "Developing the Tashkent International Financial Centre, attracting international financial institutions and strengthening its position as a regional financial hub."
+            },
+            "i12": {
+                "name": "Working group on Improvement of the Investment Climate",
+                "ministry": "",
+                "description": "Removing administrative and regulatory barriers for investors, strengthening the protection of investors' rights and improving the conditions for attracting foreign investment into the priority sectors of the economy."
             }
         },
         "membersLabel": "members",
@@ -1248,6 +1253,7 @@
         "obidjonKudratov": "Obidjon Kudratov",
         "botirZahidov": "Botir Zahidov",
         "bexzodMusaev": "Bexzod Musaev",
+        "mukhsinkhujaAbdurakhmonov": "Mukhsinkhuja Abdurakhmonov",
         "davronVahobov": "Davron Vahobov",
         "vyacheslavPak": "Vyacheslav Pak",
         "tashov": "Fayzulla Toshov",
@@ -1289,11 +1295,13 @@
         "posAuctionCenter": "Director of the Center for Organizing Electronic Online Auctions JSC",
         "posCadastreSecretary": "Responsible Officer of the Cadastre Agency, Secretary of the Working Group",
         "mamadaminov": "Umid Mamadaminov",
+        "otabekAmanov": "Otabek Amanov",
         "ishpulatov": "Zokir Ishpulatov",
         "hasanov": "Sharifbek Hasanov",
         "suvankulov": "Ahmad Suvankulov",
         "posDeputyEnergyMinister": "Deputy Minister of Energy",
         "posDeputyWaterMinister": "Deputy Minister of Water Resources",
+        "posFirstDeputyWaterMinister": "First Deputy Minister of Water Resources",
         "posWasteAgency": "Director of the Agency for Waste Management and Circular Economy Development",
         "posUzsuv": "Chairman of Uzsuvtaminot JSC",
         "posEcoCommitteeSecretary": "Responsible Officer of the National Committee for Ecology and Climate Change, Secretary of the Working Group",
@@ -1422,6 +1430,17 @@
         "posRepAdb": "Representative of the Asian Development Bank",
         "posRepEbrd": "Representative of the European Bank for Reconstruction and Development",
         "posRepFicMembers": "Representatives of member companies of the Foreign Investors Council under the President of the Republic of Uzbekistan",
+        "posRepAgriMinistry": "Representative of the Ministry of Agriculture",
+        "posRepEnergyMinistry": "Representative of the Ministry of Energy",
+        "posRepCadastre": "Representative of the Cadastre Agency",
+        "posRepEcoFinMinistry": "Representative of the Ministry of Economy and Finance",
+        "posRepSupremeCourt": "Representative of the Supreme Court of the Republic of Uzbekistan",
+        "posRepEducationMinistry": "Representative of the Ministry of Education and Science",
+        "posRepUzbekneftegaz": "Representative of Uzbekneftegaz JSC",
+        "posRepTourismCommittee": "Representative of the Tourism Committee",
+        "posRepCultureMinistry": "Representative of the Ministry of Culture",
+        "posRepConstructionMinistry": "Representative of the Ministry of Construction and Housing and Communal Services",
+        "posRepMiningGeologyMinistry": "Representative of the Ministry of Mining Industry and Geology",
         "posBanksAssociation": "General Director of the Association of Banks of Uzbekistan",
         "posCurrencyExchange": "General Director, Uzbek Republican Currency Exchange JSC",
         "posCentralBankSecretary": "Responsible Officer of the Central Bank, Secretary of the Working Group",

@@ -447,7 +447,6 @@ import usrFarrux from '@/assets/images/users/farrux.png'
 import usrPak from '@/assets/images/users/vyacheslav-pak.jpg'
 import defaultAvatar from '@/assets/images/avatars/default-avatar.svg'
 import usrBotir from '@/assets/images/users/botir.png'
-import usrBexzod from '@/assets/images/users/bexzod.png'
 import usrDavron from '@/assets/images/users/davron.png'
 import usrIlxom from '@/assets/images/users/ilxom.png'
 import usrFeruza from '@/assets/images/users/feruza.png'
@@ -471,7 +470,6 @@ import usrTurdiev from '@/assets/images/users/sadriddin-turdiev.jpg'
 import usrQutbiyev from '@/assets/images/users/sherzod-qutbiyev.jpg'
 import usrAbdurahmonov from '@/assets/images/users/ibrohim-abdurahmonov.webp'
 import usrPekos from '@/assets/images/users/oleg-pekos.jpeg'
-import usrMamadaminov from '@/assets/images/users/umid-mamadaminov.webp'
 import usrIshpulatov from '@/assets/images/users/zokir-ishpulatov.webp'
 import usrSharifbek from '@/assets/images/users/sharifbek-hasanov.jpeg'
 import usrSuvankulov from '@/assets/images/users/ahmad-suvankulov.jpg'
@@ -489,6 +487,9 @@ import usrKaramatov from '@/assets/images/users/azamat-karamatov.jpg'
 import usrKhamidov from '@/assets/images/users/bakhtiyar-khamidov.jpg'
 import usrIsakulov from '@/assets/images/users/sardor-isakulov.jpg'
 import usrNasretdinov from '@/assets/images/users/nodirbek-nasretdinov.jpg'
+import usrMukhsinkhuja from '@/assets/images/users/mukhsinkhuja-abdurakhmonov.jpg'
+import usrAmanov from '@/assets/images/users/otabek-amanov.jpg'
+import usrIsakov from '@/assets/images/users/askar-isakov.jpg'
 
 import imgAcwaPower from '@/assets/images/brands/acwa-power.png'
 import imgTbc from '@/assets/images/brands/tbc.png'
@@ -927,7 +928,7 @@ const iwgGroups: IWGroup[] = [
             { image: usrSalixov, nameKey: 'wg.salikhov', positionKey: 'wg.posPublicPolicyRector' },
             { image: usrBotir, nameKey: 'wg.botirZahidov', positionKey: 'wg.posEmployment' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
-            { image: usrBexzod, nameKey: 'wg.bexzodMusaev', positionKey: 'wg.posLaborMigration' },
+            { image: usrMukhsinkhuja, nameKey: 'wg.mukhsinkhujaAbdurakhmonov', positionKey: 'wg.posLaborMigration' },
             { image: usrDavron, nameKey: 'wg.davronVahobov', positionKey: 'wg.posChamber' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },
@@ -981,15 +982,60 @@ const iwgGroups: IWGroup[] = [
         coChairPositionKey: 'wg.dosimbekovPos',
         coChairBioKey: 'wg.erlanText',
         stateMembers: [
-            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrFarrux, nameKey: 'wg.farrukh', positionKey: 'wg.posTaxChairman' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: usrDavron, nameKey: 'wg.davronVahobov', positionKey: 'wg.posChamber' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAgriMinistry' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEnergyMinistry' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepCadastre' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEbrd' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepFicMembers' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posMinEcoFinSecretary' },
+        ],
+    },
+    // Split off the former "Tax and Investment Policy" group, so it is listed 7th, right after
+    // the tax group. It takes the next free id (12) rather than 7 so that existing ?wg=i7…i11
+    // links keep opening the same groups.
+    {
+        type: 'iwg',
+        id: 12,
+        viewBox: '0 0 24 24',
+        paths: ['M23 6l-9.5 9.5-5-5L1 18', 'M17 6h6v6'],
+        nameKey: 'workingGroupsPage.interagencyGroups.i12.name',
+        descriptionKey: 'workingGroupsPage.interagencyGroups.i12.description',
+        chairNameKey: 'wg.laziz',
+        chairPhoto: imgLaziz,
+        chairPositionKey: 'wg.lazizPos',
+        chairBioKey: 'wg.lazizBio',
+        coChairNameKey: 'wg.erlan',
+        coChairPhoto: imgErlan2,
+        coChairPositionKey: 'wg.dosimbekovPos',
+        coChairBioKey: 'wg.erlanText',
+        stateMembers: [
+            { image: usrFarrux, nameKey: 'wg.farrukh', positionKey: 'wg.posTaxChairman' },
+            { image: usrMaxmud, nameKey: 'wg.istamov', positionKey: 'wg.posFirstDeputyJustice' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEcoFinMinistry' },
+            { image: usrDavron, nameKey: 'wg.davronVahobov', positionKey: 'wg.posChamber' },
+            { image: usrPak, nameKey: 'wg.vyacheslavPak', positionKey: 'wg.posNapp' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepSupremeCourt' },
+            { image: usrSherzod, nameKey: 'wg.sherzodShermatov', positionKey: 'wg.posDigitalMinister' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEducationMinistry' },
+            { image: usrShuxrat, nameKey: 'wg.shukhratVafaev', positionKey: 'wg.posRdfDirector' },
+            { image: imgTimur, nameKey: 'wg.timur', positionKey: 'wg.posCentralBankChair' },
+            { image: usrToshov, nameKey: 'wg.tashov', positionKey: 'wg.posActingStockExchange' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEnergyMinistry' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepUzbekneftegaz' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepTourismCommittee' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepCultureMinistry' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepConstructionMinistry' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepMiningGeologyMinistry' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepEbrd' },
+            { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepFicMembers' },
         ],
     },
     {
@@ -1045,8 +1091,7 @@ const iwgGroups: IWGroup[] = [
             { image: usrPekos, nameKey: 'wg.pekos', positionKey: 'wg.posFirstDeputyDigital' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posElectricityMarket' },
-            // The previous photo showed a different person; placeholder until the correct one arrives.
-            { image: defaultAvatar, nameKey: 'wg.askarIsakov', positionKey: 'wg.posUztransgaz' },
+            { image: usrIsakov, nameKey: 'wg.askarIsakov', positionKey: 'wg.posUztransgaz' },
             { image: usrIsakulov, nameKey: 'wg.sardorIsakulov', positionKey: 'wg.posHududiy' },
             { image: usrJaxongir, nameKey: 'wg.jahongirObidjonov', positionKey: 'wg.posUzenergo' },
             { image: usrNasretdinov, nameKey: 'wg.nodirbekNasretdinov', positionKey: 'wg.posYashilEnergiya' },
@@ -1076,8 +1121,8 @@ const iwgGroups: IWGroup[] = [
         coChairBioKey: 'wg.kazumasaBio',
         stateMembers: [
             { image: usrIlxom, nameKey: 'wg.ilkhom', positionKey: 'wg.posDeputyEcoFin' },
-            { image: usrMamadaminov, nameKey: 'wg.mamadaminov', positionKey: 'wg.posDeputyEnergyMinister' },
-            { image: usrIshpulatov, nameKey: 'wg.ishpulatov', positionKey: 'wg.posDeputyWaterMinister' },
+            { image: usrAmanov, nameKey: 'wg.otabekAmanov', positionKey: 'wg.posDeputyEnergyMinister' },
+            { image: usrIshpulatov, nameKey: 'wg.ishpulatov', positionKey: 'wg.posFirstDeputyWaterMinister' },
             { image: usrAliyev, nameKey: 'wg.aliev', positionKey: 'wg.posDeputyInvestMinister' },
             { image: usrSharifbek, nameKey: 'wg.hasanov', positionKey: 'wg.posWasteAgency' },
             { image: usrFarrux, nameKey: 'wg.farrukh', positionKey: 'wg.posTaxChairman' },
@@ -1192,7 +1237,7 @@ watch(selected, (group) => emit('groupChange', group !== null), { immediate: tru
 
 // Animated stats
 const ANIM_DURATION = 1500
-const statsTargets = [6, 11]
+const statsTargets = [6, 12]
 const statsDisplay = ref([0, 0])
 const statsRef = ref<HTMLElement | null>(null)
 const observer = ref<IntersectionObserver | null>(null)

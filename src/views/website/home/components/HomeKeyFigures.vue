@@ -77,7 +77,7 @@ const stats = computed<Stat[]>(() => [
     { value: membersStore.publicMembersTotal, suffix: '', labelKey: 'keyFigures.councilMembers' },
     { value: 85, suffix: '', labelKey: 'keyFigures.activeCompanies' },
     { value: 19, suffix: '', labelKey: 'keyFigures.countries' },
-    { value: 11, suffix: '', labelKey: 'keyFigures.workingGroups' },
+    { value: 12, suffix: '', labelKey: 'keyFigures.workingGroups' },
     { value: 120, suffix: '+', labelKey: 'keyFigures.initiatives' },
 ])
 

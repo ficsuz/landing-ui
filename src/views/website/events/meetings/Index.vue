@@ -2,9 +2,9 @@
     <div class="meetings-page">
         <section class="bg-[#f7f8fa] py-12 md:py-16">
             <div class="page-container">
-                <div v-loading="loading" :aria-busy="loading" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 min-h-[120px]">
+                <div v-loading="feed.loading && feed.items.length === 0" :aria-busy="feed.loading" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 min-h-[120px]">
                     <router-link
-                        v-for="m in publishedMeetings"
+                        v-for="m in feed.items"
                         :key="m.id"
                         :to="{ name: 'events-meetings-detail', params: { id: m.id } }"
                         class="group flex flex-col rounded-2xl overflow-hidden bg-white border border-[#eef0f4] shadow-[0_2px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.11)] hover:-translate-y-1 transition-all duration-300"
@@ -69,15 +69,15 @@
                     </router-link>
                 </div>
 
-                <div v-if="loadFailed" role="alert" class="py-12 text-center">
+                <div v-if="feed.failed" role="alert" class="py-12 text-center">
                     <p class="text-[#505a63] mb-5">{{ $t('eventsPage.meetingsPage.loadError') }}</p>
-                    <button type="button" :disabled="loading" class="inline-flex rounded-full border border-[#d0d5dd] px-7 py-3 font-semibold text-[#1a1e2e] disabled:opacity-50" @click="loadMeetings">
+                    <button type="button" :disabled="feed.loading" class="inline-flex rounded-full border border-[#d0d5dd] px-7 py-3 font-semibold text-[#1a1e2e] disabled:opacity-50" @click="meetingsStore.loadFeedNext()">
                         {{ $t('eventsPage.meetingsPage.retry') }}
                     </button>
                 </div>
 
                 <WebEmptyState
-                    v-if="!loading && !loadFailed && publishedMeetings.length === 0"
+                    v-if="!feed.loading && !feed.failed && !feed.hasNext && feed.items.length === 0"
                     :title="$t('eventsPage.meetingsPage.emptyTitle')"
                     :text="$t('eventsPage.meetingsPage.emptyText')"
                 >
@@ -90,47 +90,108 @@
                         </svg>
                     </template>
                 </WebEmptyState>
+
+                <!-- Infinite scroll: the sentinel loads the next page as it nears the viewport.
+                     The button is the keyboard / no-IntersectionObserver fallback. -->
+                <div v-if="feed.items.length > 0 && !feed.failed" class="meetings-more">
+                    <div ref="sentinelRef" aria-hidden="true" class="meetings-more__sentinel" />
+                    <span v-if="feed.loading" class="meetings-more__spinner" role="status" :aria-label="$t('eventsPage.meetingsPage.loading')" />
+                    <button
+                        v-else-if="feed.hasNext"
+                        type="button"
+                        class="inline-flex items-center gap-2 border border-[#d0d5dd] text-[#1a1e2e] font-semibold text-[15px] px-7 py-3 rounded-full transition-all duration-200 hover:bg-[#1a1e2e] hover:text-white hover:border-[#1a1e2e]"
+                        @click="meetingsStore.loadFeedNext()"
+                    >
+                        {{ $t('eventsPage.meetingsPage.loadMore') }}
+                    </button>
+                </div>
             </div>
         </section>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onBeforeUnmount } from 'vue'
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { onBeforeRouteLeave } from 'vue-router'
 import WebEmptyState from '@/components/website/WebEmptyState.vue'
 import CardImageSlider from '@/components/website/CardImageSlider.vue'
 import { useMeetingsStore } from '@/features/meetings/store'
 import { resolveTranslation } from '@/utils/i18n'
-import type { Meeting } from '@/features/meetings/types'
 
 const { locale } = useI18n()
 const meetingsStore = useMeetingsStore()
-const meetings = ref<Meeting[]>([])
-const loading = ref(false)
-const loadFailed = ref(false)
-let requestId = 0
+const feed = meetingsStore.feed
+const sentinelRef = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | null = null
 
-const publishedMeetings = computed(() => meetings.value.filter((m) => m.status === 1))
+// WebsiteLayout is the scroll container (not window): the observer must use it
+// as root for rootMargin prefetching to work, and scroll is saved/restored on it.
+const scroller = () => document.querySelector<HTMLElement>('.website-layout')
 
-async function loadMeetings() {
-    const id = ++requestId
-    loading.value = true
-    loadFailed.value = false
-    meetings.value = []
-    try {
-        const all = await meetingsStore.fetchAllOrdered()
-        if (id !== requestId) return
-        meetings.value = all
-    } catch {
-        if (id === requestId) loadFailed.value = true
-    } finally {
-        if (id === requestId) loading.value = false
-    }
+// Coming "back" from a meeting detail page: keep the loaded list and scroll
+// position. Any other visit starts a fresh feed so new meetings show up.
+const DETAIL_PATH = /\/events\/meetings\/[^/?#]+/
+const isBackFromDetail = () => {
+    const forward = window.history.state?.forward
+    return typeof forward === 'string' && DETAIL_PATH.test(forward)
 }
 
-loadMeetings()
-onBeforeUnmount(() => { requestId++ })
+// Re-observing makes the observer report the current intersection again, so a
+// tall screen keeps loading until the sentinel is pushed below the fold.
+function rearmObserver() {
+    if (!observer || !sentinelRef.value) return
+    observer.unobserve(sentinelRef.value)
+    observer.observe(sentinelRef.value)
+}
+
+onMounted(async () => {
+    const restoring = isBackFromDetail() && feed.items.length > 0
+    if (!restoring) meetingsStore.resetFeed()
+
+    if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(
+            (entries) => {
+                // A failed page waits for "Try again" instead of retrying in a loop.
+                if (entries.some((e) => e.isIntersecting) && !feed.failed) meetingsStore.loadFeedNext()
+            },
+            { root: scroller(), rootMargin: '0px 0px 600px 0px' },
+        )
+    }
+
+    if (restoring) {
+        const y = feed.scrollY
+        await nextTick()
+        // After WebsiteLayout's own scroll-to-top on route change.
+        requestAnimationFrame(() => {
+            scroller()?.scrollTo({ top: y, behavior: 'instant' })
+            rearmObserver()
+        })
+    } else {
+        await meetingsStore.loadFeedNext()
+    }
+})
+
+// The sentinel is rendered only once items exist; (re)attach it whenever it
+// appears and after every page so the observer re-checks its position.
+watch(
+    () => [sentinelRef.value, feed.loading] as const,
+    async ([el, busy]) => {
+        if (!el || busy) return
+        await nextTick()
+        rearmObserver()
+    },
+    { flush: 'post' },
+)
+
+onBeforeRouteLeave(() => {
+    feed.scrollY = scroller()?.scrollTop ?? 0
+})
+
+onBeforeUnmount(() => {
+    observer?.disconnect()
+    observer = null
+})
 
 function formatDate(iso?: string | null) {
     if (!iso) return ''
@@ -140,3 +201,39 @@ function formatDate(iso?: string | null) {
 }
 
 </script>
+
+<style scoped lang="scss">
+.meetings-more {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 32px;
+
+    &__sentinel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 1px;
+    }
+
+    &__spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid #eef0f4;
+        border-top-color: #1a1e2e;
+        border-radius: 999px;
+        animation: meetings-spin 0.8s linear infinite;
+    }
+}
+
+@keyframes meetings-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .meetings-more__spinner { animation-duration: 2.4s; }
+}
+
+</style>

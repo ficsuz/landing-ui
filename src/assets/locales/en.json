@@ -1034,6 +1034,8 @@
         "meetingsPage": {
             "loadError": "Unable to load meetings. Please try again.",
             "retry": "Try again",
+            "loadMore": "Show more",
+            "loading": "Loading…",
             "title": "Meetings",
             "intro": "Bilateral and multilateral meetings between Council members, investors and government agencies.",
             "emptyTitle": "Coming Soon",

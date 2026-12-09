@@ -1043,6 +1043,8 @@
         "meetingsPage": {
             "loadError": "Uçraşuvlarni yuklab bölmadi. Qayta urinib köring.",
             "retry": "Qayta uriniş",
+            "loadMore": "Yana körsatiş",
+            "loading": "Yuklanmoqda…",
             "title": "Uçraşuvlar",
             "intro": "Kengaş a'zolari, investorlar va davlat idoralari örtasidagi ikki tomonlama va köp tomonlama uçraşuvlar.",
             "emptyTitle": "Tez kunda",

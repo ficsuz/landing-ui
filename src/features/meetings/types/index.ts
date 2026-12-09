@@ -11,7 +11,10 @@ export interface Meeting {
     createdAt: string
 }
 
-export type MeetingListParams = ListParams
+export interface MeetingListParams extends ListParams {
+    /** 0 = draft, 1 = published */
+    status?: 0 | 1
+}
 
 export interface MeetingPayload {
     title: Translation

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { meetingsService } from '../services/index.service'
 import type { Meeting, MeetingPayload, MeetingListParams } from '../types'
 
@@ -26,39 +26,43 @@ export const useMeetingsStore = defineStore('meetings', () => {
         }
     }
 
-    // The API's date sort has no unique tie-breaker: offset pages can repeat
-    // one meeting and skip another. Read all pages by ID, then order by date
-    // before either UI paginates. Keep the previous list if any request fails.
-    async function fetchAllOrdered(): Promise<Meeting[]> {
-        loading.value = true
-        error.value = null
+    // --- Public feed (website infinite scroll) ---
+    // Kept in the store so "back" from a meeting detail page shows the same
+    // already-loaded list instead of starting again from page 1.
+    const FEED_PAGE_SIZE = 12
+    const feed = reactive({
+        items: [] as Meeting[],
+        page: 0,
+        hasNext: true,
+        loading: false,
+        failed: false,
+        scrollY: 0,
+    })
+    let feedGeneration = 0
+
+    function resetFeed() {
+        feedGeneration++ // drop any in-flight page of the previous feed
+        Object.assign(feed, { items: [], page: 0, hasNext: true, loading: false, failed: false, scrollY: 0 })
+    }
+
+    async function loadFeedNext() {
+        if (feed.loading || !feed.hasNext) return
+        const generation = feedGeneration
+        feed.loading = true
+        feed.failed = false
         try {
-            const all = new Map<string, Meeting>()
-            let page = 1
-            let lastPage = 1
-            let expectedTotal = 0
-            do {
-                const res = await meetingsService.getAll({ page, limit: 100, sortBy: 'id', order: 'desc' })
-                for (const meeting of res.data) all.set(meeting.id, meeting)
-                expectedTotal = res.meta.pagination.total
-                lastPage = res.meta.pagination.lastPage
-                page++
-            } while (page <= lastPage)
-
-            // Concurrent changes must not leave a silently incomplete list.
-            if (all.size !== expectedTotal) throw new Error('Incomplete meetings response')
-
-            const ordered = [...all.values()].sort((a, b) =>
-                (b.date || b.createdAt).localeCompare(a.date || a.createdAt) || b.id.localeCompare(a.id),
-            )
-            items.value = ordered
-            total.value = ordered.length
-            return ordered
-        } catch (e: any) {
-            error.value = e?.message ?? 'Error'
-            throw e
+            const res = await meetingsService.getAll({ page: feed.page + 1, limit: FEED_PAGE_SIZE, status: 1 })
+            if (generation !== feedGeneration) return
+            // Order is stable server-side (date, createdAt, id); the id check only
+            // guards against a meeting added between two page requests.
+            const seen = new Set(feed.items.map((m) => m.id))
+            feed.items.push(...res.data.filter((m) => !seen.has(m.id)))
+            feed.page = res.meta.pagination.page
+            feed.hasNext = res.meta.pagination.hasNext
+        } catch {
+            if (generation === feedGeneration) feed.failed = true
         } finally {
-            loading.value = false
+            if (generation === feedGeneration) feed.loading = false
         }
     }
 
@@ -102,5 +106,5 @@ export const useMeetingsStore = defineStore('meetings', () => {
         return res
     }
 
-    return { items, current, total, loading, error, fetchAll, fetchAllOrdered, fetchOne, createItem, updateItem, deleteItem }
+    return { items, current, total, loading, error, feed, fetchAll, fetchOne, resetFeed, loadFeedNext, createItem, updateItem, deleteItem }
 })

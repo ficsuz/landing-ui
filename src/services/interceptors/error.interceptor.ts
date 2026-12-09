@@ -24,7 +24,12 @@ const extractErrorMessage = (error: any): string => {
 // the raw error before it ever reaches the user.
 export const setupResponseUnwrapInterceptor = (instance: AxiosInstance) => {
   instance.interceptors.response.use(
-    (response) => response.data,
+    // DELETE answers 204 No Content (empty body). Callers check `res.success`,
+    // so give them the same envelope shape instead of an empty string.
+    (response) =>
+      response.status === 204 || response.data === ''
+        ? { success: true, message: '', data: null, error: null }
+        : response.data,
     (error) => Promise.reject(error),
   )
 }

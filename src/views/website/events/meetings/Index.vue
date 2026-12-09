@@ -91,8 +91,8 @@
                     </template>
                 </WebEmptyState>
 
-                <!-- Infinite scroll: the sentinel loads the next page as it nears the viewport.
-                     The button is the keyboard / no-IntersectionObserver fallback. -->
+                <!-- Infinite scroll: the next page loads as this marker nears the viewport.
+                     The button is the keyboard / assistive-tech fallback. -->
                 <div v-if="feed.items.length > 0 && !feed.failed" class="meetings-more">
                     <div ref="sentinelRef" aria-hidden="true" class="meetings-more__sentinel" />
                     <span v-if="feed.loading" class="meetings-more__spinner" role="status" :aria-label="$t('eventsPage.meetingsPage.loading')" />
@@ -123,11 +123,13 @@ const { locale } = useI18n()
 const meetingsStore = useMeetingsStore()
 const feed = meetingsStore.feed
 const sentinelRef = ref<HTMLElement | null>(null)
-let observer: IntersectionObserver | null = null
 
-// WebsiteLayout is the scroll container (not window): the observer must use it
-// as root for rootMargin prefetching to work, and scroll is saved/restored on it.
+// WebsiteLayout is the scroll container (not window): distance to the list end
+// is measured against it, and scroll is saved/restored on it.
 const scroller = () => document.querySelector<HTMLElement>('.website-layout')
+
+// Start loading the next page this far before the list end comes into view.
+const PREFETCH_PX = 800
 
 // Coming "back" from a meeting detail page: keep the loaded list and scroll
 // position. Any other visit starts a fresh feed so new meetings show up.
@@ -137,27 +139,33 @@ const isBackFromDetail = () => {
     return typeof forward === 'string' && DETAIL_PATH.test(forward)
 }
 
-// Re-observing makes the observer report the current intersection again, so a
-// tall screen keeps loading until the sentinel is pushed below the fold.
-function rearmObserver() {
-    if (!observer || !sentinelRef.value) return
-    observer.unobserve(sentinelRef.value)
-    observer.observe(sentinelRef.value)
+// A scroll check rather than an IntersectionObserver: dragging the scrollbar or
+// pressing End jumps past the list end within one frame, which an observer never
+// reports, and the feed would stall. "Is the end above the fold + margin?" can't
+// be skipped over. A failed page waits for "Try again" instead of looping.
+let frame = 0
+function checkNearEnd() {
+    frame = 0
+    const el = sentinelRef.value
+    const root = scroller()
+    if (!el || !root || feed.loading || feed.failed || !feed.hasNext) return
+    if (el.getBoundingClientRect().top - root.getBoundingClientRect().bottom < PREFETCH_PX) {
+        meetingsStore.loadFeedNext()
+    }
 }
+const scheduleCheck = () => {
+    if (!frame) frame = requestAnimationFrame(checkNearEnd)
+}
+
+let scrollRoot: HTMLElement | null = null
 
 onMounted(async () => {
     const restoring = isBackFromDetail() && feed.items.length > 0
     if (!restoring) meetingsStore.resetFeed()
 
-    if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver(
-            (entries) => {
-                // A failed page waits for "Try again" instead of retrying in a loop.
-                if (entries.some((e) => e.isIntersecting) && !feed.failed) meetingsStore.loadFeedNext()
-            },
-            { root: scroller(), rootMargin: '0px 0px 600px 0px' },
-        )
-    }
+    scrollRoot = scroller()
+    scrollRoot?.addEventListener('scroll', scheduleCheck, { passive: true })
+    window.addEventListener('resize', scheduleCheck, { passive: true })
 
     if (restoring) {
         const y = feed.scrollY
@@ -165,21 +173,19 @@ onMounted(async () => {
         // After WebsiteLayout's own scroll-to-top on route change.
         requestAnimationFrame(() => {
             scroller()?.scrollTo({ top: y, behavior: 'instant' })
-            rearmObserver()
+            scheduleCheck()
         })
     } else {
         await meetingsStore.loadFeedNext()
     }
 })
 
-// The sentinel is rendered only once items exist; (re)attach it whenever it
-// appears and after every page so the observer re-checks its position.
+// After every page (and when the list first renders) re-check: on a tall screen
+// the end may still be in view, so keep loading until it is pushed below.
 watch(
     () => [sentinelRef.value, feed.loading] as const,
-    async ([el, busy]) => {
-        if (!el || busy) return
-        await nextTick()
-        rearmObserver()
+    ([el, busy]) => {
+        if (el && !busy) scheduleCheck()
     },
     { flush: 'post' },
 )
@@ -189,8 +195,9 @@ onBeforeRouteLeave(() => {
 })
 
 onBeforeUnmount(() => {
-    observer?.disconnect()
-    observer = null
+    scrollRoot?.removeEventListener('scroll', scheduleCheck)
+    window.removeEventListener('resize', scheduleCheck)
+    if (frame) cancelAnimationFrame(frame)
 })
 
 function formatDate(iso?: string | null) {

@@ -142,21 +142,21 @@
         },
         "m2": {
             "name": "Andi Aranitasi",
-            "role": "Head of the EBRD in Uzbekistan",
+            "role": "Director, Head of Uzbekistan, EBRD",
             "quote": "We attach high importance to improving the country's business environment, which President Mirziyoyev made a strategic national priority.",
-            "bio": "Director and Head of the EBRD Representative Office in Uzbekistan. Over 25 years of experience in banking; expanded EBRD investment in Uzbekistan's energy, infrastructure, and private sector."
+            "bio": "Director, Head of Uzbekistan, EBRD. Over 25 years of experience in banking; expanded EBRD investment in Uzbekistan's energy, infrastructure, and private sector."
         },
         "m3": {
             "name": "Kanokpan Lao-Araya",
-            "role": "Country Director of the Asian Development Bank",
+            "role": "Country Director, ADB Resident Mission in Uzbekistan",
             "quote": "The government demonstrates strong commitment to reforms and seeks to involve all stakeholders, including the private sector, in the development process.",
-            "bio": "Country Director of the ADB in Uzbekistan. Over 25 years of experience in development and economic policy."
+            "bio": "Country Director, ADB Resident Mission in Uzbekistan. Over 25 years of experience in development and economic policy."
         },
         "m4": {
             "name": "Neil McKain",
-            "role": "Director of the IFC Office in Uzbekistan",
+            "role": "IFC Head of Uzbekistan and Turkmenistan",
             "quote": "Uzbekistan's key competitive advantages are the largest population in Central Asia and the most diversified economy.",
-            "bio": "Director of the IFC Office in Uzbekistan. Leads IFC operations for private sector development."
+            "bio": "IFC Head of Uzbekistan and Turkmenistan. Leads IFC operations for private sector development."
         },
         "m5": {
             "name": "Aziz Gafurov",
@@ -298,7 +298,7 @@
         "p2": "The Council's activities are aimed at identifying key obstacles to attracting investment, developing solutions jointly with government bodies to eliminate them, and ensuring a favorable investment climate. The Chair of the Council is the President of the Republic of Uzbekistan; the Co-Chair is the President of the EBRD."
     },
     "investorsVoices": {
-        "title": "Investors Voices",
+        "title": "Voice\u00a0of Investors",
         "subtitle": "Representatives of international organizations shared their impressions and results of participating in the FIC."
     },
     "specialProjects": {
@@ -1180,6 +1180,8 @@
         "downloadReport": "Download",
         "publishedLabel": "Published",
         "authorLabel": "Author",
+        "newsLinkedIn": "View the post on LinkedIn",
+        "newsSource": "Go to source",
         "analyticsPage": {
             "intro": "Research and analytical materials prepared by the FIC Secretariat, working group experts, and member companies on Uzbekistan's investment climate and economic reforms.",
             "topics": {
@@ -1283,7 +1285,7 @@
         "murodov": "Sohibjon Murodov",
         "dosimbekovPos": "Managing Partner of EY for the Caucasus and Central Asia, Deputy Head of the Working Group",
         "posMinEcoFinSecretary": "Responsible Officer of the Ministry of Economy and Finance, Secretary of the Working Group",
-        "zaidiPos": "Regional Director of Acwa Power for Uzbekistan, Deputy Head of the Working Group",
+        "zaidiPos": "Regional Director of ACWA Power for Uzbekistan, Deputy Head of the Working Group",
         "yvesBarlier": "Yves Barlier",
         "yvesBarlierPos": "Vice-President Central Asia, EDF, Deputy Head of the Working Group",
         "pekos": "Oleg Pekos",
@@ -1346,7 +1348,7 @@
         "nodirbekNasretdinov": "Nodirbek Nasretdinov",
         "askarIsakov": "Askar Isakov",
         "johnZaidi": "John Zaidi",
-        "johnZaidiPos": "CEO of Acwa in Uzbekistan",
+        "johnZaidiPos": "CEO of ACWA in Uzbekistan",
         "johnZaidiText": "John Zaidi has over 25 years of experience in taxation, energy development, and investment infrastructure. He actively participates in promoting energy projects, introducing new technologies, and strengthening Uzbekistan's energy sector. He is a member of the Association of the Council of Foreign Investors of Kazakhstan and represents ACWA in the European Energy Companies Association. Previously, he worked in leading international energy corporations, including projects in the USA and Europe.",
         "spartak": "Spartak Tetrashvili",
         "spartakPos": "Chairman of the Board, TBC Bank Uzbekistan",

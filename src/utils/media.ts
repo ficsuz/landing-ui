@@ -9,3 +9,14 @@ export function getEmbedUrl(url?: string | null): string {
     if (youtubeMatch) return `https://www.youtube.com/embed/${youtubeMatch[1]}`
     return url
 }
+
+/**
+ * `@error` handler that swaps a missing or broken image for a placeholder
+ * (guarded so a broken placeholder can't loop).
+ */
+export function fallbackImage(placeholder: string) {
+    return (e: Event) => {
+        const img = e.target as HTMLImageElement
+        if (img.src !== placeholder && !img.src.endsWith(placeholder)) img.src = placeholder
+    }
+}

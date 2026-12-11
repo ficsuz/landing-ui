@@ -32,7 +32,8 @@
                     >
                         <div class="w-[140px] md:w-[180px] shrink-0 overflow-hidden bg-[#f0f2f5]">
                             <img
-                                :src="getMediaUrl(member.imageId)"
+                                :src="getMediaUrl(member.imageId) || defaultPhoto"
+                                @error="onPhotoError"
                                 :alt="resolveTranslation(member.fullName, locale)"
                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
@@ -89,10 +90,13 @@ import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useExpertsStore } from '@/features/experts/store'
 import { resolveTranslation } from '@/utils/i18n'
-import { getMediaUrl } from '@/utils/media'
+import { getMediaUrl, fallbackImage } from '@/utils/media'
+import defaultPhoto from '@/assets/images/avatars/default-avatar.svg'
 
 const { locale } = useI18n()
 const expertsStore = useExpertsStore()
+// Members without a photo (or with a broken one) show the standard placeholder.
+const onPhotoError = fallbackImage(defaultPhoto)
 const members = computed(() => expertsStore.items.filter((e) => e.status))
 
 const gridEl = ref<HTMLElement | null>(null)

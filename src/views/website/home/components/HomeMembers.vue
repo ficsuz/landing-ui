@@ -67,7 +67,8 @@
                             <img
                                 loading="lazy"
                                 decoding="async"
-                                :src="getMediaUrl(member.photoId)"
+                                :src="getMediaUrl(member.photoId) || defaultPhoto"
+                                @error="onPhotoError"
                                 :alt="resolveTranslation(member.fullName, locale)"
                                 class="w-full h-full object-cover object-top"
                             />
@@ -95,7 +96,8 @@
                             <img
                                 loading="lazy"
                                 decoding="async"
-                                :src="getMediaUrl(member.photoId)"
+                                :src="getMediaUrl(member.photoId) || defaultPhoto"
+                                @error="onPhotoError"
                                 :alt="resolveTranslation(member.fullName, locale)"
                                 class="w-full h-full object-cover object-top"
                             />
@@ -119,7 +121,11 @@ import { useI18n } from 'vue-i18n'
 import { useMembersStore } from '@/features/members/store'
 import { useCouncilMembersStore } from '@/features/councilMembers/store'
 import { resolveTranslation } from '@/utils/i18n'
-import { getMediaUrl } from '@/utils/media'
+import { getMediaUrl, fallbackImage } from '@/utils/media'
+import defaultPhoto from '@/assets/images/avatars/default-avatar.svg'
+
+// Members without a photo (or with a broken one) show the standard placeholder.
+const onPhotoError = fallbackImage(defaultPhoto)
 
 const { locale } = useI18n()
 const membersStore = useMembersStore()

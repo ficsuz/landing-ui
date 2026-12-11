@@ -48,7 +48,7 @@
                     <!-- Name / Role -->
                     <div class="pt-4 px-1 text-center min-h-[100px]">
                         <p class="font-extrabold text-[17px] text-[#1a1e2e] leading-tight line-clamp-2">{{ $t(`exec.${member.key}.name`) }}</p>
-                        <p class="text-[12px] text-[#8a94a6] mt-1.5 leading-snug line-clamp-2">{{ $t(`exec.${member.key}.role`) }}</p>
+                        <p class="text-[12px] text-[#8a94a6] mt-1.5 leading-snug">{{ $t(`exec.${member.key}.role`) }}</p>
                     </div>
                 </div>
             </div>

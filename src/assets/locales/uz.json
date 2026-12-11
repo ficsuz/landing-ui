@@ -142,21 +142,21 @@
         },
         "m2": {
             "name": "Andi Aranitasi",
-            "role": "YeTTBning Özbekistondagi rahbari",
+            "role": "Direktor, YeTTBning Özbekistondagi rahbari",
             "quote": "Biz mamlakatda işbilarmonlik muhitini yaxşilaşga katta ahamiyat qaratamiz, bu esa Prezident Mirziyoyev tomonidan strategik milliy ustuvor yönaliş sifatida belgilangan.",
-            "bio": "Direktor, YETTBning Özbekistondagi vakolatxonasi rahbari. Bank sohasida 25 yildan ortiq tajribaga ega; YETTBning energetika, infratuzilma va Özbekiston xususiy sektoriga investitsiyalarini kengaytirgan."
+            "bio": "Direktor, YeTTBning Özbekistondagi rahbari. Bank sohasida 25 yildan ortiq tajribaga ega; YETTBning energetika, infratuzilma va Özbekiston xususiy sektoriga investitsiyalarini kengaytirgan."
         },
         "m3": {
             "name": "Kanokpan Lao-Araya",
-            "role": "Osiyo Taraqqiyot Banki mamlakat direktori",
+            "role": "OTBning Özbekistondagi doimiy vakolatxonasi mamlakat direktori",
             "quote": "Hukumat islohotlarga qat‘iy sodiq bölib, mamlakatdagi barça manfaatdor tomonlarni, jumladan xususiy sektorni ham, rivojlaniş jarayoniga jalb etişga intilmoqda.",
-            "bio": "OTBning Özbekistondagi mamlakat direktori. Rivojlaniş va iqtisodiy siyosat sohasida 25 yildan ortiq tajribaga ega."
+            "bio": "OTBning Özbekistondagi doimiy vakolatxonasi mamlakat direktori. Rivojlaniş va iqtisodiy siyosat sohasida 25 yildan ortiq tajribaga ega."
         },
         "m4": {
             "name": "Neil McKain",
-            "role": "XMKning Özbekistondagi ofisi direktori",
+            "role": "XMKning Özbekiston va Turkmanistondagi rahbari",
             "quote": "Özbekistonning asosiy raqobat ustunliklari — Markaziy Osiyodagi eng köp aholiga ega mamlakat va eng diversifikatsiyalaşgan iqtisodiyot.",
-            "bio": "XMKning Özbekistondagi ofisi direktori. XMKning xususiy sektorni rivojlantiriş operatsiyalariga rahbarlik qiladi."
+            "bio": "XMKning Özbekiston va Turkmanistondagi rahbari. XMKning xususiy sektorni rivojlantiriş operatsiyalariga rahbarlik qiladi."
         },
         "m5": {
             "name": "Aziz Gafurov",
@@ -304,7 +304,7 @@
         "p2": "Kengaş faoliyati investitsiyalarni jalb qilişdagi asosiy tösiqlarni aniqlaş, ularni bartaraf etiş böyiça davlat organlari bilan hamkorlikda yeçimlar işlab çiqiş va qulay investitsiya muhitini ta’minlaşga qaratilgan. Kengaş raisi — Özbekiston Respublikasi Prezidenti; hamraisi — YeTTB Prezidenti."
     },
     "investorsVoices": {
-        "title": "Investorlar Ovozi",
+        "title": "Voice\u00a0of Investors",
         "subtitle": "Xalqaro taşkilotlar vakillari XIKda iştirok etiş natijalari va taassurotlarini bölişdi."
     },
     "specialProjects": {
@@ -1189,6 +1189,8 @@
         "downloadReport": "Yuklab oliş",
         "publishedLabel": "Çop etilgan",
         "authorLabel": "Muallif",
+        "newsLinkedIn": "LinkedIn'dagi postni oçiş",
+        "newsSource": "Manbaga ötiş",
         "analyticsPage": {
             "intro": "XIK Kotibiyati, işçi guruh ekspertlari va a'zo kompaniyalar tomonidan Özbekistondagi investitsiya muhiti va iqtisodiy islohotlar böyiça tayyorlangan tadqiqot va tahliliy materiallar.",
             "topics": {
@@ -1355,8 +1357,8 @@
         "nodirbekNasretdinov": "Nodirbek Nasretdinov",
         "askarIsakov": "Askar Isakov",
         "johnZaidi": "John Zaidi",
-        "johnZaidiPos": "Acwa, Özbekiston böyiça boş direktor",
-        "johnZaidiText": "Jon Zaidi soliq, energetika rivojlanişi va investitsiya infratuzilmasi sohasida 25 yildan ortiq tajribaga ega. U energetika loyihalarini tarğib qilişda, yangi texnologiyalarni joriy etişda va Özbekistonning energetika sektorini mustahkamlaşda faol iştirok etadi. U Qozoğiston xorijiy investorlar kengaşi assotsiatsiyasining a'zosi va Acwani Yevropa Energetika Kompaniyalari Assotsiatsiyasida ifodalaydi.",
+        "johnZaidiPos": "ACWA, Özbekiston böyiça boş direktor",
+        "johnZaidiText": "Jon Zaidi soliq, energetika rivojlanişi va investitsiya infratuzilmasi sohasida 25 yildan ortiq tajribaga ega. U energetika loyihalarini tarğib qilişda, yangi texnologiyalarni joriy etişda va Özbekistonning energetika sektorini mustahkamlaşda faol iştirok etadi. U Qozoğiston xorijiy investorlar kengaşi assotsiatsiyasining a'zosi va ACWAni Yevropa Energetika Kompaniyalari Assotsiatsiyasida ifodalaydi.",
         "spartak": "Spartak Tetraşvili",
         "spartakPos": "TBC Bank Uzbekistan Boşqaruv raisi",
         "spartakText": "2020-yil dekabr oyida lavozimga kirişgan TBC Bank Uzbekistan Boşqaruv raisi. Özbekistonda Tetraşvilining vazifasi noodatiy va ambitsiyali: töliq raqamli bank — TBC Bank Uzbekistanning işini yölga qöyiş. Spartak TBC brend falsafasi şaffof, qulay va dadil yeçimlar yaratişdan iborat, deb hisoblaydi.",

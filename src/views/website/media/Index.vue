@@ -94,6 +94,7 @@
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useNewsStore } from '@/features/news/store'
+import { useNewsLink } from '@/features/news/composables/useNewsLink'
 import type { NewsItem } from '@/features/news/types'
 import { resolveTranslation } from '@/utils/i18n'
 import { getMediaUrl } from '@/utils/media'
@@ -113,11 +114,7 @@ function formatDate(date: string | null): string {
     return new Date(date).toLocaleDateString(locale.value)
 }
 
-function openItem(item: NewsItem) {
-    if (item.otherLink) {
-        window.open(item.otherLink, '_blank', 'noopener')
-    }
-}
+const { openItem } = useNewsLink()
 
 onMounted(() => {
     newsStore.fetchItems(true)

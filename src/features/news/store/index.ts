@@ -5,6 +5,7 @@ import type { NewsItem, NewsPayload } from '../types'
 
 export const useNewsStore = defineStore('news', () => {
     const items   = ref<NewsItem[]>([])
+    const current = ref<NewsItem | null>(null)
     const total   = ref(0)
     const loading = ref(false)
     const error   = ref<string | null>(null)
@@ -46,6 +47,22 @@ export const useNewsStore = defineStore('news', () => {
         }
     }
 
+    async function fetchOne(id: string) {
+        loading.value = true
+        error.value   = null
+        try {
+            const res = await newsService.getOne(id)
+            current.value = res.data ?? null
+            return res.data
+        } catch (e: any) {
+            current.value = null
+            error.value = e?.message ?? 'Error'
+            throw e
+        } finally {
+            loading.value = false
+        }
+    }
+
     async function createItem(payload: NewsPayload) {
         const res = await newsService.create(payload)
         if (res.success && res.data) {
@@ -73,5 +90,5 @@ export const useNewsStore = defineStore('news', () => {
 
     const hasMore = () => items.value.length < total.value
 
-    return { items, total, loading, error, fetchItems, fetchAll, createItem, updateItem, deleteItem, hasMore }
+    return { items, current, total, loading, error, fetchItems, fetchAll, fetchOne, createItem, updateItem, deleteItem, hasMore }
 })

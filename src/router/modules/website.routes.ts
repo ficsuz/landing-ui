@@ -216,6 +216,12 @@ const websiteRoutes: RouteRecordRaw[] = [
         meta: { title: 'News', titleKey: 'nav.news', descriptionKey: 'mediaPage.newsIntro', noHero: true },
     },
     {
+        path: 'media/news/:id',
+        name: 'media-news-detail',
+        component: () => import('../../views/website/media/news/Detail.vue'),
+        meta: { title: 'News', titleKey: 'nav.news', noHero: true },
+    },
+    {
         path: 'media/analytics',
         name: 'media-analytics',
         component: () => import('../../views/website/media/analytics/Index.vue'),

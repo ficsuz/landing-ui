@@ -899,7 +899,7 @@ const iwgGroups: IWGroup[] = [
             { image: usrMarat, nameKey: 'wg.maratJuraev', positionKey: 'wg.posDeputyPoverty' },
             { image: defaultAvatar, nameKey: 'wg.byPositionShort', positionKey: 'wg.posFirstDeputyAntiCorruption' },
             { image: usrFarrux, nameKey: 'wg.farrukhKarabaev', positionKey: 'wg.posCompetition' },
-            { image: usrAgzam, nameKey: 'wg.rustemMahmammadiev', positionKey: 'wg.posStatistics' },
+            { image: usrAgzam, nameKey: 'wg.rustemMakhammadiev', positionKey: 'wg.posStatistics' },
             { image: usrFayzibayev, nameKey: 'wg.fayzibaev', positionKey: 'wg.posFirstDeputyTax' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepIfc' },
             { image: defaultAvatar, nameKey: 'wg.byPosition', positionKey: 'wg.posRepAdb' },

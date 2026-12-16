@@ -65,18 +65,20 @@ interface Stat {
 
 // API tayyor bo'lganda: onMounted ichida stats.value = await fetchInvestmentStats()
 const stats: Stat[] = [
-    { prefix: '>$', num: 135,  bn: true,  labelKey: 'investments.gdp' },
+    { prefix: '~$', num: 147,  bn: true,  labelKey: 'investments.gdp' },
     { num: 7.7,                suffix: '%',   decimals: 1, labelKey: 'investments.gdpGrowth' },
-    { prefix: '~$', num: 42,   bn: true,  labelKey: 'investments.foreignInflow' },
+    { prefix: '$',  num: 43.1, bn: true,  decimals: 1, labelKey: 'investments.foreignInflow' },
     { num: null,                              labelKey: 'investments.rating' },
     { prefix: '$',  num: 55,   bn: true,  labelKey: 'investments.reserves' },
     { num: 7.3,                suffix: '%',   decimals: 1, labelKey: 'investments.inflation' },
-    { prefix: '+',  num: 23,   suffix: '%',   labelKey: 'investments.exportGrowth' },
+    { prefix: '+',  num: 24,   suffix: '%',   labelKey: 'investments.exportGrowth' },
     { num: 31.9,               suffix: '%',   decimals: 1, labelKey: 'investments.totalInvestment' },
     { num: 4.8,                suffix: '%',   decimals: 1, labelKey: 'investments.unemployment' },
 ]
 
-const animatedValues = ref<number[]>(stats.map(() => 0))
+// Starts at the final values so they are in the markup for crawlers, print and screen readers;
+// the count-up only replays them from zero once the section scrolls into view.
+const animatedValues = ref<number[]>(stats.map((stat) => stat.num ?? 0))
 
 const formatDisplay = (stat: Stat, animated: number): string => {
     if (stat.num === null) return 'BB+'
@@ -90,6 +92,7 @@ const formatDisplay = (stat: Stat, animated: number): string => {
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 
 const runCountUp = () => {
+    animatedValues.value = stats.map(() => 0)
     const duration = 1800
     const start = performance.now()
     const step = (now: number) => {

@@ -67,6 +67,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useNewsStore } from '@/features/news/store'
 import { resolveTranslation } from '@/utils/i18n'
 import { getMediaUrl } from '@/utils/media'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 import { renderRichText } from '@/utils/richText'
 import { useSeo } from '@/composables/useSeo'
 import { truncateDescription, SITE_URL } from '@/constants/seo.constants'
@@ -94,7 +95,7 @@ const date = computed(() => {
     const iso = item.value?.date || item.value?.createdAt
     if (!iso) return ''
     const d = new Date(iso)
-    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 })
 
 function hostOf(url?: string | null): string {

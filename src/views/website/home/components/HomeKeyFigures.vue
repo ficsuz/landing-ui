@@ -75,13 +75,15 @@ const membersStore = useCouncilMembersStore()
 
 const stats = computed<Stat[]>(() => [
     { value: membersStore.publicMembersTotal, suffix: '', labelKey: 'keyFigures.councilMembers' },
-    { value: 85, suffix: '', labelKey: 'keyFigures.activeCompanies' },
+    { value: 100, suffix: '+', labelKey: 'keyFigures.participatingCompanies' },
     { value: 19, suffix: '', labelKey: 'keyFigures.countries' },
     { value: 12, suffix: '', labelKey: 'keyFigures.workingGroups' },
-    { value: 120, suffix: '+', labelKey: 'keyFigures.initiatives' },
+    { value: 120, suffix: '', labelKey: 'keyFigures.initiatives' },
 ])
 
-const countProgress = ref(0)
+// Starts at the final values so they are in the markup for crawlers, print and screen readers;
+// the count-up only replays them from zero once the section scrolls into view.
+const countProgress = ref(1)
 const visible = ref(false)
 const sectionEl = ref<HTMLElement | null>(null)
 let observer: IntersectionObserver | null = null
@@ -92,6 +94,7 @@ const displayValue = ({ value, suffix }: Stat) =>
     value === null ? '—' : `${Math.round(countProgress.value * value)}${suffix}`
 
 const runCountUp = () => {
+    countProgress.value = 0
     const duration = 1600
     const start = performance.now()
     const step = (now: number) => {

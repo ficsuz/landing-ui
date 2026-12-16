@@ -221,17 +221,17 @@ interface StatItem {
 
 const platformStats = computed<StatItem[]>(() => [
     { type: 'multiplier', value: 5, labelKey: 'resultsPage.platform.s1' },
-    { type: 'range', value: 85, rangeStart: 54, labelKey: 'resultsPage.platform.s2' },
+    { type: 'simple', value: 100, suffix: '+', labelKey: 'resultsPage.platform.s2' },
     { type: 'simple', value: membersStore.publicMembersTotal, labelKey: 'resultsPage.platform.s3', dark: true },
     { type: 'simple', value: 19, labelKey: 'resultsPage.platform.s4' },
-    { type: 'simple', value: 4, labelKey: 'resultsPage.platform.s5' },
+    { type: 'simple', value: 5, labelKey: 'resultsPage.platform.s5' },
     { type: 'simple', value: 23, labelKey: 'resultsPage.platform.s6' },
 ])
 
 const investStats: StatItem[] = [
-    { type: 'range', value: 11, rangeStart: 5, labelKey: 'resultsPage.investEnv.s1' },
-    { type: 'simple', value: 50, suffix: '+', labelKey: 'resultsPage.investEnv.s2' },
-    { type: 'simple', value: 120, labelKey: 'resultsPage.investEnv.s3', dark: true },
+    { type: 'simple', value: 12, labelKey: 'resultsPage.investEnv.s1' },
+    { type: 'simple', value: 56, labelKey: 'resultsPage.investEnv.s2' },
+    { type: 'simple', value: 161, labelKey: 'resultsPage.investEnv.s3', dark: true },
     { type: 'simple', value: 8, labelKey: 'resultsPage.investEnv.s4' },
     { type: 'simple', value: 3, labelKey: 'resultsPage.investEnv.s5' },
     { type: 'simple', value: 5, labelKey: 'resultsPage.investEnv.s6' },
@@ -249,8 +249,10 @@ const legalActs = [
 ]
 
 
-const platformProgress = ref(0)
-const investProgress = ref(0)
+// Start at the final values so they are in the markup for crawlers, print and screen readers;
+// the count-up only replays them from zero once a block scrolls into view.
+const platformProgress = ref(1)
+const investProgress = ref(1)
 const platformDisplay = computed(() => platformStats.value.map((s) => Math.round(platformProgress.value * (s.value ?? 0))))
 const investDisplay = computed(() => investStats.map((s) => Math.round(investProgress.value * (s.value ?? 0))))
 const platformVisible = ref(false)
@@ -261,6 +263,7 @@ const investRef = ref<HTMLElement | null>(null)
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
 function runCountUp(progress: typeof platformProgress) {
+    progress.value = 0
     const duration = 1400
     const start = performance.now()
     const step = (now: number) => {

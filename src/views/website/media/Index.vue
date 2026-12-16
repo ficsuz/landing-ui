@@ -98,6 +98,7 @@ import { useNewsLink } from '@/features/news/composables/useNewsLink'
 import type { NewsItem } from '@/features/news/types'
 import { resolveTranslation } from '@/utils/i18n'
 import { getMediaUrl } from '@/utils/media'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const newsStore = useNewsStore()
@@ -111,7 +112,7 @@ function excerpt(item: NewsItem, length = 140): string {
 
 function formatDate(date: string | null): string {
     if (!date) return ''
-    return new Date(date).toLocaleDateString(locale.value)
+    return new Date(date).toLocaleDateString(locale.value, { timeZone: TASHKENT_TIME_ZONE })
 }
 
 const { openItem } = useNewsLink()

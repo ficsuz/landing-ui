@@ -147,7 +147,7 @@ export const interimSessions: InterimSession[] = [
             uz: '2025-yil 19-noyabr',
         },
         note: {
-            en: 'Protocol No. 1 (approved 23.01.2026). Roadmap — 21 initiatives across 8 working groups; new groups established (circular economy, AI, creative industries accelerator) and the RAIC-CAC alliance',
+            en: 'Minutes No. 1 (approved 23 January 2026). Roadmap — 21 initiatives across 8 working groups; new groups established (circular economy, AI, creative industries accelerator) and the RAIC-CAC alliance',
             ru: 'Протокол № 1 (утверждён 23.01.2026). Дорожная карта — 21 инициатива в 8 рабочих группах; созданы новые группы (циркулярная экономика, ИИ, акселератор креативных индустрий) и альянс RAIC-CAC',
             uz: '1-son bayonnoma (23.01.2026 tasdiqlangan). Yöl xaritasi — 8 ta işçi guruh böyiça 21 taşabbus; yangi guruhlar taşkil etildi (aylanma iqtisodiyot, sun’iy intellekt, kreativ industriyalar akseleratori) va RAIC-CAC ittifoqi',
         },
@@ -452,8 +452,8 @@ export const interimSessions: InterimSession[] = [
             uz: '2026-yil 25-noyabr',
         },
         note: {
-            en: 'Opened by Minister L. Kudratov with all 45 Council members. The co-chairs of 11 working groups reported on progress; ITOCHU and Deutsche Bank joined the Council',
-            ru: 'Открыл министр Л. Кудратов при участии всех 45 членов Совета. Сопредседатели 11 рабочих групп доложили о ходе работы; новыми членами Совета стали ITOCHU и Deutsche Bank',
+            en: 'Opened by Minister L. Kudratov with all 45 Council members. The co-chairs of the working groups reported on progress; ITOCHU and Deutsche Bank joined the Council',
+            ru: 'Открыл министр Л. Кудратов при участии всех 45 членов Совета. Сопредседатели рабочих групп доложили о ходе работы; новыми членами Совета стали ITOCHU и Deutsche Bank',
             uz: 'Majlisni vazir L. Qudratov oçib berdi, unda Kengaşning barça 45 a’zosi iştirok etdi. 11 ta işçi guruh hamraislari ma’ruza qildi; ITOCHU va Deutsche Bank Kengaşning yangi a’zolari böldi',
         },
         hasDetail: true,

@@ -80,7 +80,7 @@
                             <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#98a2b3] mb-1">
                                 {{ $t('footer.addressLabel') }}
                             </p>
-                            <p class="text-xl font-bold text-[#191c1f]">BoMI Finance Center, 100135, Tashkent</p>
+                            <p class="text-xl font-bold text-[#191c1f]">{{ $t('footer.address') }}</p>
                         </div>
 
                         <div class="flex gap-3 mt-1">

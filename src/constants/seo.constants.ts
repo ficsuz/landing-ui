@@ -157,9 +157,9 @@ export function buildSiteStructuredData(locale: AppLocale, text: StructuredDataT
                 telephone: '+998880998888',
                 address: {
                     '@type': 'PostalAddress',
-                    streetAddress: 'BoMI Finance Center',
+                    streetAddress: '4-A Islam Karimov Street, BoMI Finance Center',
                     addressLocality: 'Tashkent',
-                    postalCode: '100135',
+                    postalCode: '100027',
                     addressCountry: 'UZ',
                 },
                 areaServed: { '@type': 'Country', name: 'Uzbekistan' },

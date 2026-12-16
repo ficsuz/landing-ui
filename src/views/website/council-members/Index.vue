@@ -7,7 +7,7 @@
                     {{ $t('councilMembersPage.membersIntro') }}
                     <!-- Holds its space while loading; the count comes from the API -->
                     <span v-if="!membersStore.publicError || membersTotal !== null" :class="{ invisible: membersTotal === null }">
-                        {{ t('councilMembersPage.membersSummary', membersTotal ?? 0) }}
+                        {{ t('councilMembersPage.membersSummary', membersSummaryParams, membersTotal ?? 0) }}
                     </span>
                 </p>
 
@@ -80,11 +80,23 @@ import { resolveTranslation } from '@/utils/i18n'
 import { getMediaUrl } from '@/utils/media'
 import type { MemberType } from '@/features/councilMembers/types'
 
-const { locale, t } = useI18n()
+const { locale, t, te } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const membersStore = useCouncilMembersStore()
 const membersTotal = computed(() => membersStore.publicMembersTotal)
+
+// "45 members — 36 Full Members and 9 Observers": as in the Annual Report, the Executive
+// Committee members are counted among the Full Members.
+const membersSummaryParams = computed(() => {
+    const { EXECUTIVE_BOARD, FULL, OBSERVER } = membersStore.publicMembersByType
+    const part = (key: string, n: number) => (te(key) ? t(key, n) : '')
+    return {
+        count: membersTotal.value ?? 0,
+        full: part('councilMembersPage.membersSummaryFull', EXECUTIVE_BOARD.length + FULL.length),
+        observers: part('councilMembersPage.membersSummaryObservers', OBSERVER.length),
+    }
+})
 
 const requestedCategory = computed(() => memberCategories.find(({ slug }) => slug === route.query.category))
 const activeCategory = ref<MemberCategory>(requestedCategory.value ?? memberCategories[0])

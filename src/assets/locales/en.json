@@ -127,7 +127,7 @@
     "keyFigures": {
         "title": "Key Figures",
         "councilMembers": "Council Members",
-        "activeCompanies": "Active Companies",
+        "participatingCompanies": "Participating companies",
         "countries": "Countries",
         "workingGroups": "Working Groups",
         "initiatives": "Initiatives for the IV Plenary Session"
@@ -160,10 +160,10 @@
         },
         "m5": {
             "name": "Aziz Gafurov",
-            "role": "Head of the FIC Secretariat",
+            "role": "Head of the Secretariat, Member of the Executive Committee",
             "mgmtRole": "Head of the Foreign Investors Council Secretariat",
-            "mgmtSubRole": "Head of the Council Association",
-            "quote": "We attach high importance to improving the country's business environment, which President Mirziyoyev made a strategic national priority.",
+            "mgmtSubRole": "Head of the Secretariat",
+            "quote": "Our objective is to further consolidate the Council’s role as an effective institutional platform that supports investment activity and fosters a competitive investment environment.",
             "bio": "Head of the Council Association and Head of the Council Secretariat. A top manager with over 20 years of experience in corporate governance, risk management, and investment policy."
         }
     },
@@ -202,7 +202,7 @@
         "rating": "S&P rating (November 2026); Fitch — BB (positive outlook), Moody's — Ba2",
         "reserves": "Gold and foreign exchange reserves (+35%)",
         "inflation": "Inflation (from 9.8% a year earlier)",
-        "exportGrowth": "Export growth (~$32 bn)",
+        "exportGrowth": "Export growth ($33.8 bn)",
         "totalInvestment": "Total investment to GDP",
         "unemployment": "Unemployment (record low)",
         "sector": {
@@ -245,7 +245,7 @@
         "sourcesText": "IMF (Article IV, 2026), World Bank, EBRD; Fitch, S&P, Moody's; Presidential address on the 2025 results; invest.gov.uz / MIFT; PwC Investor Guide.",
         "introEyebrow": "Overview",
         "introHeading": "Uzbekistan — one of the most dynamic economies in Eurasia",
-        "intro1": "Since 2017, Uzbekistan has undergone one of the most significant economic transformations in Eurasia. Liberalization of the foreign exchange market, tax and judicial reforms, capital market development, and privatization have transformed a previously closed economy into one of the region's most dynamic investment destinations. Today, it is the largest market in Central Asia by population, with approximately 37.7 million people and steadily growing domestic demand.",
+        "intro1": "Since 2017, Uzbekistan has undergone one of the most significant economic transformations in Eurasia. Liberalization of the foreign exchange market, tax and judicial reforms, capital market development, and privatization have transformed a previously closed economy into one of the region's most dynamic investment destinations. Today, it is the largest market in Central Asia by population, with about 38.2 million people and steadily growing domestic demand.",
         "intro2": "2025 reaffirmed this trajectory. GDP growth reached 7.7%, exceeding most forecasts; inflation declined to 7.3%, while unemployment fell to 4.8%. Fitch upgraded the sovereign rating to BB for the first time in seven years, and in 2026 Moody's raised its rating to Ba2 and S&P to BB+. The country's accession process to the World Trade Organization is nearing completion, marking the most significant structural opening of the economy since the currency liberalization reforms of 2017.",
         "timeline": {
             "eyebrow": "Nine Years of Reforms",
@@ -254,8 +254,8 @@
             "y2017": "Liberalisation of the currency market, the start of systemic reforms; GDP around $56 bn.",
             "y2019": "Establishment of the Foreign Investors Council under the President — an institutional platform for dialogue with investors.",
             "y2024": "Energy reforms; record investments by international companies in the green economy.",
-            "y2025": "Fitch and S&P ratings raised to BB; foreign investment inflow ~$42 bn; GDP growth 7.7%.",
-            "y2026": "Completion of WTO accession; creation of the Tashkent International Financial Centre; target — GDP above $150 bn. Over nine years, around $125 bn in foreign investment was attracted, against ~$4.5 bn in 2017."
+            "y2025": "Fitch and S&P ratings raised to BB; foreign investment inflow of $43.1 bn; GDP growth of 7.7%.",
+            "y2026": "Final stage of WTO accession negotiations; establishment of the Tashkent International Financial Centre; target — GDP above $150 bn. Over nine years, around $125 bn in foreign investment was attracted, against ~$4.5 bn in 2017."
         }
     },
     "articles": {
@@ -293,7 +293,7 @@
         ]
     },
     "ficHistory": {
-        "viewDecree": "View Decree",
+        "viewDecree": "View Resolution",
         "p1": "The Foreign Investors Council under the President of the Republic of Uzbekistan is an institutional platform for direct dialogue between the Government of Uzbekistan and investors operating in the country. It was established by Presidential Resolution No. PP-4519 dated November 13, 2019.",
         "p2": "The Council's activities are aimed at identifying key obstacles to attracting investment, developing solutions jointly with government bodies to eliminate them, and ensuring a favorable investment climate. The Chair of the Council is the President of the Republic of Uzbekistan; the Co-Chair is the President of the EBRD."
     },
@@ -332,9 +332,9 @@
         "governance": {
             "title": "Governance Structure",
             "items": [
-                "General Meeting of Founders — the supreme body",
+                "General Meeting of Founding Members — the supreme body",
                 "Executive Committee — the collegial body",
-                "Head of the Association / Head of the Secretariat"
+                "Head of the Association — Head of the Secretariat"
             ]
         }
     },
@@ -369,14 +369,16 @@
         "cabinet": {
             "eyebrow": "Members' cabinet",
             "title": "A private workspace for Council members",
-            "text": "Your organisation's profile, leadership, projects, initiatives and proposals in one place. Sign in with the login and password issued by FICS.",
+            "text": "Your organisation's profile, leadership, projects, initiatives and proposals in one place. Sign in with the login and password issued by the FIC Secretariat.",
             "button": "Go to the cabinet",
             "note": "For Council members only"
         },
         "intro": "The Foreign Investors Council brings together foreign investors, international financial institutions and representatives of the Government of Uzbekistan — leading companies and organizations operating in Uzbekistan.",
         "membersIntro": "The members of the Foreign Investors Council are leading international companies, banks and financial institutions making strategic investments in the economy of Uzbekistan. Membership reflects a long-term commitment to the country's development and provides a direct channel of dialogue with the Government on investment policy matters.",
-        "membersSummary": "The Council brings together {count} members from 19 countries, representing 23 sectors of the economy.",
-        "execBoardTitle": "Members of the Executive Board",
+        "membersSummary": "The Council brings together {count} members — {full} and {observers} — from 19 countries and 23 sectors of the economy, operating in every region of Uzbekistan.",
+        "membersSummaryFull": "{n} Full Member | {n} Full Members",
+        "membersSummaryObservers": "{n} Observer | {n} Observers",
+        "execBoardTitle": "Members of the Executive Committee",
         "fullMembersTitle": "Full Members",
         "observersTitle": "Observer Members",
         "loadError": "Could not load the Council membership data.",
@@ -500,7 +502,7 @@
             {
                 "type": "Plenary Session",
                 "date": "June 18 - 2026",
-                "summary": "Chaired by the President at the International Congress Center. The Council became an independent association of 85 companies from 23 sectors; 120 proposals were grouped into 7 priority areas, and a single roadmap was mandated."
+                "summary": "Chaired by the President of the Republic of Uzbekistan. Investors put forward 120 initiatives, consolidated into seven priority areas; a consolidated implementation roadmap is being prepared on the President’s instructions."
             }
         ],
         "groups": {
@@ -527,11 +529,11 @@
                 "description": "Improving the financial sector and banking system to reduce risks for creditors, strengthen investor protections and broaden access to financing."
             },
             "i3": {
-                "name": "Working group on the Implementation of Responsible Business Conduct Principles",
+                "name": "Working group on the Implementation of Responsible Business Conduct Rules",
                 "description": "Promoting ESG standards and responsible business practices among companies operating in Uzbekistan, aligning with OECD Guidelines for Multinational Enterprises."
             },
             "i4": {
-                "name": "Working group on Management Skills Development and Professional Personnel Training",
+                "name": "Working group on Management Skills Development and Professional Talent Training",
                 "description": "Developing programmes for professional training and qualification of local personnel to meet the workforce standards required by international companies operating in Uzbekistan."
             },
             "i5": {
@@ -548,7 +550,7 @@
                 "description": "Simplifying and accelerating land allocation procedures and shaping a land resource utilization strategy."
             },
             "i8": {
-                "name": "Working group on Energy-Related Issues",
+                "name": "Working group on Energy Sector Issues",
                 "ministry": "Ministry of Energy",
                 "description": "Attracting private investment in electricity distribution, developing a network development plan, and ensuring a stable legal and tax regime."
             },
@@ -558,7 +560,7 @@
                 "description": "Introducing circular economy principles, promoting waste recycling and resource conservation, and supporting sustainable production practices among foreign companies."
             },
             "i10": {
-                "name": "Working group on Digitalization and Artificial Intelligence",
+                "name": "Working group on Digitalisation and Artificial Intelligence",
                 "ministry": "Ministry of Digital Technologies",
                 "description": "Developing a regulatory framework for digitalization and AI adoption, fostering digital innovation, and attracting foreign technology companies to the sector."
             },
@@ -626,23 +628,23 @@
         "platformTitle": "PLATFORM FOR INVESTORS",
         "platform": {
             "s1": "growth in company engagement",
-            "s2": "active participating companies",
+            "s2": "participating companies",
             "s3": "companies — members of the Council",
             "s4": "participating countries",
-            "s5": "international institutions (3 on the Executive Committee)",
+            "s5": "international financial institutions (3 on the Executive Committee)",
             "s6": "sectors of the economy"
         },
         "investEnvTitle": "DEVELOPMENT OF THE INVESTMENT ENVIRONMENT",
         "investEnv": {
-            "s1": "growth in the number of working groups",
-            "s2": "working group meetings",
-            "s3": "initiatives (threefold growth)",
+            "s1": "interagency working groups",
+            "s2": "working group and coordination meetings",
+            "s3": "initiatives collected (120 at the 4th Plenary Session and 41 since)",
             "s4": "legal acts developed with the Council's participation",
             "s5": "strategic initiatives",
             "s6": "social initiatives"
         },
         "legalActs": {
-            "title": "EIGHT LEGAL ACTS DEVELOPED WITH THE COUNCIL'S PARTICIPATION",
+            "title": "EIGHT DRAFT LEGAL ACTS PREPARED WITH THE COUNCIL’S PARTICIPATION",
             "subtitle": "Regulatory acts developed with the participation of the Foreign Investors Council",
             "a1": "Draft Law on Alternative Investment Funds",
             "a2": "Draft Presidential Resolution on the principles of responsible business conduct",
@@ -749,11 +751,11 @@
         "membersTitle": "Founding Members",
         "members": [
             { "country": "Armenia", "council": "Investment Council of Armenia" },
-            { "country": "Georgia", "council": "Investment and Export Agency under the Ministry of Economy (Georgia)" },
+            { "country": "Georgia", "council": "Investment Agency of Georgia" },
             { "country": "Kazakhstan", "council": "Foreign Investors' Council Chaired by the President of the Republic of Kazakhstan" },
             {
                 "country": "Kyrgyz Republic",
-                "council": "Foreign Investors' Council under the National Investment Agency under the President of the Kyrgyz Republic"
+                "council": "Foreign Investors’ Council under the National Investment Agency of the Kyrgyz Republic"
             },
             { "country": "Tajikistan", "council": "State Unitary Enterprise \"Tajinvest\"" },
             { "country": "Turkmenistan", "council": "Market Access and Policy Centre, Turkmen Congress ES (Turkmenistan)" },
@@ -773,20 +775,20 @@
         "eventsTitle": "Key Events",
         "events": [
             {
-                "date": "June 16",
+                "date": "16 June 2026",
                 "subject": "TIIF Strategic Session",
                 "title": "RAIC-CAC Agenda 2026–2027",
                 "desc": "Alliance roadmap and joint initiative preparation."
             },
             {
-                "date": "June 16",
+                "date": "16 June 2026",
                 "subject": "TIIF Panel Session",
                 "title": "Regional Alliance of Investment Councils of CAC",
                 "desc": "Unlocking Regional Investment Potential."
             }
         ],
         "memorandum": {
-            "date": "June 18",
+            "date": "18 June 2026",
             "subject": "FIC Plenary Session",
             "title": "Memorandum signing ceremony",
             "desc": "On the establishment of RAIC-CAC."
@@ -985,7 +987,7 @@
                 "s4": {
                     "eyebrow": "Plenary Session 2026",
                     "title": "Fourth plenary session of the Foreign Investors Council",
-                    "cardTitle": "Fourth plenary session of the Foreign Investors Council, 2026",
+                    "cardTitle": "4th Plenary Session of the Foreign Investors Council, 18 June 2026",
                     "paragraphs": [
                         "On June 18, 2026, President of the Republic of Uzbekistan Shavkat Mirziyoyev chaired the next plenary session of the Foreign Investors Council at the International Congress Center. The meeting was attended by President of the European Bank for Reconstruction and Development Odile Renaud-Basso, executives of leading international companies, banks, and financial institutions, as well as representatives of leading international organizations and bodies representing investor councils across Central Asia and the Caucasus.",
                         "Addressing the meeting, the President noted that in recent years the Council under the President has strengthened its role as an important platform for advancing practical reforms and fostering dialogue between the state and the international business community. Having acquired the status of an independent association, the Council now brings together 85 companies representing 23 sectors of the country's economy. The Executive Committee comprises the European Bank for Reconstruction and Development, the Asian Development Bank, and the International Finance Corporation.",
@@ -1224,6 +1226,7 @@
         "phoneLabel": "Phone number",
         "emailLabel": "Email",
         "addressLabel": "Address",
+        "address": "BoMI Finance Center, 4-A Islam Karimov Street, Tashkent 100027",
         "brand": "Foreign Investors' Council under the President of the Republic of Uzbekistan",
         "copyright": "©2019-{year} – Foreign Investors' Council under the President of the Republic of Uzbekistan"
     },
@@ -1277,7 +1280,7 @@
         "aliev": "Akram Aliev",
         "khamidov": "Bakhtiyar Khamidov",
         "usmanov": "Rashid Usmanov",
-        "hammerson": "Mark Charles Hammerson",
+        "hammerson": "Marc Hammerson",
         "pakChairPos": "First Deputy Director of the National Agency for Prospective Projects, Head of the Working Group",
         "pakBio": "",
         "hammersonPos": "Partner at Curtis, Mallet-Prevost, Colt & Mosle LLP, Deputy Head of the Working Group",
@@ -1365,7 +1368,7 @@
         "erlan": "Erlan Dosymbekov",
         "erlanPos": "EY, Managing Partner for the Caucasus and Central Asia",
         "erlanText": "Erlan has over 25 years of experience in local and international taxation, tax efficiency, tax disputes and tax risk management. Erlan actively participates in projects to improve the business climate and investment attractiveness, oversees projects for the development of the institutional environment, infrastructure, decarbonization and clean technologies. He is Chairman of the Board of the Association 'Kazakhstan Council of Foreign Investors' and the European Business Association in Kazakhstan.",
-        "lazizPos": "Minister of Investments, Industry and Trade",
+        "lazizPos": "Minister of Investment, Industry and Trade",
         "lazizBio": "Laziz Kudratov has been the Minister of Investments, Industry and Trade of the Republic of Uzbekistan since December 2022. He has extensive experience in foreign economic relations and investment, holding important positions at the Ministry of Foreign Economic Relations, Investments and Trade and at the Embassy of Uzbekistan in the USA. Under his leadership, strategic reforms are being implemented aimed at increasing the country's investment attractiveness, developing industry, and stimulating foreign trade. By actively participating in international initiatives, the Minister contributes to Uzbekistan's integration into the global economy and strengthens its position in the global market.",
         "kazbekPos": "Vision Invest Senior Vice President and Head of Representative Office in Uzbekistan",
         "kazbekBio": "Kazbek Bassiyev is the senior vice president of Vision Invest and head of this company's representative office in Uzbekistan. He holds the position of Deputy Chairman of the Working Group, which indicates his important role in coordinating projects and interaction with government structures in the field of public-private partnership and investment. Vision Invest is a large infrastructure holding with assets in energy, water supply, construction, and transport, actively operating in Uzbekistan and Saudi Arabia. Bassiyev participates in the discussion and implementation of promising investment projects that contribute to the development of the country's economy and infrastructure.",

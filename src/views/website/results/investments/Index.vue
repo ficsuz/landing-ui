@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onBeforeUnmount } from "vue";
+import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
@@ -11,21 +11,26 @@ type Stat = {
   raw?: string;
   prefix?: string;
   suffix?: string;
+  /** Amount in billions of US dollars: the localized "billion" unit is appended */
+  billions?: boolean;
   decimals?: number;
   labelKey: string;
 };
 
 const stats: Stat[] = [
-  { value: 135, prefix: ">$", suffix: " B", decimals: 0, labelKey: "investments.gdp" },
+  { value: 147, prefix: "~$", billions: true, decimals: 0, labelKey: "investments.gdp" },
   { value: 7.7, prefix: "", suffix: "%", decimals: 1, labelKey: "investments.gdpGrowth" },
-  { value: 42, prefix: "~$", suffix: " B", decimals: 0, labelKey: "investments.foreignInflow" },
+  { value: 43.1, prefix: "$", billions: true, decimals: 1, labelKey: "investments.foreignInflow" },
   { raw: "BB+", labelKey: "investments.rating" },
-  { value: 55, prefix: "$", suffix: " B", decimals: 0, labelKey: "investments.reserves" },
+  { value: 55, prefix: "$", billions: true, decimals: 0, labelKey: "investments.reserves" },
   { value: 7.3, prefix: "", suffix: "%", decimals: 1, labelKey: "investments.inflation" },
-  { value: 23, prefix: "+", suffix: "%", decimals: 0, labelKey: "investments.exportGrowth" },
+  { value: 24, prefix: "+", suffix: "%", decimals: 0, labelKey: "investments.exportGrowth" },
   { value: 31.9, prefix: "", suffix: "%", decimals: 1, labelKey: "investments.totalInvestment" },
   { value: 4.8, prefix: "", suffix: "%", decimals: 1, labelKey: "investments.unemployment" },
 ];
+
+// "Billion" on the cards: "млрд" in Russian, "bn" in English; the Uzbek version keeps "B".
+const BILLIONS_UNIT: Partial<Record<string, string>> = { ru: " млрд", en: " bn" };
 
 function formatStat(stat: Stat, currentVal: number): string {
   const decimals = stat.decimals ?? 0;
@@ -34,11 +39,17 @@ function formatStat(stat: Stat, currentVal: number): string {
     decimals > 0
       ? currentVal.toFixed(decimals).replace(".", sep)
       : Math.floor(currentVal).toString();
-  return `${stat.prefix ?? ""}${formatted}${stat.suffix ?? ""}`;
+  const suffix = stat.billions ? BILLIONS_UNIT[locale.value] ?? " B" : stat.suffix ?? "";
+  return `${stat.prefix ?? ""}${formatted}${suffix}`;
 }
 
-const displayValues = ref(
-  stats.map((stat) => (stat.raw !== undefined ? stat.raw : formatStat(stat, 0)))
+// Starts at the final values so they are in the markup for crawlers, print and screen readers;
+// the count-up only replays them from zero once the cards scroll into view.
+const countProgress = ref(1);
+const displayValues = computed(() =>
+  stats.map((stat) =>
+    stat.raw !== undefined ? stat.raw : formatStat(stat, countProgress.value * (stat.value ?? 0))
+  )
 );
 const statsContainer = ref<HTMLElement | null>(null);
 const statsVisible = ref(false);
@@ -54,17 +65,14 @@ function animateCountUp() {
   hasAnimated.value = true;
   statsVisible.value = true;
 
+  countProgress.value = 0;
   const duration = 2000;
   const startTime = performance.now();
 
   function update(currentTime: number) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    const easedProgress = easeOutCubic(progress);
-    stats.forEach((stat, index) => {
-      if (stat.raw !== undefined) return;
-      displayValues.value[index] = formatStat(stat, easedProgress * (stat.value ?? 0));
-    });
+    countProgress.value = easeOutCubic(progress);
     if (progress < 1) requestAnimationFrame(update);
   }
 

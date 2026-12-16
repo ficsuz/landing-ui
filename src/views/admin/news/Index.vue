@@ -95,6 +95,7 @@ import TranslationField from '@/components/admin/TranslationField.vue'
 import FileUploader from '@/components/admin/FileUploader.vue'
 import { useNewsStore } from '@/features/news/store'
 import { getMediaUrl } from '@/utils/media'
+import { calendarDayFromISO, calendarDayToISO } from '@/utils/date'
 import type { NewsItem, NewsPayload } from '@/features/news/types'
 import type { Translation } from '@/types/server/api.types'
 
@@ -159,7 +160,7 @@ function openEdit(row: NewsItem) {
         title: { ...row.title },
         content: row.content ? { ...row.content } : { uz: '', ru: '', en: '' },
         imageId: row.imageId,
-        date: row.date ? new Date(row.date) : undefined,
+        date: row.date ? calendarDayFromISO(row.date) : undefined,
         otherLink: row.otherLink || '',
         status: row.status,
     })
@@ -173,7 +174,7 @@ async function handleSubmit() {
             title: form.title,
             content: form.content,
             imageId: form.imageId || undefined,
-            date: form.date ? new Date(form.date).toISOString() : undefined,
+            date: form.date ? calendarDayToISO(form.date) : undefined,
             otherLink: form.otherLink || undefined,
             status: form.status,
         }

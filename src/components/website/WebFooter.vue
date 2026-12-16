@@ -30,7 +30,7 @@
                             <p class="text-[10px] uppercase tracking-[0.12em] text-gray-500 mb-1">
                                 {{ $t('footer.addressLabel') }}
                             </p>
-                            <p class="text-white font-semibold text-sm">BoMI Finance Center, 100135, Tashkent</p>
+                            <p class="text-white font-semibold text-sm">{{ $t('footer.address') }}</p>
                         </div>
                     </div>
 

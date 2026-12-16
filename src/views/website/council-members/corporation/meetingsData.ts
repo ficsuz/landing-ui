@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 import raic1 from '@/assets/images/corporation/raic-cac-session/1.jpg'
 import raic2 from '@/assets/images/corporation/raic-cac-session/2.jpg'
@@ -73,7 +74,7 @@ const MEETINGS: MeetingSource[] = [
         // /events/meetings/01a100f8-2491-7328-a44e-9c14180ca294 (+ an extra cover photo prepended)
         slug: 'raic-cac-strategic-session',
         key: 'corporationPage.raicCacSession',
-        date: '2026-06-16',
+        date: '2026-06-18',
         // 4:3 photo: anchor to the top so the emblem, captions and all signatories stay in the 3:2 card
         // frame — only the empty front edge of the table falls outside.
         coverPosition: 'center top',
@@ -108,7 +109,7 @@ export function useCorporationMeetings() {
                 coverPosition,
                 gallery,
                 date,
-                dateLabel: date ? new Date(date).toLocaleDateString('en-GB').replace(/\//g, '.') : '',
+                dateLabel: date ? new Date(date).toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.') : '',
                 eyebrow: t(`${key}.eyebrow`),
                 title: t(`${key}.title`),
                 paragraphs: Array.isArray(paragraphs) ? paragraphs.map((item) => rt(item as string)) : [],

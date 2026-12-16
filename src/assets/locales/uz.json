@@ -127,7 +127,7 @@
     "keyFigures": {
         "title": "Asosiy körsatkiçlar",
         "councilMembers": "Kengaş a'zolari",
-        "activeCompanies": "Faol kompaniyalar",
+        "participatingCompanies": "Iştirokçi kompaniyalar",
         "countries": "Mamlakatlar",
         "workingGroups": "Işçi guruhlar",
         "initiatives": "IV Yalpi majlis uçun taşabbuslar"
@@ -1233,6 +1233,7 @@
         "phoneLabel": "Telefon raqami",
         "emailLabel": "Elektron poçta",
         "addressLabel": "Manzil",
+        "address": "Islom Karimov köçasi, 4-A, BoMI Finance Center, Toşkent, 100027",
         "brand": "Özbekiston Respublikasi Prezidenti huzuridagi Xorijiy investorlar kengaşi",
         "copyright": "©2019-{year} – Özbekiston Respublikasi Prezidenti huzuridagi Xorijiy investorlar kengaşi"
     },

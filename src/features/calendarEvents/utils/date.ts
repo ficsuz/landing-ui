@@ -59,6 +59,11 @@ export function fromApiDate(iso: string): string {
     return new Date(Date.parse(iso) + TASHKENT_OFFSET_MS).toISOString().slice(0, 16)
 }
 
+/** Current Tashkent wall-clock `YYYY-MM-DDTHH:mm`: "today" and "now" are the same for every visitor. */
+export function tashkentNow(now: Date = new Date()): string {
+    return fromApiDate(now.toISOString())
+}
+
 /** Tashkent wall-clock `YYYY-MM-DDTHH:mm` → API ISO datetime. */
 export function toApiDate(wallClock: string): string {
     const [date, time = '00:00'] = wallClock.split('T')

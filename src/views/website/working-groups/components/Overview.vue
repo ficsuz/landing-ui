@@ -1238,7 +1238,9 @@ watch(selected, (group) => emit('groupChange', group !== null), { immediate: tru
 // Animated stats
 const ANIM_DURATION = 1500
 const statsTargets = [6, 12]
-const statsDisplay = ref([0, 0])
+// Final values are in the markup from the start (crawlers, print, screen readers);
+// the count-up only replays them from zero once they come into view.
+const statsDisplay = ref([...statsTargets])
 const statsRef = ref<HTMLElement | null>(null)
 const observer = ref<IntersectionObserver | null>(null)
 
@@ -1247,6 +1249,7 @@ function easeOutCubic(x: number) {
 }
 
 function animateStats() {
+    statsDisplay.value = statsTargets.map(() => 0)
     const start = performance.now()
     const step = (now: number) => {
         const progress = Math.min((now - start) / ANIM_DURATION, 1)
@@ -1258,7 +1261,14 @@ function animateStats() {
 }
 
 onMounted(() => {
-    if (!statsRef.value) return
+    const el = statsRef.value
+    if (!el) return
+    // Already on screen: start now, before the first paint, so the final values do not flash
+    const { top, bottom } = el.getBoundingClientRect()
+    if (top < window.innerHeight && bottom > 0) {
+        animateStats()
+        return
+    }
     let done = false
     observer.value = new IntersectionObserver(
         (entries) => {
@@ -1269,7 +1279,7 @@ onMounted(() => {
         },
         { threshold: 0.3 }
     )
-    observer.value.observe(statsRef.value)
+    observer.value.observe(el)
 })
 
 onBeforeUnmount(() => observer.value?.disconnect())

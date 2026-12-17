@@ -83,6 +83,7 @@ import { useI18n } from 'vue-i18n'
 import { useBlogStore } from '@/features/blog/store'
 import { resolveTranslation } from '@/utils/i18n'
 import { getMediaUrl } from '@/utils/media'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const blogStore = useBlogStore()
@@ -93,7 +94,7 @@ function formatDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
     if (Number.isNaN(d.getTime())) return ''
-    return d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 }
 
 onMounted(() => {

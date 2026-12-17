@@ -124,6 +124,7 @@ import CardImageSlider from '@/components/website/CardImageSlider.vue'
 import { useWorkingGroupSessionsStore } from '@/features/workingGroupSessions/store'
 import { resolveTranslation } from '@/utils/i18n'
 import type { WorkingGroupSession } from '@/features/workingGroupSessions/types'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const sessionsStore = useWorkingGroupSessionsStore()
@@ -195,7 +196,7 @@ function formatDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
     if (Number.isNaN(d.getTime())) return ''
-    return d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 }
 
 </script>

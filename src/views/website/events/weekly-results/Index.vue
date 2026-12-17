@@ -64,6 +64,7 @@ import gsap from 'gsap'
 import { useEventsStore } from '@/features/events/store'
 import { getMediaUrl } from '@/utils/media'
 import type { Translation } from '@/types/server/api.types'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const store = useEventsStore()
@@ -79,7 +80,7 @@ function resolveTranslation(t: Translation | null | undefined) {
 function fmtDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
-    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('ru-RU')
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('ru-RU', { timeZone: TASHKENT_TIME_ZONE })
 }
 
 const events = computed(() =>

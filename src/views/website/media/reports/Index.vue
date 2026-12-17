@@ -84,6 +84,7 @@ import { useAnalyticalReportsStore } from '@/features/analyticalReports/store'
 import { getMediaUrl } from '@/utils/media'
 import type { AnalyticalReport } from '@/features/analyticalReports/types'
 import type { Translation } from '@/types/server/api.types'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const reportsStore = useAnalyticalReportsStore()
@@ -103,7 +104,7 @@ function formatDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
     if (Number.isNaN(d.getTime())) return ''
-    return d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 }
 
 

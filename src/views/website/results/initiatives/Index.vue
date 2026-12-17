@@ -137,13 +137,16 @@ const lang = computed(() => {
 })
 
 const activeTab = ref(0)
-const display = ref(CATEGORIES.map(() => 0))
+// Final values are in the markup from the start (crawlers, print, screen readers);
+// the count-up only replays them from zero once they come into view.
+const display = ref(CATEGORIES.map((cat) => cat.items.length))
 const tabVisible = ref(false)
 const tabGridRef = ref<HTMLElement | null>(null)
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
 function runCountUp() {
+    display.value = CATEGORIES.map(() => 0)
     const duration = 1200
     const start = performance.now()
     const step = (now: number) => {

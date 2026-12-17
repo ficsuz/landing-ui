@@ -192,7 +192,7 @@ import { useCalendarEventsStore } from '@/features/calendarEvents/store'
 import { dayOf, toEntry } from '@/features/calendarEvents/composables/useEventsCalendar'
 import { useCalendarFormat } from '@/features/calendarEvents/composables/useCalendarFormat'
 import { EVENT_TYPE_MAP } from '@/features/calendarEvents/constants'
-import { diffDays, toKey, weekdayOf } from '@/features/calendarEvents/utils/date'
+import { diffDays, tashkentNow, weekdayOf } from '@/features/calendarEvents/utils/date'
 import type { CalendarEntry } from '@/features/calendarEvents/types'
 import { resolveTranslation } from '@/utils/i18n'
 
@@ -218,7 +218,7 @@ const { t, locale } = useI18n()
 const { months, weekdays, countdown, timeRange } = useCalendarFormat()
 const store = useCalendarEventsStore()
 
-const todayKey = toKey(new Date())
+const todayKey = tashkentNow().slice(0, 10)
 
 // ---- Data ----
 const entries = computed(() =>

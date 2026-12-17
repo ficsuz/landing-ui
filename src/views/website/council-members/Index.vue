@@ -47,7 +47,7 @@
                         <!-- Info -->
                         <div class="flex-1 flex flex-col justify-center gap-3 px-6 py-6 lg:px-8 lg:py-8 min-w-0">
                             <h3
-                                class="text-[17px] md:text-[20px] lg:text-[24px] font-extrabold uppercase tracking-[0.02em] leading-tight text-[#191c1f]"
+                                class="text-[17px] md:text-[20px] lg:text-[24px] font-extrabold tracking-[0.02em] leading-tight text-[#191c1f]"
                             >
                                 {{ item.name }}
                             </h3>
@@ -148,8 +148,11 @@ watch([() => route.query.member, requestedMemberCategory], ([id, category], _pre
     onCleanup(() => clearTimeout(timer))
 }, { immediate: true })
 
-const countProgress = ref(0)
+// Final values are in the markup from the start (crawlers, print, screen readers);
+// the count-up only replays them from zero once they come into view.
+const countProgress = ref(1)
 const countsVisible = ref(false)
+let countedUp = false
 let animationFrame: number | undefined
 let statsObserver: IntersectionObserver | undefined
 
@@ -159,11 +162,10 @@ function displayCount(type: MemberType) {
 }
 
 watch([countsVisible, () => membersStore.publicMembers !== null], ([visible, loaded]) => {
-    if (!visible || !loaded || animationFrame !== undefined || countProgress.value === 1) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        countProgress.value = 1
-        return
-    }
+    if (!visible || !loaded || countedUp) return
+    countedUp = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    countProgress.value = 0
     const startTime = performance.now()
     function update(now: number) {
         const progress = Math.min((now - startTime) / 1800, 1)
@@ -177,6 +179,9 @@ onMounted(async () => {
     membersStore.fetchPublicMembers()
     const tabs = tabsRef.value
     if (!tabs) return
+    // Already on screen: start now, before the first paint, so the final values do not flash
+    const { top, bottom } = tabs.getBoundingClientRect()
+    if (top < window.innerHeight && bottom > 0) countsVisible.value = true
     statsObserver = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return
         countsVisible.value = true

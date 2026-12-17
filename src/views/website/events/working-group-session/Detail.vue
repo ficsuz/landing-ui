@@ -214,6 +214,7 @@ import { getMediaUrl } from '@/utils/media'
 import { renderRichText } from '@/utils/richText'
 import { useSeo } from '@/composables/useSeo'
 import { truncateDescription } from '@/constants/seo.constants'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const router = useRouter()
@@ -290,7 +291,7 @@ function formatDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
     if (Number.isNaN(d.getTime())) return ''
-    return d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 }
 
 async function downloadImage(id: string, i: number) {

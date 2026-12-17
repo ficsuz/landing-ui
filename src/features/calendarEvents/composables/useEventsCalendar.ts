@@ -3,7 +3,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useCalendarEventsStore } from '../store'
 import { EVENT_TYPES } from '../constants'
 import type { CalendarDay, CalendarEntry, CalendarEvent, CalendarEventType, DateMode, DayStatus, EventTiming } from '../types'
-import { addMonths, diffDays, fromApiDate, isDayKey, isMonthKey, monthOf, parseDateTime, toKey, weekdayOf } from '../utils/date'
+import { addMonths, diffDays, fromApiDate, isDayKey, isMonthKey, monthOf, parseDateTime, tashkentNow, weekdayOf } from '../utils/date'
 
 /** `YYYY-MM-DD` day key of an entry (Tashkent wall-clock). */
 export const dayOf = (e: CalendarEntry) => e.start.slice(0, 10)
@@ -35,7 +35,7 @@ function createEventsCalendar() {
     // Ticks every 30s so "live" / "ended" labels update while the page is open.
     const now = ref(new Date())
     let clock: ReturnType<typeof setInterval> | undefined
-    const todayKey = computed(() => toKey(now.value))
+    const todayKey = computed(() => tashkentNow(now.value).slice(0, 10))
     const currentMonth = computed(() => monthOf(todayKey.value))
 
     const loaded = ref(false)
@@ -52,7 +52,7 @@ function createEventsCalendar() {
     const dateFrom = ref<string | null>(single ?? (isDayKey(q.from) ? q.from : null))
     const dateTo = ref<string | null>(single ?? (isDayKey(q.to) ? q.to : dateFrom.value))
     const dateMode = ref<DateMode>(dateFrom.value && dateFrom.value !== dateTo.value ? 'range' : 'single')
-    const month = ref<string>(isMonthKey(q.m) ? q.m : dateFrom.value ? monthOf(dateFrom.value) : monthOf(toKey(new Date())))
+    const month = ref<string>(isMonthKey(q.m) ? q.m : dateFrom.value ? monthOf(dateFrom.value) : monthOf(tashkentNow().slice(0, 10)))
 
     // ---- Derived lists ----
     const sorted = computed(() =>
@@ -79,7 +79,7 @@ function createEventsCalendar() {
     }
 
     function eventTiming(e: CalendarEntry): EventTiming {
-        const t = now.value.getTime()
+        const t = parseDateTime(tashkentNow(now.value)).getTime()
         if (t >= parseDateTime(e.end).getTime()) return 'ended'
         if (t >= parseDateTime(e.start).getTime()) return 'live'
         return 'scheduled'

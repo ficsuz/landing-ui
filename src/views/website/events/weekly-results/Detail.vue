@@ -64,6 +64,7 @@ import { renderRichText } from '@/utils/richText'
 import { useSeo } from '@/composables/useSeo'
 import { truncateDescription } from '@/constants/seo.constants'
 import type { Translation } from '@/types/server/api.types'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const router = useRouter()
@@ -82,7 +83,7 @@ const htmlContent = computed(() => renderRichText(resolveTranslation(item.value?
 function fmtDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
-    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 }
 
 const dateRange = computed(() =>

@@ -118,6 +118,7 @@ import WebEmptyState from '@/components/website/WebEmptyState.vue'
 import CardImageSlider from '@/components/website/CardImageSlider.vue'
 import { useMeetingsStore } from '@/features/meetings/store'
 import { resolveTranslation } from '@/utils/i18n'
+import { TASHKENT_TIME_ZONE } from '@/utils/date'
 
 const { locale } = useI18n()
 const meetingsStore = useMeetingsStore()
@@ -204,7 +205,7 @@ function formatDate(iso?: string | null) {
     if (!iso) return ''
     const d = new Date(iso)
     if (Number.isNaN(d.getTime())) return ''
-    return d.toLocaleDateString('en-GB').replace(/\//g, '.')
+    return d.toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.')
 }
 
 </script>

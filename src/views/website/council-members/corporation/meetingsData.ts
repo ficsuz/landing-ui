@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { TASHKENT_TIME_ZONE } from '@/utils/date'
+import { useNewsStore } from '@/features/news/store'
+import { TASHKENT_TIME_ZONE, tashkentDay } from '@/utils/date'
 
 import raic1 from '@/assets/images/corporation/raic-cac-session/1.jpg'
 import raic2 from '@/assets/images/corporation/raic-cac-session/2.jpg'
@@ -45,6 +46,8 @@ export interface CorporationMeeting {
     date?: string
     /** Display date in the same `dd.mm.yyyy` format as the meetings detail page */
     dateLabel: string
+    /** False until the linked news item has been checked, so a stale fallback date never flashes */
+    dateReady: boolean
     eyebrow: string
     title: string
     paragraphs: string[]
@@ -54,19 +57,24 @@ interface MeetingSource {
     slug: string
     /** i18n namespace holding eyebrow / title / paragraphs */
     key: string
+    /** The same event in "News" (admin): its date is shown here, so both pages always match */
+    newsId?: string
+    /** Fallback date, used only when the linked news item is unavailable */
     date?: string
     gallery: string[]
     /** Defaults to `center` */
     coverPosition?: string
 }
 
-// Static copies of meetings from "/events/meetings/<id>", kept independent of the CMS.
+// Static copies of meetings from "/events/meetings/<id>", kept independent of the CMS;
+// only the dates come from the linked news items (`newsId`).
 // Undated new entries appear first; dated cards follow in newest-first order.
 // Slugs must match the `:slug(...)` pattern of the `council-members-corporation-meeting` route.
 const MEETINGS: MeetingSource[] = [
     {
         slug: 'cafa-memorandum',
         key: 'corporationPage.cafaMemorandum',
+        newsId: '01a206d8-30c5-73e9-a508-f47a3dcc6689',
         date: '2026-11-16',
         gallery: [cafa3, cafa1, cafa2],
     },
@@ -74,6 +82,7 @@ const MEETINGS: MeetingSource[] = [
         // /events/meetings/01a100f8-2491-7328-a44e-9c14180ca294 (+ an extra cover photo prepended)
         slug: 'raic-cac-strategic-session',
         key: 'corporationPage.raicCacSession',
+        newsId: '01a1a49d-d249-740a-ab0d-941752a1e844',
         date: '2026-06-18',
         // 4:3 photo: anchor to the top so the emblem, captions and all signatories stay in the 3:2 card
         // frame — only the empty front edge of the table falls outside.
@@ -84,6 +93,7 @@ const MEETINGS: MeetingSource[] = [
         // /events/meetings/01a17bea-e03a-73fa-8c89-e2bf57503dbe
         slug: 'amcham-memorandum',
         key: 'corporationPage.amchamMemorandum',
+        newsId: '01a1a49a-5c0b-70fa-a3b8-bc95e12a6c80',
         date: '2026-10-27',
         gallery: [amcham1, amcham2, amcham3, amcham4, amcham5, amcham6, amcham7, amcham8, amcham9],
     },
@@ -91,6 +101,7 @@ const MEETINGS: MeetingSource[] = [
         // EUROUZ × FIC memorandum — content and photos provided directly (no CMS source)
         slug: 'eurouz-memorandum',
         key: 'corporationPage.eurouzMemorandum',
+        newsId: '01a1a497-2a24-758a-8485-4c55bc93fe51',
         date: '2026-11-03',
         gallery: [eurouz1, eurouz2, eurouz3, eurouz4, eurouz5],
     },
@@ -98,10 +109,16 @@ const MEETINGS: MeetingSource[] = [
 
 export function useCorporationMeetings() {
     const { t, tm, rt } = useI18n()
+    const newsStore = useNewsStore()
+
+    // Dates are taken from the linked news items, as in "News" and on the home page.
+    newsStore.fetchLookup()
 
     return computed<CorporationMeeting[]>(() =>
-        MEETINGS.map(({ slug, key, date, gallery, coverPosition = 'center' }) => {
+        MEETINGS.map(({ slug, key, newsId, date: fallbackDate, gallery, coverPosition = 'center' }) => {
             const paragraphs = tm(`${key}.paragraphs`)
+            const newsDate = newsId ? newsStore.lookup[newsId]?.date : null
+            const date = newsDate ? tashkentDay(newsDate) : fallbackDate
 
             return {
                 slug,
@@ -110,6 +127,7 @@ export function useCorporationMeetings() {
                 gallery,
                 date,
                 dateLabel: date ? new Date(date).toLocaleDateString('en-GB', { timeZone: TASHKENT_TIME_ZONE }).replace(/\//g, '.') : '',
+                dateReady: !newsId || newsStore.lookupLoaded,
                 eyebrow: t(`${key}.eyebrow`),
                 title: t(`${key}.title`),
                 paragraphs: Array.isArray(paragraphs) ? paragraphs.map((item) => rt(item as string)) : [],

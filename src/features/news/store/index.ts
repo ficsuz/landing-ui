@@ -12,6 +12,23 @@ export const useNewsStore = defineStore('news', () => {
     const page    = ref(1)
     const PAGE_SIZE = 9
 
+    // News keyed by id, for pages that reference news items (cooperation dates).
+    // Kept apart from `items`, so it never disturbs the news list and its paging.
+    const lookup       = ref<Record<string, NewsItem>>({})
+    const lookupLoaded = ref(false)
+    const LOOKUP_SIZE  = 100
+
+    async function fetchLookup() {
+        try {
+            const res = await newsService.getAll({ page: 1, limit: LOOKUP_SIZE })
+            lookup.value = Object.fromEntries(res.data.map((item) => [item.id, item]))
+        } catch (e: any) {
+            error.value = e?.message ?? 'Error'
+        } finally {
+            lookupLoaded.value = true
+        }
+    }
+
     async function fetchItems(reset = false) {
         if (reset) {
             items.value = []
@@ -90,5 +107,5 @@ export const useNewsStore = defineStore('news', () => {
 
     const hasMore = () => items.value.length < total.value
 
-    return { items, current, total, loading, error, fetchItems, fetchAll, fetchOne, createItem, updateItem, deleteItem, hasMore }
+    return { items, current, total, loading, error, lookup, lookupLoaded, fetchItems, fetchAll, fetchOne, fetchLookup, createItem, updateItem, deleteItem, hasMore }
 })

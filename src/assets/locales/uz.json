@@ -245,7 +245,7 @@
         "sourcesText": "XVF (IV modda, 2026), Jahon banki, YAIB; Fitch, S&P, Moody's; 2025-yil natijalari böyiça Prezident nutqi; invest.gov.uz / MIFT; PwC Investor Guide.",
         "introEyebrow": "Umumiy köriniş",
         "introHeading": "Özbekiston — Yevrosiyoning eng jadal rivojlanayotgan iqtisodiyotlaridan biri",
-        "intro1": "2017-yildan buyon Özbekiston Yevrosiyodagi eng yirik iqtisodiy transformatsiyalardan birini amalga oşirdi. Valyuta bozorining liberallaştirilişi, soliq va sud-huquq islohotlari, kapital bozorlarining oçilişi hamda xususiylaştiriş ilgari yopiq bölgan iqtisodiyotni mintaqaning eng jadal rivojlanayotgan investitsiya yönalişlaridan biriga aylantirdi. Bugungi kunda mamlakat Markaziy Osiyodagi eng yirik aholi bozoriga ega bölib, aholisi taxminan 37,7 million kişini taşkil etadi va içki talab barqaror ösib bormoqda.",
+        "intro1": "2017-yildan buyon Özbekiston Yevrosiyodagi eng yirik iqtisodiy transformatsiyalardan birini amalga oşirdi. Valyuta bozorining liberallaştirilişi, soliq va sud-huquq islohotlari, kapital bozorlarining oçilişi hamda xususiylaştiriş ilgari yopiq bölgan iqtisodiyotni mintaqaning eng jadal rivojlanayotgan investitsiya yönalişlaridan biriga aylantirdi. Bugungi kunda mamlakat Markaziy Osiyodagi eng yirik aholi bozoriga ega bölib, aholisi taxminan 38,2 million kişini taşkil etadi va içki talab barqaror ösib bormoqda.",
         "intro2": "2025-yil uşbu yönalişning töğriligini yana bir bor tasdiqladi. YAIM ösişi 7,7% ga yetib, aksariyat prognozlardan yuqori böldi; inflyatsiya 7,3% gaça pasaydi, işsizlik darajasi esa 4,8% ni taşkil etdi. Fitch yetti yil içida ilk bor suveren reytingni BB darajasiga oşirdi; 2026-yilda esa Moody's reytingni Ba2 darajasiga, S&P BB+ darajasiga kötardi. Jahon Savdo Taşkilotiga a'zo böliş jarayoni yakunlaniş arafasida bölib, bu 2017-yilgi valyuta liberallaşuvidan buyon iqtisodiyotning eng muhim tarkibiy oçilişidir.",
         "timeline": {
             "eyebrow": "Töqqiz yil islohotlar",
@@ -510,7 +510,7 @@
             {
                 "type": "Yalpi majlis",
                 "date": "2026-yil 18-iyun",
-                "summary": "Prezident raisligida Xalqaro kongress markazida ötkazildi. Kengaş 23 ta tarmoqdagi 85 ta kompaniyani birlaştirgan mustaqil assotsiatsiya maqomini oldi; 120 ta taklif 7 ta ustuvor yönalişga jamlanib, yagona «yöl xaritasi»ni işlab çiqiş topşirildi."
+                "summary": "Prezident raisligida ötkazildi. Investorlar 7 ta ustuvor yönalişga jamlangan 120 ta taşabbusni taqdim etdi; Prezident topşirigiga binoan ularni amalga oşirişning yagona yöl xaritasi tayyorlanmoqda."
             }
         ],
         "groups": {
@@ -743,7 +743,7 @@
             "filterAll": "Barçasi",
             "filterReports": "Yillik hisobotlar",
             "filterWgMinutes": "Işçi guruh bayonnomasi",
-            "filterDecrees": "Prezident farmonlari",
+            "filterDecrees": "Prezident qarorlari",
             "filterCouncilMinutes": "Kengaş bayonnomasi",
             "filterCharters": "Ta'sis hujjatlari",
             "filterProtocols": "Protokollar",
@@ -768,6 +768,7 @@
                 "country": "Qirğiziston Respublikasi",
                 "council": "Qirğiziston Respublikasi Prezidenti huzuridagi Milliy investitsiya agentligi qoşidagi Xorijiy investorlar kengaşi"
             },
+            { "country": "Mongoliya" },
             { "country": "Tojikiston", "council": "«Tojinvest» davlat unitar korxonasi" },
             { "country": "Turkmaniston", "council": "Bozorga kiriş va siyosat markazi, Turkmen Kongress ES" },
             { "country": "Özbekiston", "council": "Özbekiston Respublikasi Prezidenti huzuridagi Xorijiy investorlar kengaşi" }
@@ -997,7 +998,7 @@
                     "cardTitle": "Xorijiy investorlar kengaşining törtinçi yalpi majlisi, 2026-yil",
                     "paragraphs": [
                         "Özbekiston Respublikasi Prezidenti Şavkat Mirziyoyev raisligida 2026-yil 18-iyun kuni Xalqaro kongress markazida Xorijiy investorlar kengaşining navbatdagi yalpi yiğilişi bölib ötdi. Tadbirda Yevropa tiklaniş va taraqqiyot banki prezidenti Odil Reno-Basso, yetakçi xorijiy kompaniyalar, banklar va moliyaviy institutlar rahbarlari hamda Markaziy Osiyo va Kavkaz mamlakatlaridagi investorlar kengaşlarining a’zolari bölgan nufuzli xalqaro taşkilot va tuzilmalar vakillari iştirok etdi.",
-                        "Davlatimiz rahbari yiğilişda sözga çiqib, sönggi yillarda Prezident huzuridagi kengaş amaliy islohotlar maydoniga aylanib, mamlakatimiz va jahon investitsiya hamjamiyati örtasidagi işonçli köprik sifatida öz mavqeini mustahkamlaganini ta’kidladi. Kengaş mustaqil assotsiatsiya maqomini olib, mamlakat iqtisodiyotining 23 ta tarmoğida faoliyat yurituvçi 85 ta kompaniyani birlaştirdi. Ijroiya qömitasi tarkibiga Yevropa tiklaniş va taraqqiyot banki, Osiyo taraqqiyot banki hamda Xalqaro moliya korporatsiyasi kiradi.",
+                        "Davlatimiz rahbari yiğilişda sözga çiqib, sönggi yillarda Prezident huzuridagi kengaş amaliy islohotlar maydoniga aylanib, mamlakatimiz va jahon investitsiya hamjamiyati örtasidagi işonçli köprik sifatida öz mavqeini mustahkamlaganini ta’kidladi. Bugungi kunda Kengaş 19 ta davlat va iqtisodiyotning 23 ta tarmoğidan 45 nafar a’zoni birlaştiradi, uning faoliyatida 100 dan ortiq kompaniya iştirok etmoqda. Ijroiya qömitasi tarkibiga Yevropa tiklaniş va taraqqiyot banki, Osiyo taraqqiyot banki hamda Xalqaro moliya korporatsiyasi kiradi.",
                         "Normativ-huquqiy baza izçil takomillaştirilgani hamkorlikning muhim amaliy natijalaridan biri böldi. Kengaş a’zolarining takliflaridan kelib çiqib, Soliq kodeksiga özgartirişlar kiritildi, moliyaviy tartibga soliş va hisob yuritişning ayrim tartib-taomillari soddalaştirildi, xalqaro moliyaviy hisobot standartlarini qöllaydigan xorijiy kompaniyalar uçun bir qator majburiy talablar bekor qilindi.",
                         "Şu bilan birga, milliy qonunçilikni xalqaro amaliyotga yanada yaqinlaştiriş böyiça işlar davom etmoqda. «Muqobil investitsiya jamğarmalari töğrisida»gi qonun loyihasi tayyorlandi, Mas’uliyatli biznes yuritiş standartlarini joriy etiş böyiça dastur işlab çiqildi, texnik reglamentlarni xalqaro me’yorlarga muvofiqlaştiriş işlari olib borilmoqda. Bundan taşqari, Özbekiston Iqtisodiy hamkorlik va taraqqiyot taşkilotining (IHTT) xalqaro investitsiyalar va köp millatli korxonalar töğrisidagi deklaratsiyasiga qöşiliş jarayonini boşladi. Keyingi qadam sifatida Toşkent xalqaro moliya markazi töğrisidagi Konstitutsiyaviy qonunni qabul qiliş rejalaştirilmoqda.",
                         "Kengaşning sohaviy işçi guruhlari faoliyati tizimli tus oldi. Ötgan davr mobaynida moliya bozorini rivojlantiriş, garov qonunçiligini takomillaştiriş, mas’uliyatli biznes yuritiş, soliq ma’murçiligi, energetika, yerdan foydalanişni boşqariş, kasbiy kadrlarni tayyorlaş hamda davlat va investorlar uçun özaro manfaatli bölgan boşqa yönalişlar böyiça 50 dan ortiq uçraşuvlar ötkazildi.",

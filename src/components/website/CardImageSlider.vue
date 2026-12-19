@@ -2,7 +2,8 @@
     <div class="relative overflow-hidden w-full h-full bg-[#eef0f4]">
         <template v-if="urls.length">
             <transition name="card-slide-fade" mode="out-in">
-                <img :key="urls[index]" :src="urls[index]" :alt="alt" class="absolute inset-0 w-full h-full object-cover" />
+                <!-- Crop anchored near the top (50% 20%), so heads in portrait and group photos stay in the frame -->
+                <img :key="urls[index]" :src="urls[index]" :alt="alt" class="absolute inset-0 w-full h-full object-cover object-[50%_20%]" />
             </transition>
 
             <!-- Dots -->

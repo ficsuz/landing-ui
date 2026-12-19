@@ -4,6 +4,18 @@
  */
 export const TASHKENT_TIME_ZONE = 'Asia/Tashkent'
 
+/** The Tashkent calendar day of a stored date as `YYYY-MM-DD` (`2026-11-16T00:00:00.000Z` → `2026-11-16`). */
+export function tashkentDay(value: string | Date): string {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: TASHKENT_TIME_ZONE,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).formatToParts(new Date(value))
+    const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? ''
+    return `${part('year')}-${part('month')}-${part('day')}`
+}
+
 /**
  * Admin date pickers return local midnight of the picked day; `toISOString()` of that turns
  * 27.10 picked in Tashkent into 2026-10-26T19:00Z, which the API stores as 26.10.

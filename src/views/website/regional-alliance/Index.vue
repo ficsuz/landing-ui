@@ -36,8 +36,8 @@
                             class="flex flex-col rounded-2xl border border-[#eef0f4] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d0d5dd] hover:shadow-[0_12px_36px_rgba(25,28,31,0.08)]"
                         >
                             <h3 class="font-bold text-[17px] text-[#1a1e2e] leading-tight mb-2">{{ m.country }}</h3>
-                            <p class="text-[14px] leading-relaxed text-[#505a63] flex-1">{{ m.council }}</p>
-                            <div class="mt-5 pt-5 border-t border-[#eef0f4] flex items-center justify-center h-[120px]">
+                            <p v-if="m.council" class="text-[14px] leading-relaxed text-[#505a63] flex-1">{{ m.council }}</p>
+                            <div v-if="m.logo" class="mt-5 pt-5 border-t border-[#eef0f4] flex items-center justify-center h-[120px]">
                                 <img
                                     :src="m.logo"
                                     :alt="m.country"
@@ -215,8 +215,9 @@ import logoUzbekistan from '@/assets/images/regional-image/member-uzbekistan.png
 
 const { tm, rt } = useI18n()
 
-// Order matches the members list in locale files
-const memberLogos = [logoArmenia, logoGeorgia, logoKazakhstan, logoKyrgyz, logoTajikistan, logoTurkmenistan, logoUzbekistan]
+// Order matches the members list in locale files.
+// Mongolia: the organization name and logo will be provided by the Secretariat.
+const memberLogos = [logoArmenia, logoGeorgia, logoKazakhstan, logoKyrgyz, '', logoTajikistan, logoTurkmenistan, logoUzbekistan]
 // Wide, text-dense logos that need to fill the card width to stay readable
 const bigLogos = new Set([2]) // Kazakhstan
 // Logos that render visually larger than the rest and need trimming
@@ -228,7 +229,7 @@ const members = computed(() =>
         big: bigLogos.has(i),
         small: smallLogos.has(i),
         country: rt(m.country),
-        council: rt(m.council),
+        council: m.council ? rt(m.council) : '',
     }))
 )
 

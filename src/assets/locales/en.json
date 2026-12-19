@@ -138,7 +138,7 @@
             "name": "Laziz Kudratov",
             "role": "Minister of Investment, Industry and Trade of the Republic of Uzbekistan",
             "quote": "Uzbekistan is demonstrating steady growth in investment activity thanks to ongoing reforms and the creation of favorable conditions for foreign investors.",
-            "bio": "Minister of Investments, Industry and Trade of the Republic of Uzbekistan and Chairman of the Executive Committee. Leads the country's investment policy, industrial development, and foreign trade."
+            "bio": "Minister of Investment, Industry and Trade of the Republic of Uzbekistan and Chairman of the Executive Committee. Leads the country's investment policy, industrial development, and foreign trade."
         },
         "m2": {
             "name": "Andi Aranitasi",
@@ -164,7 +164,7 @@
             "mgmtRole": "Head of the Foreign Investors Council Secretariat",
             "mgmtSubRole": "Head of the Secretariat",
             "quote": "Our objective is to further consolidate the Council’s role as an effective institutional platform that supports investment activity and fosters a competitive investment environment.",
-            "bio": "Head of the Council Association and Head of the Council Secretariat. A top manager with over 20 years of experience in corporate governance, risk management, and investment policy."
+            "bio": "Head of the Association and Head of the Secretariat. A top manager with over 20 years of experience in corporate governance, risk management, and investment policy."
         }
     },
     "plenary": {
@@ -757,6 +757,7 @@
                 "country": "Kyrgyz Republic",
                 "council": "Foreign Investors’ Council under the National Investment Agency of the Kyrgyz Republic"
             },
+            { "country": "Mongolia" },
             { "country": "Tajikistan", "council": "State Unitary Enterprise \"Tajinvest\"" },
             { "country": "Turkmenistan", "council": "Market Access and Policy Centre, Turkmen Congress ES (Turkmenistan)" },
             { "country": "Uzbekistan", "council": "Foreign Investors Council under the President of the Republic of Uzbekistan" }
@@ -990,7 +991,7 @@
                     "cardTitle": "4th Plenary Session of the Foreign Investors Council, 18 June 2026",
                     "paragraphs": [
                         "On June 18, 2026, President of the Republic of Uzbekistan Shavkat Mirziyoyev chaired the next plenary session of the Foreign Investors Council at the International Congress Center. The meeting was attended by President of the European Bank for Reconstruction and Development Odile Renaud-Basso, executives of leading international companies, banks, and financial institutions, as well as representatives of leading international organizations and bodies representing investor councils across Central Asia and the Caucasus.",
-                        "Addressing the meeting, the President noted that in recent years the Council under the President has strengthened its role as an important platform for advancing practical reforms and fostering dialogue between the state and the international business community. Having acquired the status of an independent association, the Council now brings together 85 companies representing 23 sectors of the country's economy. The Executive Committee comprises the European Bank for Reconstruction and Development, the Asian Development Bank, and the International Finance Corporation.",
+                        "Addressing the meeting, the President noted that in recent years the Council under the President has strengthened its role as an important platform for advancing practical reforms and fostering dialogue between the state and the international business community. Today, the Council brings together 45 members from 19 countries and 23 sectors of the economy, and more than 100 companies take part in its work. The Executive Committee comprises the European Bank for Reconstruction and Development, the Asian Development Bank, and the International Finance Corporation.",
                         "A practical result of this cooperation has been the consistent improvement of the regulatory and legal framework. Taking into account the proposals of Council members, amendments have been introduced to the Tax Code, certain financial regulation and accounting procedures have been simplified, while a number of mandatory requirements for foreign companies applying International Financial Reporting Standards have been abolished.",
                         "At the same time, work continues on the further alignment of national legislation with international practice. A draft Law on Alternative Investment Funds has been prepared, a program for implementing responsible business conduct standards has been developed, while technical regulations are being harmonized with international requirements. In addition, Uzbekistan has begun the process of acceding to the OECD Declaration on International Investment and Multinational Enterprises. The next step will be the adoption of a constitutional law on the Tashkent International Financial Center.",
                         "The activities of the Council's specialized working groups have become more systematic. Over the past period, more than 50 meetings have been held on issues related to financial market development, the improvement of collateral legislation, responsible business conduct, tax administration, energy, land administration, professional training, and other areas of mutual interest to the state and investors.",
@@ -1336,7 +1337,7 @@
         "posTiacDirector": "Director of the Tashkent International Arbitration Centre",
         "posHigherEducationMinister": "Minister of Higher Education, Science and Innovation",
         "posFirstDeputyPmEducation": "First Deputy Prime Minister — Minister of Education and Science",
-        "tiffcChairPos": "Minister of Investments, Industry and Trade, Head of the Working Group",
+        "tiffcChairPos": "Minister of Investment, Industry and Trade, Head of the Working Group",
         "tiffcCoChairPos": "Chief Executive Officer for Uzbekistan at JPMorgan Chase, Deputy Head of the Working Group",
         "posFirstDeputyDigital": "First Deputy Minister of Digital Technologies",
         "posElectricityMarket": "Director of the Agency for the Development and Regulation of the Electricity Market",
@@ -1369,7 +1370,7 @@
         "erlanPos": "EY, Managing Partner for the Caucasus and Central Asia",
         "erlanText": "Erlan has over 25 years of experience in local and international taxation, tax efficiency, tax disputes and tax risk management. Erlan actively participates in projects to improve the business climate and investment attractiveness, oversees projects for the development of the institutional environment, infrastructure, decarbonization and clean technologies. He is Chairman of the Board of the Association 'Kazakhstan Council of Foreign Investors' and the European Business Association in Kazakhstan.",
         "lazizPos": "Minister of Investment, Industry and Trade",
-        "lazizBio": "Laziz Kudratov has been the Minister of Investments, Industry and Trade of the Republic of Uzbekistan since December 2022. He has extensive experience in foreign economic relations and investment, holding important positions at the Ministry of Foreign Economic Relations, Investments and Trade and at the Embassy of Uzbekistan in the USA. Under his leadership, strategic reforms are being implemented aimed at increasing the country's investment attractiveness, developing industry, and stimulating foreign trade. By actively participating in international initiatives, the Minister contributes to Uzbekistan's integration into the global economy and strengthens its position in the global market.",
+        "lazizBio": "Laziz Kudratov has been the Minister of Investment, Industry and Trade of the Republic of Uzbekistan since December 2022. He has extensive experience in foreign economic relations and investment, holding important positions at the Ministry of Foreign Economic Relations, Investments and Trade and at the Embassy of Uzbekistan in the USA. Under his leadership, strategic reforms are being implemented aimed at increasing the country's investment attractiveness, developing industry, and stimulating foreign trade. By actively participating in international initiatives, the Minister contributes to Uzbekistan's integration into the global economy and strengthens its position in the global market.",
         "kazbekPos": "Vision Invest Senior Vice President and Head of Representative Office in Uzbekistan",
         "kazbekBio": "Kazbek Bassiyev is the senior vice president of Vision Invest and head of this company's representative office in Uzbekistan. He holds the position of Deputy Chairman of the Working Group, which indicates his important role in coordinating projects and interaction with government structures in the field of public-private partnership and investment. Vision Invest is a large infrastructure holding with assets in energy, water supply, construction, and transport, actively operating in Uzbekistan and Saudi Arabia. Bassiyev participates in the discussion and implementation of promising investment projects that contribute to the development of the country's economy and infrastructure.",
         "timurPos": "Chairman of the Central Bank of the Republic of Uzbekistan",
@@ -1458,7 +1459,7 @@
         "posDeputySecretary": "Deputy Head of Department at the Ministry of Investments, Industry and Trade, Secretary of the Working Group",
         "posMgmtEfficiency": "Acting Director of the Management Efficiency Agency under the President of the Republic of Uzbekistan",
         "posPublicPolicyRector": "Rector of the Academy of Public Policy and Management under the President of the Republic of Uzbekistan",
-        "posDeputyInvestMinister": "Deputy Minister of Investments, Industry and Trade",
+        "posDeputyInvestMinister": "Deputy Minister of Investment, Industry and Trade",
         "posMinHigherEduSecretary": "Responsible Officer of the Ministry of Higher Education, Science and Innovation, Secretary of the Working Group"
     },
     "notFound": {

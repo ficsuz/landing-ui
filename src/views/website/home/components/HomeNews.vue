@@ -47,7 +47,7 @@
                             v-if="getMediaUrl(item.imageId)"
                             :src="getMediaUrl(item.imageId)"
                             :alt="resolveTranslation(item.title, locale)"
-                            class="w-full h-auto md:h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            class="w-full h-auto md:h-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105"
                         />
                     </div>
 

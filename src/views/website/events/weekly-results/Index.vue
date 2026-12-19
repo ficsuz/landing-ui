@@ -155,6 +155,8 @@ onMounted(async () => {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        // Crop anchored near the top, so heads stay in the frame
+        object-position: 50% 20%;
         display: block;
         transition: transform 0.5s ease;
     }

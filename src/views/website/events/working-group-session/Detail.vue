@@ -40,7 +40,8 @@
                     <!-- Image gallery: hero + thumbnail strip -->
                     <div v-if="session.imageIds?.length" class="mt-8">
                         <!-- Main image -->
-                        <div class="group relative w-fit max-w-full mx-auto rounded-2xl overflow-hidden">
+                        <div class="gallery-stage group relative rounded-2xl overflow-hidden bg-[#eef0f4]">
+                            <img :key="`bg-${activeImageId}`" :src="getMediaUrl(activeImageId)" alt="" aria-hidden="true" class="gallery-stage-bg" />
                             <img
                                 :key="activeImageId"
                                 :src="getMediaUrl(activeImageId)"
@@ -332,15 +333,35 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* Smooth crossfade when the main image / lightbox image changes */
-.gallery-main-img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    /* Preserve the photo's proportions while keeping portraits within the viewport. */
+/* Slider frame: a fixed 3:2 frame (the native ratio of the event photos) that never crops —
+   every photo is shown whole (contain) and a blurred copy of the same photo fills the rest. */
+.gallery-stage {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    /* Keep the frame within the viewport on short screens. */
     max-height: 70vh;
     max-height: 70svh;
+    /* Clip the blurred layer to the rounded corners in Safari. */
+    transform: translateZ(0);
+}
+.gallery-stage-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px);
+    /* Scaled up so the blur has no faded edges inside the frame. */
+    transform: scale(1.15);
+    opacity: 0.85;
+}
+/* Smooth crossfade when the main image / lightbox image changes */
+.gallery-main-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     animation: imgFade 0.35s ease;
 }
 @keyframes imgFade {

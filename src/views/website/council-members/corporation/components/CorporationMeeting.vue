@@ -25,7 +25,7 @@
 
                 <!-- Meta row -->
                 <div v-if="meeting.date" class="flex flex-wrap items-center gap-4 text-[13px] text-[#8a94a6] pb-8 border-b border-[#eef0f4]">
-                    <time :datetime="meeting.date" class="flex items-center gap-1.5">
+                    <time :datetime="meeting.date" class="flex items-center gap-1.5" :class="{ invisible: !meeting.dateReady }">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
                         </svg>
@@ -36,7 +36,8 @@
                 <!-- Image gallery: hero + thumbnail strip -->
                 <div class="mt-8">
                     <!-- Main image -->
-                    <div class="group relative w-fit max-w-full mx-auto rounded-2xl overflow-hidden">
+                    <div class="gallery-stage group relative rounded-2xl overflow-hidden bg-[#eef0f4]">
+                        <img :key="`bg-${activeImage}`" :src="activeImage" alt="" aria-hidden="true" class="gallery-stage-bg" />
                         <img
                             :key="activeImage"
                             :src="activeImage"
@@ -312,15 +313,35 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* Smooth crossfade when the main image changes */
-.gallery-main-img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    /* Preserve the photo's proportions while keeping portraits within the viewport. */
+/* Slider frame: a fixed 3:2 frame (the native ratio of the event photos) that never crops —
+   every photo is shown whole (contain) and a blurred copy of the same photo fills the rest. */
+.gallery-stage {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    /* Keep the frame within the viewport on short screens. */
     max-height: 70vh;
     max-height: 70svh;
+    /* Clip the blurred layer to the rounded corners in Safari. */
+    transform: translateZ(0);
+}
+.gallery-stage-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px);
+    /* Scaled up so the blur has no faded edges inside the frame. */
+    transform: scale(1.15);
+    opacity: 0.85;
+}
+/* Smooth crossfade when the main image changes */
+.gallery-main-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     animation: imgFade 0.35s ease;
 }
 @keyframes imgFade {
